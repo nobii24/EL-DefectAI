@@ -453,8 +453,8 @@ The datasets used for this project were downloaded from the following public sou
 
 | Dataset | Used For | Source |
 |---|---|---|
-| ELPV Dataset: Electroluminescence images of defective and intact solar cells | Structured ResNet50 crack classification pipeline | S. Deitsch, V. Christlein, S. Berger, C. Buerhop-Lutz, A. Maier, F. Gallwitz, and C. Riess, GitHub Repository, 2019. [https://github.com/zaebayern/elpvdataset](https://github.com/zaebayern/elpvdataset) |
-| PVEL-AD Electroluminescence PV Defect Dataset | Industrial Faster R-CNN defect detection pipeline | Programmer3, Kaggle Dataset, 2023. [https://www.kaggle.com/datasets/programmer3/pveladelectroluminescence-pv-defect-dataset/data](https://www.kaggle.com/datasets/programmer3/pveladelectroluminescence-pv-defect-dataset/data) |
+| ELPV Dataset: Electroluminescence images of defective and intact solar cells | Structured ResNet50 crack classification pipeline | S. Deitsch, V. Christlein, S. Berger, C. Buerhop-Lutz, A. Maier, F. Gallwitz, and C. Riess, GitHub Repository, 2019. [https://github.com/zaebayern/elpvdataset](https://github.com/zae-bayern/elpv-dataset) |
+| PVEL-AD Electroluminescence PV Defect Dataset | Industrial Faster R-CNN defect detection pipeline | Programmer3, Kaggle Dataset, 2023. [https://www.kaggle.com/datasets/programmer3/pveladelectroluminescence-pv-defect-dataset/data](https://www.kaggle.com/datasets/programmer3/pvel-ad-electroluminescence-pv-defect-dataset/data) |
 
 ## Industrial Defect Categories
 
