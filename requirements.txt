@@ -1,0 +1,36 @@
+# EL-DefectAI / Crack Defect Detection requirements
+# Install with:
+#   python -m pip install -r requirements.txt
+
+# Deep learning
+torch
+torchvision
+
+# Web app
+Flask
+flask-cors
+streamlit
+
+# Image processing and plots
+opencv-python
+Pillow
+matplotlib
+
+# Reports and exports
+reportlab
+openpyxl
+
+# Utilities and scheduler
+numpy
+schedule
+
+#scheduler
+schedule
+
+#optional
+tqdm
+
+#ml_utilities
+scikit-learn
+
+pandas

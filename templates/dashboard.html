@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-DefectAI — Overview</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.nav-section-label{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:#2a3a52;padding:.55rem .9rem .15rem;margin-top:.4rem;display:block}
+.nav-badge{display:inline-block;background:rgba(56,189,248,.15);color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:.56rem;padding:.06rem .38rem;border-radius:4px;margin-left:auto;font-weight:700}
+/* Welcome */
+.wb{background:linear-gradient(135deg,rgba(14,165,233,.09),rgba(99,102,241,.07));border:1px solid rgba(56,189,248,.14);border-radius:16px;padding:1.1rem 1.5rem;display:flex;align-items:center;justify-content:space-between;margin-bottom:1.3rem;flex-wrap:wrap;gap:.7rem}
+.wb h2{font-size:1.1rem;font-weight:700;color:#e2e8f0;letter-spacing:-.02em}
+.wb p{font-size:.78rem;color:#64748b;margin-top:.15rem}
+.live-pill{display:flex;align-items:center;gap:.38rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#34d399;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2);border-radius:6px;padding:.28rem .68rem}
+.ldot{width:5px;height:5px;border-radius:50%;background:#34d399;animation:lbk 1.5s ease-in-out infinite}
+@keyframes lbk{0%,100%{opacity:1}50%{opacity:.3}}
+/* Stat cards */
+.sg{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-bottom:1.3rem}
+.sc{background:rgba(12,20,38,.75);border:1px solid rgba(51,65,85,.5);border-radius:14px;padding:1.1rem 1.2rem;position:relative;overflow:hidden;transition:all .25s;cursor:default}
+.sc:hover{border-color:var(--sc-c,#38bdf8);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.2)}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--sc-c,#38bdf8);opacity:.55}
+.sc-icon{font-size:1.35rem;margin-bottom:.55rem;display:block}
+.sc-val{font-size:1.85rem;font-weight:700;letter-spacing:-.04em;color:var(--sc-c,#38bdf8);line-height:1}
+.sc-lbl{font-family:'JetBrains Mono',monospace;font-size:.58rem;text-transform:uppercase;letter-spacing:.1em;color:#475569;margin-top:.3rem}
+.sc-sub{font-size:.7rem;color:#34d399;margin-top:.3rem}
+.sc-bg{position:absolute;right:-.5rem;bottom:-.3rem;font-size:3.5rem;opacity:.04}
+/* Charts */
+.cr{display:grid;grid-template-columns:1.8fr 1fr;gap:1rem;margin-bottom:1.3rem}
+.cc{background:rgba(12,20,38,.75);border:1px solid rgba(51,65,85,.5);border-radius:14px;padding:1.2rem}
+.cc-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem}
+.cc-t{font-size:.8rem;font-weight:600;color:#cbd5e1}
+.cc-s{font-size:.63rem;font-family:'JetBrains Mono',monospace;color:#475569;margin-top:.14rem}
+.blive{font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:.16rem .52rem;border-radius:4px;background:rgba(52,211,153,.1);color:#34d399;border:1px solid rgba(52,211,153,.2)}
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.donut-rel{position:relative;width:155px;height:155px}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+/* Severity */
+.sev-row{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-bottom:1.3rem}
+.sev{background:rgba(12,20,38,.75);border:1px solid rgba(51,65,85,.45);border-radius:12px;padding:.9rem .75rem;text-align:center;transition:all .22s}
+.sev:hover{transform:translateY(-2px);border-color:var(--sv)}
+.sev-val{font-size:1.4rem;font-weight:700;color:var(--sv,#e2e8f0)}
+.sev-name{font-family:'JetBrains Mono',monospace;font-size:.57rem;text-transform:uppercase;letter-spacing:.08em;color:#475569;margin-top:.2rem}
+.sev-bar{height:3px;border-radius:999px;background:var(--sv,#38bdf8);margin-top:.45rem;transition:width .7s}
+/* Bottom */
+.bg{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.3rem}
+.bc{background:rgba(12,20,38,.75);border:1px solid rgba(51,65,85,.5);border-radius:14px;padding:1.2rem}
+.at-row{display:flex;align-items:center;gap:.55rem;margin-bottom:.48rem}
+.at-lbl{width:80px;color:#94a3b8;text-align:right;flex-shrink:0;font-size:.75rem}
+.at-track{flex:1;height:20px;background:rgba(30,41,59,.6);border-radius:5px;overflow:hidden}
+.at-fill{height:100%;border-radius:5px;display:flex;align-items:center;padding-left:.38rem;min-width:24px}
+.at-fill-txt{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:rgba(255,255,255,.9);font-weight:700}
+.at-pct{width:32px;color:#64748b;font-family:'JetBrains Mono',monospace;font-size:.68rem;text-align:right}
+.sw-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+.sw-item{background:rgba(30,41,59,.5);border-radius:10px;padding:.75rem}
+.sw-icon{font-size:1.05rem;margin-bottom:.3rem}
+.sw-label{font-size:.67rem;color:#64748b;font-family:'JetBrains Mono',monospace}
+.sw-pct{font-size:1.15rem;font-weight:700;color:#e2e8f0;margin-top:.1rem}
+.sw-bar{height:3px;border-radius:999px;margin-top:.38rem}
+.dual-model-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.3rem}
+.model-card{background:linear-gradient(135deg,rgba(12,20,38,.82),rgba(30,41,59,.55));border:1px solid rgba(51,65,85,.5);border-radius:14px;padding:1rem;position:relative;overflow:hidden}
+.model-card::before{content:'';position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--mc,#38bdf8),transparent)}
+.model-title{font-size:.86rem;font-weight:700;color:#e2e8f0;margin-bottom:.15rem}
+.model-sub{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:#64748b;margin-bottom:.75rem;line-height:1.45}
+.model-metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.55rem}
+.model-metric{background:rgba(30,41,59,.5);border:1px solid rgba(51,65,85,.35);border-radius:9px;padding:.62rem;text-align:center}
+.model-val{font-size:.9rem;font-weight:800;color:var(--mc,#38bdf8)}
+.model-lbl{font-family:'JetBrains Mono',monospace;font-size:.5rem;text-transform:uppercase;letter-spacing:.08em;color:#475569;margin-top:.14rem}
+@media(max-width:900px){.sg{grid-template-columns:repeat(2,1fr)}.cr{grid-template-columns:1fr}.sev-row{grid-template-columns:repeat(3,1fr)}.bg,.dual-model-grid{grid-template-columns:1fr}.model-metrics{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+{% set active_page = 'overview' %}
+{% include '_base_sidebar.html' %}
+
+<main class="main-content" id="mainContent">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">🏠 <span>Overview</span></div>
+      <div class="topbar-sub">{% if user.role=='admin' %}All users · EL defect statistics & monitoring{% else %}Your personal EL defect analysis statistics{% endif %}</div>
+    </div>
+    {% if user.role == 'admin' %}
+    <div style="display:flex;gap:.6rem">
+      <a href="/analytics" class="btn-secondary" style="text-decoration:none;padding:.4rem .9rem;font-size:.82rem">📈 Full Analytics</a>
+      <button class="btn-danger" onclick="clearHistory()" style="font-size:.82rem">🗑 Clear</button>
+    </div>
+    {% endif %}
+  </div>
+
+  <div class="wb">
+    <div><h2>Welcome back, {{ user.username }}! 👋</h2>
+    <p>{% if user.role=='admin' %}Your AI-powered EL defect monitoring overview.{% else %}Your personal EL defect analysis overview.{% endif %}</p></div>
+    <div class="live-pill"><span class="ldot"></span>Live · Real-time</div>
+  </div>
+
+  <div class="sg">
+    <div class="sc" style="--sc-c:#38bdf8"><span class="sc-icon">🔬</span><div class="sc-val" id="sTotal">—</div><div class="sc-lbl">Total Analyzed</div><div class="sc-sub" id="sSubT">Loading...</div><span class="sc-bg">🔬</span></div>
+    <div class="sc" style="--sc-c:#f87171"><span class="sc-icon">⚠️</span><div class="sc-val" id="sDefects">—</div><div class="sc-lbl">Defects Found</div><div class="sc-sub" id="sSubD" style="color:#f87171">Requires attention</div><span class="sc-bg">⚠️</span></div>
+    <div class="sc" style="--sc-c:#fb923c"><span class="sc-icon">📈</span><div class="sc-val" id="sRate">—</div><div class="sc-lbl">Defect Rate</div><div class="sc-sub" style="color:#fb923c">Panel health metric</div><span class="sc-bg">📈</span></div>
+    <div class="sc" style="--sc-c:#818cf8"><span class="sc-icon">🎯</span><div class="sc-val" id="sConf">—</div><div class="sc-lbl">Avg Confidence</div><div class="sc-sub" style="color:#818cf8">ResNet50 accuracy</div><span class="sc-bg">🎯</span></div>
+  </div>
+
+  <div class="sg">
+    <div class="sc" style="--sc-c:#fb7185"><span class="sc-icon">🏭</span><div class="sc-val" id="sIndustrial">—</div><div class="sc-lbl">Industrial Records</div><div class="sc-sub" style="color:#fb7185">Raw EL mode</div><span class="sc-bg">🏭</span></div>
+    <div class="sc" style="--sc-c:#c4b5fd"><span class="sc-icon">◇</span><div class="sc-val" id="sTopType">—</div><div class="sc-lbl">Top Defect Type</div><div class="sc-sub" id="sTopTypeSub" style="color:#c4b5fd">No defect type yet</div><span class="sc-bg">◇</span></div>
+    <div class="sc" style="--sc-c:#fb923c"><span class="sc-icon">⚡</span><div class="sc-val" id="sPowerLoss">—</div><div class="sc-lbl">Avg Power Loss</div><div class="sc-sub" style="color:#fb923c">Industrial estimate</div><span class="sc-bg">⚡</span></div>
+    <div class="sc" style="--sc-c:#38bdf8"><span class="sc-icon">▦</span><div class="sc-val" id="sLocal">—</div><div class="sc-lbl">Local Records</div><div class="sc-sub" style="color:#38bdf8">Structured mode</div><span class="sc-bg">▦</span></div>
+  </div>
+
+  <div class="cr">
+    <div class="cc">
+      <div class="cc-hd"><div><div class="cc-t">EL Defect Trend Over Time</div><div class="cc-s">Daily analysis totals vs defect count</div></div><span class="blive">● Live</span></div>
+      <canvas id="trendChart" height="160"></canvas>
+      <div style="display:flex;gap:1.2rem;margin-top:.55rem">
+        <div style="display:flex;align-items:center;gap:.38rem;font-size:.73rem;color:#94a3b8"><div style="width:14px;height:3px;background:#38bdf8;border-radius:2px"></div>Total</div>
+        <div style="display:flex;align-items:center;gap:.38rem;font-size:.73rem;color:#94a3b8"><div style="width:14px;height:3px;background:#f87171;border-radius:2px"></div>Defects</div>
+      </div>
+    </div>
+    <div class="cc">
+      <div class="cc-hd"><div><div class="cc-t">Distribution</div><div class="cc-s">Defect vs Non-Defect</div></div><span class="blive">● Live</span></div>
+      <div class="donut-wrap">
+        <div class="donut-rel">
+          <canvas id="donutChart" width="155" height="155"></canvas>
+          <div class="donut-center"><div id="dPct" style="font-size:1.5rem;font-weight:700;color:#f87171">—</div><div style="font-family:'JetBrains Mono',monospace;font-size:.56rem;color:#475569;text-transform:uppercase;letter-spacing:.08em">Defect</div></div>
+        </div>
+        <div style="display:flex;gap:1rem">
+          <div style="display:flex;align-items:center;gap:.35rem;font-size:.73rem;color:#94a3b8"><div style="width:7px;height:7px;border-radius:50%;background:#f87171"></div>Defect <span id="dCntL" style="color:#f87171;font-weight:700;margin-left:2px"></span></div>
+          <div style="display:flex;align-items:center;gap:.35rem;font-size:.73rem;color:#94a3b8"><div style="width:7px;height:7px;border-radius:50%;background:#34d399"></div>Non-Defect <span id="ndCntL" style="color:#34d399;font-weight:700;margin-left:2px"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:#475569;margin-bottom:.6rem">Severity Breakdown</div>
+  <div class="sev-row">
+    <div class="sev" style="--sv:#f87171"><span style="font-size:1.25rem;display:block;margin-bottom:.38rem">🔴</span><div class="sev-val" id="svH">—</div><div class="sev-name">High</div><div class="sev-bar" id="sbH" style="width:0%"></div></div>
+    <div class="sev" style="--sv:#fb923c"><span style="font-size:1.25rem;display:block;margin-bottom:.38rem">🟠</span><div class="sev-val" id="svM">—</div><div class="sev-name">Medium</div><div class="sev-bar" id="sbM" style="width:0%"></div></div>
+    <div class="sev" style="--sv:#facc15"><span style="font-size:1.25rem;display:block;margin-bottom:.38rem">🟡</span><div class="sev-val" id="svL">—</div><div class="sev-name">Low</div><div class="sev-bar" id="sbL" style="width:0%"></div></div>
+    <div class="sev" style="--sv:#34d399"><span style="font-size:1.25rem;display:block;margin-bottom:.38rem">❌</span><div class="sev-val" id="svN">—</div><div class="sev-name">None</div><div class="sev-bar" id="sbN" style="width:0%"></div></div>
+    <div class="sev" style="--sv:#818cf8"><span style="font-size:1.25rem;display:block;margin-bottom:.38rem">🔍</span><div class="sev-val" id="svU">—</div><div class="sev-name">Uncertain</div><div class="sev-bar" id="sbU" style="width:0%"></div></div>
+  </div>
+
+  <div class="bg">
+    <div class="bc">
+      <div style="font-size:.8rem;font-weight:600;color:#cbd5e1;margin-bottom:.8rem">Action Breakdown</div>
+      <div id="actionBars"></div>
+      <div style="margin-top:.9rem;display:flex;gap:.5rem;flex-wrap:wrap">
+        <button class="btn-primary" onclick="expCSV()" style="width:auto;padding:.38rem .9rem;font-size:.8rem">📥 CSV</button>
+        <a href="/api/export-excel" class="btn-secondary" style="text-decoration:none;padding:.38rem .9rem;font-size:.8rem" target="_blank">📊 Excel</a>
+      </div>
+    </div>
+    <div class="bc">
+      <div style="font-size:.8rem;font-weight:600;color:#cbd5e1;margin-bottom:.8rem">AI Model Analysis Weights</div>
+      <div class="sw-grid">
+        <div class="sw-item"><div class="sw-icon">🖼️</div><div class="sw-label">Image Quality</div><div class="sw-pct">25%</div><div class="sw-bar" style="background:linear-gradient(90deg,#38bdf8,#818cf8);width:25%"></div></div>
+        <div class="sw-item"><div class="sw-icon">🧠</div><div class="sw-label">ResNet50 Score</div><div class="sw-pct">40%</div><div class="sw-bar" style="background:linear-gradient(90deg,#818cf8,#a855f7);width:40%"></div></div>
+        <div class="sw-item"><div class="sw-icon">🗺️</div><div class="sw-label">Grad-CAM Region</div><div class="sw-pct">25%</div><div class="sw-bar" style="background:linear-gradient(90deg,#34d399,#10b981);width:25%"></div></div>
+        <div class="sw-item"><div class="sw-icon">⚡</div><div class="sw-label">Severity Score</div><div class="sw-pct">10%</div><div class="sw-bar" style="background:linear-gradient(90deg,#facc15,#fb923c);width:10%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dual-model-grid">
+    <div class="model-card" style="--mc:#38bdf8">
+      <div class="model-title">⚡ Local (Residential) Structured Model</div>
+      <div class="model-sub">ResNet50 pipeline for single-cell and R1C1 grid analysis with crack type, crack size, Grad-CAM, and power-loss output.</div>
+      <div class="model-metrics">
+        <div class="model-metric"><div class="model-val">ResNet50</div><div class="model-lbl">Architecture</div></div>
+        <div class="model-metric"><div class="model-val">model.pth</div><div class="model-lbl">Checkpoint</div></div>
+        <div class="model-metric"><div class="model-val">R1C1</div><div class="model-lbl">Grid</div></div>
+      </div>
+    </div>
+    <div class="model-card" style="--mc:#fb7185">
+      <div class="model-title">🏭 Industrial Raw EL Model</div>
+      <div class="model-sub">Industrial full-image classifier and detector-style overlays for defect family, width/confidence map, Grad-CAM, and power loss.</div>
+      <div class="model-metrics">
+        <div class="model-metric"><div class="model-val">Faster R-CNN</div><div class="model-lbl">Classifier</div></div>
+        <div class="model-metric"><div class="model-val">12 Types</div><div class="model-lbl">Families</div></div>
+        <div class="model-metric"><div class="model-val">Raw EL</div><div class="model-lbl">Mode</div></div>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/static/js/shared.js"></script>
+<script src="/static/js/chart_enhance.js"></script>
+<script src="/static/js/dashboard.js"></script>
+<script>
+initNotifications({{ 'true' if user.role=='admin' else 'false' }});
+{% if user.role == 'admin' %}
+fetch('/api/users').then(r=>r.json()).then(d=>{if(d.success){const b=document.getElementById('userBadge');if(b){b.textContent=d.users.length;b.style.display='inline-block'}}});
+{% endif %}
+
+function setEl(id,v){const e=document.getElementById(id);if(e)e.textContent=v}
+
+async function loadOverview(){
+  try{
+    const [sr,hr]=await Promise.all([fetch('/api/stats'),fetch('/api/history?limit=500')]);
+    const sd=await sr.json(),hd=await hr.json();
+    if(sd.success){
+      const s=sd.stats;
+      setEl('sTotal',s.total);setEl('sDefects',s.defect_count);setEl('sRate',s.defect_pct+'%');setEl('sConf',s.avg_confidence+'%');
+      setEl('sSubT',s.nondefect_count+' non-defect');
+      const pc=s.pipeline_counts||{};
+      setEl('sIndustrial',pc.Industrial||0);
+      setEl('sLocal',pc.Local||0);
+      setEl('sPowerLoss',(s.avg_power_loss||0)+'%');
+      const dt=Object.entries(s.defect_type_counts||{}).sort((a,b)=>b[1]-a[1])[0];
+      setEl('sTopType',dt?dt[0]:'—');
+      setEl('sTopTypeSub',dt?`${dt[1]} matching record${dt[1]===1?'':'s'}`:'No defect type yet');
+      setEl('dPct',s.defect_pct+'%');setEl('dCntL',s.defect_count);setEl('ndCntL',s.nondefect_count);
+      drawDonut(s.defect_count,s.nondefect_count);
+      if(window.registerChartMeta){
+        const t=(s.defect_count+s.nondefect_count)||1, start=-Math.PI/2, defect=(s.defect_count/t)*Math.PI*2;
+        registerChartMeta('donutChart',{cx:77.5,cy:77.5,r:62,ir:42,segments:[
+          {start:start,end:start+defect,label:'Defect',value:s.defect_count,pct:s.defect_pct,color:'#f87171'},
+          {start:start+defect,end:start+Math.PI*2,label:'Non-Defect',value:s.nondefect_count,pct:Math.round(s.nondefect_count/t*100),color:'#34d399'}
+        ]});
+      }
+      const sc=s.severity_counts||{},mx=Math.max(...Object.values(sc),1);
+      [['H','High'],['M','Medium'],['L','Low'],['N','None'],['U','Uncertain']].forEach(([k,n])=>{
+        const v=sc[n]||0;setEl('sv'+k,v);const bar=document.getElementById('sb'+k);if(bar)bar.style.width=Math.round(v/mx*100)+'%';
+      });
+      const ac=s.action_counts||{},tot=s.total||1;
+      const colors={REPLACE:'#f87171',INSPECT:'#fb923c',MONITOR:'#facc15',CLEAR:'#34d399',RECHECK:'#818cf8'};
+      const el=document.getElementById('actionBars');
+      if(el)el.innerHTML=Object.entries(ac).map(([k,v])=>`<div class="at-row" title="${k}: ${v} (${Math.round(v/tot*100)}%)"><span class="at-lbl">${k}</span><div class="at-track"><div class="at-fill" style="width:${Math.round(v/Math.max(...Object.values(ac),1)*100)}%;background:${colors[k]||'#38bdf8'}"><span class="at-fill-txt">${v}</span></div></div><span class="at-pct">${Math.round(v/tot*100)}%</span></div>`).join('');
+    }
+    if(hd.success)drawTrend(hd.records);
+  }catch(e){console.error(e)}
+}
+
+function drawDonut(d,nd){const cv=document.getElementById('donutChart');if(!cv)return;const ctx=cv.getContext('2d'),t=d+nd;if(!t)return;const cx=77.5,cy=77.5,r=62,ir=42,s=-Math.PI/2,da=(d/t)*Math.PI*2;ctx.clearRect(0,0,155,155);ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,s+da,s+Math.PI*2);ctx.lineTo(cx,cy);ctx.fillStyle='rgba(52,211,153,.8)';ctx.fill();ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,s,s+da);ctx.lineTo(cx,cy);ctx.fillStyle='rgba(248,113,113,.88)';ctx.fill();ctx.beginPath();ctx.arc(cx,cy,ir,0,Math.PI*2);ctx.fillStyle='rgba(8,14,28,.95)';ctx.fill()}
+
+function drawTrend(records){
+  const cv = document.getElementById('trendChart');
+  if (!cv) return;
+
+  const ctx = cv.getContext('2d');
+  const W = cv.offsetWidth || 500;
+  const H = cv.height || 180;
+
+  cv.width = W;
+  cv.height = H;
+
+  const byTime = {};
+
+  records.forEach(r => {
+    const ts = r.timestamp || '';
+    if (!ts) return;
+
+    const [date, time] = ts.split(' ');
+
+    // 🔥 KEY FIX: if same day → use time also
+    const key = time ? `${date} ${time.slice(0,5)}` : date;
+
+    if (!byTime[key]) byTime[key] = { t: 0, def: 0 };
+
+    byTime[key].t++;
+    if (r.prediction === 'Defect') byTime[key].def++;
+  });
+
+  let labels = Object.keys(byTime).sort();
+  let tots = labels.map(k => byTime[k].t);
+  let defs = labels.map(k => byTime[k].def);
+
+  // No data
+  if (labels.length === 0) {
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#64748b';
+    ctx.font = '12px JetBrains Mono';
+    ctx.textAlign = 'center';
+    ctx.fillText('No analysis data yet', W/2, H/2);
+    return;
+  }
+
+  // Single point fallback
+  if (labels.length === 1) {
+    labels.push(labels[0] + ' ');
+    tots.push(tots[0]);
+    defs.push(defs[0]);
+  }
+
+  const pad = { t:15, r:15, b:30, l:35 };
+  const cw = W - pad.l - pad.r;
+  const ch = H - pad.t - pad.b;
+  const mx = Math.max(...tots, 1);
+  const step = cw / (labels.length - 1);
+
+  ctx.clearRect(0,0,W,H);
+
+  // Grid
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + ch - (i/4)*ch;
+
+    ctx.beginPath();
+    ctx.moveTo(pad.l, y);
+    ctx.lineTo(pad.l + cw, y);
+    ctx.strokeStyle = 'rgba(51,65,85,.4)';
+    ctx.stroke();
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '9px JetBrains Mono';
+    ctx.fillText(Math.round(mx*i/4), 2, y+3);
+  }
+
+  // Labels (🔥 show time now)
+  ctx.fillStyle = '#475569';
+  ctx.textAlign = 'center';
+  ctx.font = '9px JetBrains Mono';
+
+  labels.forEach((l,i) => {
+    if (i % Math.ceil(labels.length / 6) === 0){
+      const parts = l.split(' ');
+      const label = parts.length > 1 ? parts[1] : parts[0].slice(5);
+      ctx.fillText(label, pad.l + i*step, H-5);
+    }
+  });
+
+  function line(data, color, fillColor){
+    const pts = data.map((v,i)=>({
+      x: pad.l + i*step,
+      y: pad.t + ch - (v/mx)*ch
+    }));
+
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pad.t + ch);
+    pts.forEach(p=>ctx.lineTo(p.x,p.y));
+    ctx.lineTo(pts[pts.length-1].x, pad.t + ch);
+    ctx.closePath();
+    ctx.fillStyle = fillColor;
+    ctx.fill();
+
+    ctx.beginPath();
+    pts.forEach((p,i)=> i===0 ? ctx.moveTo(p.x,p.y) : ctx.lineTo(p.x,p.y));
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    pts.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,3,0,Math.PI*2);
+      ctx.fillStyle = color;
+      ctx.fill();
+    });
+  }
+
+  line(tots, '#38bdf8', 'rgba(56,189,248,.06)');
+  line(defs, '#f87171', 'rgba(248,113,113,.06)');
+  if(window.registerChartMeta){
+    const points=[
+      ...tots.map((v,i)=>({x:pad.l+i*step,y:pad.t+ch-(v/mx)*ch,label:labels[i],series:'Total analyzed',value:v,color:'#38bdf8'})),
+      ...defs.map((v,i)=>({x:pad.l+i*step,y:pad.t+ch-(v/mx)*ch,label:labels[i],series:'Defects',value:v,color:'#f87171'}))
+    ];
+    registerChartMeta('trendChart',{points});
+    enhanceDashboardInteractions();
+  }
+}
+
+async function expCSV(){const r=await fetch('/api/history?limit=10000');const d=await r.json();if(!d.success||!d.records.length){showToast('No data','warning');return}const h=Object.keys(d.records[0]);const rows=d.records.map(r=>h.map(k=>`"${(r[k]||'').toString().replace(/"/g,'""')}"`).join(','));const csv=[h.join(','),...rows].join('\n');const b=new Blob([csv],{type:'text/csv'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='EL_Overview.csv';a.click()}
+async function clearHistory(){if(!confirm('Clear ALL history?'))return;const r=await fetch('/api/clear-history',{method:'POST'});const d=await r.json();if(d.success){loadOverview();showToast('History cleared','success')}}
+
+document.addEventListener('DOMContentLoaded',loadOverview);
+</script>
+<script src="/static/js/shared.js"></script>
+</body>
+</html>

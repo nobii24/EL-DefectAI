@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-Defect — Industrial Raw EL Analysis</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.industrial-grid{display:grid;grid-template-columns:1fr .78fr;gap:1rem}.raw-panel{background:linear-gradient(135deg,rgba(12,20,38,.88),rgba(15,23,42,.72));border:1px solid rgba(51,65,85,.5);border-radius:12px;padding:1rem;box-shadow:0 18px 50px rgba(0,0,0,.18)}.drop{border:2px dashed #334155;border-radius:10px;min-height:260px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;background:rgba(15,23,42,.45);transition:.2s}.drop:hover,.drop.over{border-color:#fb7185;background:rgba(251,113,133,.06)}.drop-icon{font-size:2.8rem;margin-bottom:.55rem}.preview{display:none;gap:.8rem;align-items:center}.preview img{max-height:300px;max-width:100%;border-radius:10px;border:1px solid rgba(51,65,85,.55)}.kicker{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:#64748b;margin-bottom:.6rem}.result-main{font-size:1.55rem;font-weight:800;margin-bottom:.65rem}.metric-grid-i{display:grid;grid-template-columns:repeat(2,1fr);gap:.65rem}.mi{background:rgba(30,41,59,.55);border:1px solid rgba(51,65,85,.45);border-radius:10px;padding:.75rem}.mi-l{font-family:'JetBrains Mono',monospace;font-size:.54rem;text-transform:uppercase;letter-spacing:.1em;color:#64748b}.mi-v{font-size:1rem;font-weight:700;color:#e2e8f0;margin-top:.25rem}.score-row{display:grid;grid-template-columns:110px 1fr 56px;align-items:center;gap:.55rem;margin:.45rem 0;font-family:'JetBrains Mono',monospace;font-size:.66rem;color:#94a3b8}.score-bg{height:5px;background:#1e293b;border-radius:99px;overflow:hidden}.score-fill{height:100%;border-radius:99px}.visuals{margin-top:1rem}.visual-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}.viz{position:relative;background:linear-gradient(180deg,rgba(15,23,42,.92),rgba(2,6,23,.9));border:1px solid rgba(51,65,85,.65);border-radius:10px;padding:.7rem;box-shadow:0 16px 42px rgba(0,0,0,.22)}.viz:before{content:'';position:absolute;left:.7rem;right:.7rem;top:.7rem;height:2px;background:linear-gradient(90deg,#fb7185,#38bdf8);opacity:.5;border-radius:99px}.viz img{width:100%;border-radius:7px;cursor:zoom-in;border:1px solid rgba(148,163,184,.12)}.cap{text-align:center;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#cbd5e1;margin:.5rem auto 0;width:max-content;max-width:100%;background:rgba(15,23,42,.9);border:1px solid rgba(251,113,133,.18);border-radius:999px;padding:.28rem .68rem}.warn{background:rgba(250,204,21,.09);border:1px solid rgba(250,204,21,.2);color:#fde68a;border-radius:8px;padding:.5rem .65rem;font-size:.72rem;margin-bottom:.5rem}.btn-row{display:flex;gap:.7rem;margin-top:.9rem;flex-wrap:wrap}.btn-csv-i{padding:.48rem .9rem;border-radius:8px;border:1px solid rgba(56,189,248,.25);background:rgba(56,189,248,.1);color:#38bdf8;font-family:'JetBrains Mono';font-size:.72rem;cursor:pointer}.btn-csv-i:hover{background:rgba(56,189,248,.18)}.spinner-note{display:none;color:#94a3b8;font-family:'JetBrains Mono',monospace;font-size:.75rem;margin-top:.7rem}.feature-list{margin-top:.8rem;display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem}.feature-pill{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#94a3b8;background:rgba(15,23,42,.75);border:1px solid rgba(51,65,85,.45);border-radius:6px;padding:.45rem}.legend-note{font-size:.74rem;color:#64748b;line-height:1.5;margin-top:.65rem}.pipe-actions{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.pipe-chip{display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#94a3b8;background:rgba(15,23,42,.72);border:1px solid rgba(51,65,85,.65);border-radius:8px;padding:.42rem .72rem;transition:.2s}.pipe-chip:hover{color:#e2e8f0;border-color:#fb7185;background:rgba(251,113,133,.1);transform:translateY(-1px)}@media(max-width:1000px){.industrial-grid,.visual-grid{grid-template-columns:1fr}.feature-list{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+{% set active_page = 'analyze' %}
+{% include '_base_sidebar.html' %}
+<main class="main-content" id="mainContent">
+  <div class="topbar"><div><div class="topbar-title">🏭 <span>Industrial Raw EL Analysis</span></div><div class="topbar-sub">Full-image classification · 12 defect families · Grad-CAM · power-loss estimate</div></div><div class="pipe-actions"><a class="pipe-chip" href="/analyze">▦ Pipeline Home</a><a class="pipe-chip" href="/local-analyze">⚡ Switch Pipeline</a><a class="pipe-chip" href="/overview">📊 Overview</a></div></div>
+  <div class="industrial-grid">
+    <section class="raw-panel">
+      <div class="kicker">Input Image</div>
+      <div id="drop" class="drop" onclick="fileInput.click()" ondrop="dropFile(event)" ondragover="dragOver(event)" ondragleave="dragLeave(event)">
+        <div><div class="drop-icon">🏭</div><div style="font-weight:700;color:#e2e8f0">Drop raw EL image here or click to upload</div><div style="font-family:'JetBrains Mono';font-size:.72rem;color:#64748b;margin-top:.35rem">PNG · JPG · JPEG · full module/raw cell</div></div>
+      </div>
+      <input id="fileInput" type="file" accept=".png,.jpg,.jpeg" hidden onchange="selectFile(event)">
+      <div class="preview" id="preview"><img id="prevImg" src="" alt="Preview"><div><div id="fileName" style="font-family:'JetBrains Mono';color:#94a3b8;font-size:.76rem"></div><div class="btn-row"><button class="btn-primary" onclick="analyzeIndustrial()">Analyze Image</button><button class="btn-secondary" onclick="resetIndustrial()">Reset</button></div><div class="spinner-note" id="spin">Running preprocessing → binary model → industrial stage 2 → Grad-CAM ...</div></div></div>
+    </section>
+    <section class="raw-panel">
+      <div class="kicker">Analysis Results</div>
+      <div id="empty" style="min-height:260px;display:flex;align-items:center;justify-content:center;color:#334155;font-family:'JetBrains Mono'">Upload an industrial EL image</div>
+      <div id="results" style="display:none">
+        <div id="warnings"></div>
+        <div class="result-main" id="pred"></div>
+        <div class="metric-grid-i">
+          <div class="mi"><div class="mi-l">Defect Type</div><div class="mi-v" id="dtype">—</div></div>
+          <div class="mi"><div class="mi-l">Confidence</div><div class="mi-v" id="conf">—</div></div>
+          <div class="mi"><div class="mi-l">Crack Size</div><div class="mi-v" id="size">—</div></div>
+          <div class="mi"><div class="mi-l">Power Loss</div><div class="mi-v" id="loss">—</div></div>
+        </div>
+        <div class="btn-row"><button class="btn-csv-i" onclick="downloadIndustrialCSV()">📄 Export CSV</button><a class="btn-csv-i" href="/industrial-batch" style="text-decoration:none">📸 Batch Analyze</a></div>
+        <div class="legend-note" id="recommendation"></div>
+        <div style="margin-top:.8rem"><div class="kicker">Stage Scores</div><div id="scores"></div></div>
+        <div class="feature-list" id="features"></div>
+      </div>
+    </section>
+  </div>
+  <section class="visuals" id="visuals" style="display:none">
+    <div class="kicker">Grad-CAM Heatmap · Region of Interest</div>
+    <div class="visual-grid">
+      <div class="viz"><img id="orig" src="" onclick="zoom(this.src)" alt="Original"><div class="cap">Original Raw EL Image</div></div>
+      <div class="viz"><img id="heat" src="" onclick="zoom(this.src)" alt="Grad-CAM"><div class="cap">Grad-CAM Overlay</div></div>
+      <div class="viz"><img id="attention" src="" onclick="zoom(this.src)" alt="Defect labels"><div class="cap">Defect Type Label Map</div></div>
+      <div class="viz"><img id="feature" src="" onclick="zoom(this.src)" alt="Defect measurements"><div class="cap">Defect Width + Confidence Map</div></div>
+    </div>
+  </section>
+  <div id="zm" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.88);align-items:center;justify-content:center;cursor:zoom-out"><img id="zmImg" style="max-width:92vw;max-height:92vh;border-radius:8px" src="" alt="Zoom"></div>
+</main>
+<script src="/static/js/shared.js"></script>
+<script>
+initNotifications({{ 'true' if user.role=='admin' else 'false' }});
+let selected=null,lastIndustrialResult=null;
+function dragOver(e){e.preventDefault();drop.classList.add('over')}function dragLeave(){drop.classList.remove('over')}function dropFile(e){e.preventDefault();drop.classList.remove('over');if(e.dataTransfer.files[0])setFile(e.dataTransfer.files[0])}function selectFile(e){if(e.target.files[0])setFile(e.target.files[0])}
+function setFile(f){if(!['image/png','image/jpeg','image/jpg'].includes(f.type)){showToast('Use PNG or JPG','warning');return}selected=f;drop.style.display='none';preview.style.display='flex';fileName.textContent=f.name;const r=new FileReader();r.onload=e=>prevImg.src=e.target.result;r.readAsDataURL(f);empty.style.display='none'}
+function resetIndustrial(){selected=null;lastIndustrialResult=null;fileInput.value='';drop.style.display='flex';preview.style.display='none';results.style.display='none';visuals.style.display='none';empty.style.display='flex'}
+async function analyzeIndustrial(){if(!selected)return;spin.style.display='block';const fd=new FormData();fd.append('image',selected);try{const res=await fetch('/api/industrial-analyze',{method:'POST',body:fd});const d=await res.json();if(!d.success){showToast(d.error||'Analysis failed','error');return}render(d);showToast(`Industrial analysis: ${d.prediction} ${d.defect_type?'- '+d.defect_type:''}`,'success',4500)}catch(e){showToast(e.message,'error')}finally{spin.style.display='none'}}
+function render(d){lastIndustrialResult=d;results.style.display='block';visuals.style.display='block';const color=d.color_hex||'#38bdf8';pred.textContent=d.is_defect?'DEFECT':'NON-DEFECT';pred.style.color=color;dtype.textContent=d.defect_type||'—';conf.textContent=d.confidence;size.textContent=d.crack_size||'None';loss.textContent=d.power_loss||'0.00%';recommendation.innerHTML=`<b style="color:${color}">${d.action}</b> — ${d.recommendation}`;warnings.innerHTML=(d.quality?.warnings||[]).map(w=>`<div class="warn">${w}</div>`).join('');scores.innerHTML=Object.entries(d.all_scores||{}).map(([k,v])=>{const p=parseFloat(v)||0,c=k==='Defect'?'#fb7185':'#34d399';return `<div class="score-row"><span>${k}</span><div class="score-bg"><div class="score-fill" style="width:${p}%;background:${c}"></div></div><span>${v}</span></div>`}).join('');features.innerHTML=[...Object.entries(d.industrial_features||{}).slice(0,6),...(d.measurement_note?[['measurement',d.measurement_note]]:[])].map(([k,v])=>`<div class="feature-pill">${k.replaceAll('_',' ')}: <b>${v}</b></div>`).join('');orig.src=`data:image/png;base64,${d.original_b64}`;heat.src=`data:image/png;base64,${d.heatmap_b64}`;attention.src=`data:image/png;base64,${d.attention_b64}`;feature.src=`data:image/png;base64,${d.feature_b64}`}
+function escCsv(v){const s=String(v??'');return /[",\n]/.test(s)?`"${s.replace(/"/g,'""')}"`:s}
+function downloadIndustrialCSV(){if(!lastIndustrialResult){showToast('Analyze an image first','warning');return}const d=lastIndustrialResult;const rows=[['Field','Value'],['Image',selected?.name||d.image_name||''],['Pipeline','Industrial Raw EL'],['Prediction',d.prediction||''],['Defect Type',d.defect_type||''],['Confidence',d.confidence||''],['Micro/Macro Crack Size',d.crack_size||''],['Measurement Note',d.measurement_note||''],['Power Loss',d.power_loss||''],['Severity',d.severity||''],['Action',d.action||'']];rows.push([]);rows.push(['Feature','Value']);Object.entries(d.industrial_features||{}).forEach(([k,v])=>rows.push([k.replaceAll('_',' '),v]));const csv=rows.map(r=>r.map(escCsv).join(',')).join('\n');const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`${(selected?.name||'industrial_analysis').replace(/\.[^.]+$/,'')}_industrial_analysis.csv`;a.click();URL.revokeObjectURL(a.href);showToast('Industrial CSV exported','success',2500)}
+function zoom(src){zmImg.src=src;zm.style.display='flex'}
+</script>
+</body>
+</html>

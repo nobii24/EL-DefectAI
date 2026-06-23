@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-Defect — Select Analyze Pipeline</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.chooser{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:1rem;margin-top:1.5rem}
+.pipe-card{background:rgba(12,20,38,.82);border:1px solid rgba(51,65,85,.55);border-radius:8px;padding:1.4rem;text-decoration:none;position:relative;overflow:hidden;transition:all .22s;min-height:240px;display:flex;flex-direction:column;justify-content:space-between}
+.pipe-card:hover{transform:translateY(-3px);border-color:var(--pc);box-shadow:0 14px 38px rgba(0,0,0,.28)}
+.pipe-card:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--pc)}
+.pipe-k{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pc);margin-bottom:.7rem}
+.pipe-title{font-size:1.65rem;font-weight:700;color:#e2e8f0;letter-spacing:-.03em}
+.pipe-sub{font-size:.84rem;color:#64748b;line-height:1.55;margin-top:.45rem;max-width:520px}
+.pipe-list{display:grid;gap:.45rem;margin-top:1.1rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#94a3b8}
+.pipe-action{margin-top:1.1rem;color:#f8fafc;font-weight:700;font-size:.9rem}
+.mode-note{margin-top:1rem;background:rgba(56,189,248,.06);border:1px solid rgba(56,189,248,.14);border-radius:8px;padding:.85rem 1rem;color:#94a3b8;font-size:.8rem}
+@media(max-width:850px){.chooser{grid-template-columns:1fr}.pipe-card{min-height:210px}}
+</style>
+</head>
+<body>
+{% set active_page = 'analyze' %}
+{% include '_base_sidebar.html' %}
+<main class="main-content" id="mainContent">
+  <div class="topbar">
+    <div><div class="topbar-title">🔍 <span>Choose Analysis Pipeline</span></div>
+    <div class="topbar-sub">Select local structured cell analysis or industrial raw EL inspection</div></div>
+  </div>
+  <div class="chooser">
+    <a class="pipe-card" href="/local-analyze" style="--pc:#38bdf8">
+      <div>
+        <div class="pipe-k">Residential / Local</div>
+        <div class="pipe-title">Local (Residential) Structured Mode</div>
+        <div class="pipe-sub">Grid-based R1C1 mapping, per-cell crack type, crack size, defect count, power-loss estimate, Grad-CAM, and cell map output.</div>
+        <div class="pipe-list"><span>▦ Cell grid analysis</span><span>◎ Crack type + size</span><span>▣ Grad-CAM + explainable maps</span></div>
+      </div>
+      <div class="pipe-action">Open Local Analyze →</div>
+    </a>
+    <a class="pipe-card" href="/industrial-analyze" style="--pc:#fb7185">
+      <div>
+        <div class="pipe-k">Industrial / Raw EL</div>
+        <div class="pipe-title">Industrial Mode</div>
+        <div class="pipe-sub">Full-module raw EL classification with two-stage prediction, 12 defect families, crack size, power-loss estimate, and extra feature visuals.</div>
+        <div class="pipe-list"><span>◇ Full image classification</span><span>◇ 12 industrial defect types</span><span>◇ Heatmap + localization + feature extraction</span></div>
+      </div>
+      <div class="pipe-action">Open Industrial Analyze →</div>
+    </a>
+  </div>
+  <div class="mode-note">Local mode is the structured residential grid pipeline. Industrial mode remains the separate raw EL inspection pipeline.</div>
+</main>
+<script src="/static/js/shared.js"></script>
+<script>initNotifications({{ 'true' if user.role=='admin' else 'false' }});</script>
+</body>
+</html>

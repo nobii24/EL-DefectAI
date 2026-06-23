@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-Defect — Analyze</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.slider-wrap{margin:.55rem 0;display:flex;align-items:center;gap:.7rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#475569}
+.ints{flex:1;-webkit-appearance:none;height:3px;border-radius:2px;background:linear-gradient(90deg,#38bdf8,#818cf8);outline:none;cursor:pointer}
+.ints::-webkit-slider-thumb{-webkit-appearance:none;width:13px;height:13px;border-radius:50%;background:#38bdf8;cursor:pointer;box-shadow:0 0 8px rgba(56,189,248,.4)}
+.notif-wrap{position:relative;cursor:pointer}
+.notif-count{position:absolute;top:-4px;right:-6px;background:#f87171;color:#fff;font-size:.52rem;font-family:'JetBrains Mono',monospace;width:15px;height:15px;border-radius:50%;display:none;align-items:center;justify-content:center;font-weight:700}
+.notif-panel{display:none;position:absolute;right:0;top:2.2rem;width:330px;background:rgba(8,14,28,.98);border:1px solid #334155;border-radius:12px;padding:1rem;z-index:999;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.notif-panel-hd{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:#475569;margin-bottom:.6rem;display:flex;align-items:center;justify-content:space-between}
+.tag-wrap{display:flex;gap:.5rem;margin-top:.5rem}
+.tag-in{flex:1;background:rgba(30,41,59,.8);border:1px solid #334155;border-radius:8px;color:#f1f5f9;font-family:'JetBrains Mono',monospace;font-size:.72rem;padding:.32rem .65rem;outline:none;transition:border-color .2s}
+.tag-in:focus{border-color:#38bdf8}
+.tag-btn{padding:.32rem .7rem;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.28);border-radius:8px;color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:.68rem;cursor:pointer;white-space:nowrap;transition:all .2s}
+.tag-btn:hover{background:rgba(56,189,248,.22)}
+.cell-controls{display:grid;grid-template-columns:repeat(6,1fr);gap:.55rem;margin-top:.75rem}
+.cell-controls label{display:flex;flex-direction:column;gap:.25rem;font-family:'JetBrains Mono',monospace;font-size:.56rem;color:#64748b;text-transform:uppercase;letter-spacing:.08em}
+.cell-controls input,.cell-controls select{background:rgba(30,41,59,.8);border:1px solid #334155;border-radius:8px;color:#e2e8f0;padding:.42rem .55rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;outline:none}
+.compose-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;margin-top:.7rem}
+.compose-status{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#38bdf8;margin-top:.45rem;display:none}
+.cell-map-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem}
+.cell-table{max-height:360px;overflow:auto;border:1px solid rgba(51,65,85,.45);border-radius:10px}
+.cell-row{display:grid;grid-template-columns:70px 1fr 88px;gap:.5rem;padding:.48rem .65rem;border-bottom:1px solid rgba(51,65,85,.35);font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#94a3b8}
+.cell-row:last-child{border-bottom:0}
+.cell-row.defect{color:#fecaca;background:rgba(248,113,113,.08)}
+.cell-row.ok{color:#bbf7d0;background:rgba(52,211,153,.05)}
+.cell-id-card{margin-top:.75rem;border:1px solid rgba(56,189,248,.18);background:rgba(56,189,248,.06);border-radius:10px;padding:.75rem;font-family:'JetBrains Mono',monospace;display:none}
+.cell-id-title{font-size:.56rem;letter-spacing:.12em;text-transform:uppercase;color:#38bdf8;margin-bottom:.35rem}
+.cell-id-main{font-size:.82rem;color:#e2e8f0;font-weight:700}
+.cell-id-sub{font-size:.62rem;color:#64748b;margin-top:.28rem}
+.pipe-actions{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.pipe-chip{display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#94a3b8;background:rgba(15,23,42,.72);border:1px solid rgba(51,65,85,.65);border-radius:8px;padding:.42rem .72rem;transition:all .2s}
+.pipe-chip:hover{color:#e2e8f0;border-color:#38bdf8;background:rgba(56,189,248,.1);transform:translateY(-1px)}
+.heatmap-img-wrap{position:relative;background:linear-gradient(180deg,rgba(15,23,42,.9),rgba(2,6,23,.9));border:1px solid rgba(51,65,85,.65);border-radius:8px;padding:.55rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.03),0 16px 42px rgba(0,0,0,.22)}
+.heatmap-img-wrap:before{content:'';position:absolute;left:.55rem;right:.55rem;top:.55rem;height:2px;background:linear-gradient(90deg,#38bdf8,#fb7185);opacity:.55;border-radius:99px}
+.heatmap-img{border-radius:7px;border:1px solid rgba(148,163,184,.14);background:#020617}
+.heatmap-caption{margin-top:.5rem;font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#64748b;text-align:center;letter-spacing:.04em}
+.map-nameplate{display:inline-flex;align-items:center;justify-content:center;min-width:120px;margin:.55rem auto 0;padding:.3rem .7rem;border-radius:999px;background:rgba(15,23,42,.9);border:1px solid rgba(56,189,248,.18);color:#cbd5e1;font-family:'JetBrains Mono',monospace;font-size:.62rem}
+.btn-csv{background:linear-gradient(135deg,#0f766e,#0284c7)!important}
+@media(max-width:900px){.cell-controls,.cell-map-grid,.compose-row{grid-template-columns:1fr}}
+{% include '_base_sidebar.html' %}
+</style>
+</head>
+<body>
+{% set active_page = 'analyze' %}
+{% include '_base_sidebar.html' %}
+
+<main class="main-content" id="mainContent">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">⚡ <span>Local (Residential) Structured Pipeline</span></div>
+      <div class="topbar-sub">Grid-based R1C1 analysis · crack type · crack size · power loss · Grad-CAM</div>
+    </div>
+    <div class="pipe-actions">
+      <a class="pipe-chip" href="/analyze">▦ Pipeline Home</a>
+      <a class="pipe-chip" href="/industrial-analyze">🏭 Switch Pipeline</a>
+      <a class="pipe-chip" href="/overview">📊 Overview</a>
+      <div class="notif-wrap" onclick="toggleNotifPanel()">
+        <span style="font-size:1.2rem">🔔</span>
+        <span class="notif-count" id="notifCount">0</span>
+        <div class="notif-panel" id="notifPanel">
+          <div class="notif-panel-hd">
+            <span>🔔 Live Activity</span>
+            <span style="color:#38bdf8;font-size:.62rem">{{ 'All users' if user.role=='admin' else 'Other users' }}</span>
+          </div>
+          <div id="notifList" style="font-size:.76rem;color:#94a3b8;max-height:180px;overflow-y:auto"></div>
+        </div>
+      </div>
+      <div class="topbar-badge" id="deviceBadge">ResNet50 · — · 224px</div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="col-left">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-dot"></span><span class="panel-label">Input Image</span></div>
+        <div class="panel-body">
+          <div class="upload-zone" id="uploadZone"
+               onclick="document.getElementById('fileInput').click()"
+               ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)">
+            <div class="upload-icon">📁</div>
+            <div class="upload-text">Drop EL image here or click to upload</div>
+            <div class="upload-sub">PNG · JPG · JPEG</div>
+          </div>
+          <input type="file" id="fileInput" accept=".png,.jpg,.jpeg" style="display:none" onchange="handleFileSelect(event)">
+          <input type="file" id="cellFilesInput" accept=".png,.jpg,.jpeg" multiple style="display:none" onchange="handleCellFilesSelect(event)">
+          <input type="file" id="cellFolderInput" accept=".png,.jpg,.jpeg" multiple webkitdirectory directory style="display:none" onchange="handleCellFilesSelect(event)">
+          <div class="compose-row">
+            <button class="btn-secondary" onclick="pickRandomImage()" style="flex:1;padding:.5rem">🎲 Random Image</button>
+            <button class="btn-secondary" onclick="document.getElementById('cellFilesInput').click()" style="flex:1;padding:.5rem">▦ Add Cell</button>
+            <button class="btn-secondary" onclick="document.getElementById('cellFolderInput').click()" style="flex:1;padding:.5rem">📁 Cell Folder</button>
+            <button class="btn-secondary" onclick="createGridFromQueuedCells()" style="flex:1;padding:.5rem">▣ Create Grid</button>
+          </div>
+          <div class="compose-status" id="composeStatus"></div>
+          <div class="slider-wrap">
+            <span>Heatmap Intensity</span>
+            <input type="range" class="ints" id="intensitySlider" min="20" max="80" value="55">
+            <span id="intensityVal">55%</span>
+          </div>
+          <div class="cell-controls">
+            <label>Panel ID<input id="panelId" type="text" value="Loading..." readonly></label>
+            <label>String ID<input id="stringId" type="text" value="Loading..." readonly></label>
+            <label>Rows<input id="cellRows" type="number" min="1" max="12" value="2"></label>
+            <label>Cols<input id="cellCols" type="number" min="1" max="12" value="2"></label>
+            <label>Method
+              <select id="cellMethod">
+                <option value="grid">Method 1 · Grid</option>
+                <option value="hough">Method 2 · Advanced</option>
+              </select>
+            </label>
+            <label>Resize
+              <select id="cellResize">
+                <option value="true">Fixed 600×1000</option>
+                <option value="false">Original size</option>
+              </select>
+            </label>
+          </div>
+          <div class="img-preview-wrap" id="imgPreviewWrap" style="display:none">
+            <img id="imgPreview" class="img-preview" src="" alt="Preview">
+            <div class="img-name" id="imgName"></div>
+            <button class="btn-secondary" onclick="resetImage()">✖ Reset</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="col-right">
+      <div class="panel">
+        <div class="panel-header"><span class="panel-dot"></span><span class="panel-label">Analysis Results</span></div>
+        <div class="panel-body">
+          <div class="empty-state" id="emptyState"><div class="empty-icon">🔬</div><div class="empty-text">Upload an EL image and click Analyze</div></div>
+          <button class="btn-primary" id="analyzeBtn" onclick="analyzeImage()" style="display:none">⚡ Analyze Image</button>
+          <div class="spinner-wrap" id="spinnerWrap" style="display:none"><div class="spinner"></div><div class="spinner-text">Running EL defect inference + Grad-CAM ...</div></div>
+          <div id="resultsWrap" style="display:none">
+            <div id="qualityWarnings"></div>
+            <div class="pred-block" id="predBlock"><div class="pred-icon" id="predIcon"></div><div><div class="pred-label" id="predLabel"></div><div class="pred-sub">EL defect prediction · saved to history</div></div></div>
+            <div class="metric-grid">
+              <div class="metric-tile"><div class="metric-tile-label">Confidence</div><div class="metric-tile-value" id="metricConf"></div></div>
+              <div class="metric-tile"><div class="metric-tile-label">Severity</div><div class="metric-tile-value" id="metricSev"></div></div>
+            </div>
+            <div class="metric-grid" id="structuredMetrics" style="margin-top:.65rem;display:none">
+              <div class="metric-tile"><div class="metric-tile-label">Defective Cells</div><div class="metric-tile-value" id="metricCells">—</div></div>
+              <div class="metric-tile"><div class="metric-tile-label">Power Loss</div><div class="metric-tile-value" id="metricLoss">—</div></div>
+              <div class="metric-tile"><div class="metric-tile-label">Primary Crack Type</div><div class="metric-tile-value" id="metricType">—</div></div>
+              <div class="metric-tile"><div class="metric-tile-label">Crack Size</div><div class="metric-tile-value" id="metricSize">—</div></div>
+            </div>
+            <div class="prog-wrap"><div class="prog-track"><div class="prog-fill" id="progFill"></div></div></div>
+            <div class="reco-strip" id="recoStrip"></div>
+            <div class="score-header">Class Scores</div>
+            <div id="scoreBars"></div>
+            <div class="cell-id-card" id="cellIdCard">
+              <div class="cell-id-title">Cell Identification</div>
+              <div class="cell-id-main" id="cellIdMain"></div>
+              <div class="cell-id-sub" id="cellIdSub"></div>
+            </div>
+            <div style="margin-top:.6rem">
+              <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;color:#475569;margin-bottom:.28rem">🗂️ Engineer Note / Tag</div>
+              <div class="tag-wrap">
+                <input class="tag-in" id="tagInput" type="text" placeholder="Add a note for this analysis (saved locally)...">
+                <button class="tag-btn" onclick="saveTag()">💾 Save</button>
+              </div>
+              <div id="savedTagDisplay" style="font-family:'JetBrains Mono',monospace;font-size:.65rem;color:#38bdf8;margin-top:.3rem;display:none"></div>
+            </div>
+            <div style="font-size:.62rem;color:#33334a;font-family:'JetBrains Mono',monospace;margin-top:.45rem">
+              Analyzed by: <span id="analyzedBy" style="color:#38bdf8"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="heatmap-section" id="heatmapSection" style="display:none">
+    <div class="heatmap-header">
+      <span class="heatmap-label">Grad-CAM · EL Crack Region of Interest</span>
+      <span class="heatmap-tag">layer4 · ResNet50 · 🔍 Click to zoom</span>
+    </div>
+    <div class="heatmap-body">
+      <div class="heatmap-grid">
+        <div class="heatmap-img-wrap">
+          <img id="origImg" class="heatmap-img" src="" alt="Original" title="Click to zoom" style="cursor:zoom-in" onclick="openZoom(this.src)">
+          <div class="map-nameplate">Original EL Image</div>
+        </div>
+        <div class="heatmap-img-wrap">
+          <img id="camImg" class="heatmap-img" src="" alt="Grad-CAM" title="Click to zoom" style="cursor:zoom-in" onclick="openZoom(this.src)">
+          <div class="map-nameplate">Grad-CAM Overlay</div>
+        </div>
+        <div class="legend">
+          <div class="legend-title">How to Read</div>
+          <div class="legend-row"><div class="legend-dot" style="background:#ff4444"></div><div><div class="legend-lbl">Red/Yellow</div><div class="legend-desc">Crack region</div></div></div>
+          <div class="legend-row"><div class="legend-dot" style="background:#4488ff"></div><div><div class="legend-lbl">Blue/Purple</div><div class="legend-desc">Healthy areas</div></div></div>
+          <div class="legend-note">Grad-CAM via layer4 of ResNet50.</div>
+        </div>
+      </div>
+      <div class="save-row">
+        <button class="btn-save" id="saveBtn" onclick="saveResult()">💾 Save Result</button>
+        <button class="btn-save btn-csv" id="csvBtn" onclick="downloadLocalCSV()">📄 CSV</button>
+        <button class="btn-save" id="cellMapBtn" onclick="analyzePanelCells()" style="display:none;background:linear-gradient(135deg,#0f766e,#2563eb)">▦ Cell Map</button>
+        <button class="btn-save" id="pdfBtn" onclick="downloadPDF()" style="background:linear-gradient(135deg,#2a2a8a,#8a2a5a)">📄 PDF Report</button>
+        <a href="/batch" class="btn-save" style="text-decoration:none;display:inline-block;background:linear-gradient(135deg,#1a4a1a,#2a7a2a)">📸 Batch Analyze</a>
+        <div class="save-msg" id="saveMsg"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="heatmap-section" id="cellMapSection" style="display:none">
+    <div class="heatmap-header">
+      <span class="heatmap-label">Solar Cell Location Map</span>
+      <span class="heatmap-tag" id="cellMapMeta">Grid split</span>
+    </div>
+    <div class="heatmap-body">
+      <div class="cell-map-grid">
+        <div class="heatmap-img-wrap">
+          <img id="cellMapImg" class="heatmap-img" src="" alt="Cell defect map" title="Click to zoom" style="cursor:zoom-in" onclick="openZoom(this.src)">
+          <div class="map-nameplate">Cell Location Map</div>
+        </div>
+        <div>
+          <div class="legend-title" style="margin-bottom:.6rem">Defective Cells</div>
+          <div class="cell-table" id="cellTable"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="heatmap-section" id="structuredMapsSection" style="display:none">
+    <div class="heatmap-header">
+      <span class="heatmap-label">Defect Type Map · Crack Size Map</span>
+      <span class="heatmap-tag">Cell-level labels · R1C1 grid</span>
+    </div>
+    <div class="heatmap-body">
+      <div class="heatmap-grid">
+        <div class="heatmap-img-wrap">
+          <img id="defectTypeMapImg" class="heatmap-img" src="" alt="Defect Type Map" title="Click to zoom" style="cursor:zoom-in" onclick="openZoom(this.src)">
+          <div class="map-nameplate">Defect Type Map</div>
+        </div>
+        <div class="heatmap-img-wrap">
+          <img id="crackSizeMapImg" class="heatmap-img" src="" alt="Crack Size Map" title="Click to zoom" style="cursor:zoom-in" onclick="openZoom(this.src)">
+          <div class="map-nameplate">Crack Size Map</div>
+        </div>
+        <div class="legend">
+          <div class="legend-title">Cell Metrics</div>
+          <div class="legend-row"><div class="legend-dot" style="background:#f97316"></div><div><div class="legend-lbl">Type</div><div class="legend-desc">single · cross · dendritic · cell-piercing · breakage</div></div></div>
+          <div class="legend-row"><div class="legend-dot" style="background:#22c55e"></div><div><div class="legend-lbl">Size</div><div class="legend-desc">Micro &lt; 1mm · Macro ≥ 1mm with estimated µm/mm ranges</div></div></div>
+          <div class="legend-note">Power loss is estimated from crack type, size, confidence, and affected cell count.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="zoomModal" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.88);align-items:center;justify-content:center;cursor:zoom-out;backdrop-filter:blur(4px)">
+    <img id="zoomImg" style="max-width:90vw;max-height:90vh;border-radius:10px" src="" alt="Zoom">
+  </div>
+</main>
+
+<script src="/static/js/shared.js"></script>
+<script src="/static/js/app.js"></script>
+<script>
+const sl=document.getElementById('intensitySlider'),vl=document.getElementById('intensityVal');
+sl.addEventListener('input',()=>vl.textContent=sl.value+'%');
+
+// Init notifications - BOTH admin and engineer get popups
+initNotifications({{ 'true' if user.role=='admin' else 'false' }});
+
+// Load user badge for admin
+{% if user.role == 'admin' %}
+fetch('/api/users').then(r=>r.json()).then(d=>{if(d.success){const b=document.getElementById('userBadge');if(b){b.textContent=d.users.length;b.style.display='inline-block'}}});
+{% endif %}
+
+function openZoom(src){const m=document.getElementById('zoomModal');document.getElementById('zoomImg').src=src;m.style.display='flex'}
+
+function saveTag(){
+  const v=document.getElementById('tagInput').value.trim();
+  if(!v){showToast('Enter a note first','warning');return}
+  const key='tag_'+(window.lastImageName||'unknown');
+  localStorage.setItem(key,v);
+  showToast('Note saved: '+v,'success',3000);
+  document.getElementById('tagInput').value='';
+  const disp=document.getElementById('savedTagDisplay');
+  disp.textContent='📝 Note saved: '+v;disp.style.display='block';
+}
+
+// Show existing note when result loads
+document.addEventListener('analysis_complete', e=>{
+  const key='tag_'+(window.lastImageName||'');
+  const saved=localStorage.getItem(key);
+  if(saved){
+    const disp=document.getElementById('savedTagDisplay');
+    disp.textContent='📝 Existing note: '+saved;disp.style.display='block';
+    document.getElementById('tagInput').value=saved;
+  }
+});
+</script>
+<script src="/static/js/shared.js"></script>
+</body>
+</html>

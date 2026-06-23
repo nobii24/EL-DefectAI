@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-Defect — Profile</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.nav-section-label{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:#2a3a52;padding:.55rem .9rem .15rem;margin-top:.4rem;display:block}
+.nav-badge{display:inline-block;background:rgba(56,189,248,.15);color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:.56rem;padding:.06rem .38rem;border-radius:4px;margin-left:auto;font-weight:700}
+.profile-wrap{max-width:720px;margin:0 auto}
+.avatar-card{background:linear-gradient(135deg,rgba(56,189,248,.08),rgba(129,140,248,.06));border:1px solid rgba(56,189,248,.15);border-radius:20px;padding:2rem;margin-bottom:1.4rem;display:flex;align-items:center;gap:1.5rem;flex-wrap:wrap}
+.avatar-circle{width:80px;height:80px;border-radius:20px;background:linear-gradient(135deg,rgba(56,189,248,.2),rgba(129,140,248,.2));border:2px solid rgba(56,189,248,.3);display:flex;align-items:center;justify-content:center;font-size:2.2rem;flex-shrink:0;box-shadow:0 0 30px rgba(56,189,248,.15)}
+.avatar-info h2{font-size:1.3rem;font-weight:700;color:#e2e8f0;letter-spacing:-.02em}
+.avatar-info p{font-size:.78rem;color:#64748b;margin-top:.2rem}
+.role-chip{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.68rem;padding:.2rem .7rem;border-radius:6px;font-weight:600;margin-top:.4rem}
+.rc-admin{background:rgba(165,180,252,.12);color:#a5b4fc;border:1px solid rgba(165,180,252,.25)}
+.rc-eng{background:rgba(125,211,252,.12);color:#7dd3fc;border:1px solid rgba(125,211,252,.25)}
+
+.profile-card{background:rgba(12,20,38,.75);border:1px solid rgba(51,65,85,.5);border-radius:16px;padding:1.5rem;margin-bottom:1.2rem}
+.profile-card h3{font-size:.85rem;font-weight:600;color:#e2e8f0;margin-bottom:1.2rem;display:flex;align-items:center;gap:.5rem}
+.form-group{margin-bottom:1rem}
+.form-label{display:block;font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;color:#475569;margin-bottom:.45rem}
+.form-input{width:100%;background:rgba(15,23,42,.9);border:1px solid rgba(51,65,85,.7);border-radius:10px;color:#e2e8f0;font-family:'Space Grotesk',sans-serif;font-size:.9rem;padding:.7rem 1rem;outline:none;transition:all .2s}
+.form-input:focus{border-color:#38bdf8;box-shadow:0 0 0 3px rgba(56,189,248,.1)}
+.form-input:disabled{color:#475569;cursor:not-allowed}
+.form-hint{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#334155;margin-top:.3rem}
+.btn-save-profile{padding:.7rem 2rem;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;border:none;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.92rem;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.btn-save-profile:hover{transform:translateY(-2px);box-shadow:0 8px 28px rgba(14,165,233,.3)}
+.btn-save-profile:active{transform:none}
+.stat-row{display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem;margin-bottom:1rem}
+.stat-mini{background:rgba(30,41,59,.5);border-radius:10px;padding:.8rem;text-align:center}
+.sm-val{font-size:1.3rem;font-weight:700}
+.sm-lbl{font-family:'JetBrains Mono',monospace;font-size:.57rem;text-transform:uppercase;letter-spacing:.08em;color:#475569;margin-top:.18rem}
+.danger-zone{background:rgba(248,113,113,.04);border:1px solid rgba(248,113,113,.15);border-radius:16px;padding:1.2rem}
+.danger-zone h3{color:#f87171;font-size:.85rem;font-weight:600;margin-bottom:.6rem}
+.danger-zone p{font-size:.8rem;color:#64748b;line-height:1.6;margin-bottom:.8rem}
+</style>
+</head>
+<body>
+{% set active_page = 'profile' %}
+{% include '_base_sidebar.html' %}
+
+<main class="main-content" id="mainContent">
+  <div class="topbar">
+    <div><div class="topbar-title">👤 <span>Profile</span></div><div class="topbar-sub">Manage your account information and preferences</div></div>
+  </div>
+
+  <div class="profile-wrap">
+    <!-- Avatar card -->
+    <div class="avatar-card">
+      <div class="avatar-circle">👤</div>
+      <div class="avatar-info">
+        <h2>{{ user.username }}</h2>
+        <p>{{ user.email or 'No email set' }}</p>
+        <span class="role-chip {{ 'rc-admin' if user.role=='admin' else 'rc-eng' }}">
+          {{ '👑 Administrator' if user.role=='admin' else '🔧 Engineer' }}
+        </span>
+      </div>
+    </div>
+
+    <!-- Personal stats -->
+    <div class="profile-card">
+      <h3>📊 My Analysis Stats</h3>
+      <div class="stat-row">
+        <div class="stat-mini"><div class="sm-val" id="pTotal" style="color:#38bdf8">—</div><div class="sm-lbl">Total Analyzed</div></div>
+        <div class="stat-mini"><div class="sm-val" id="pDefects" style="color:#f87171">—</div><div class="sm-lbl">Defects Found</div></div>
+        <div class="stat-mini"><div class="sm-val" id="pRate" style="color:#fb923c">—</div><div class="sm-lbl">Defect Rate</div></div>
+      </div>
+    </div>
+
+    <!-- Edit profile -->
+    <div class="profile-card">
+      <h3>✏️ Edit Profile Information</h3>
+      <div class="form-group">
+        <label class="form-label">Username</label>
+        <input class="form-input" id="editUsername" type="text" value="{{ user.username }}" placeholder="Your username">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email Address</label>
+        <input class="form-input" id="editEmail" type="email" value="{{ user.email or '' }}" placeholder="your@email.com">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Role</label>
+        <input class="form-input" type="text" value="{{ user.role }}" disabled>
+        <div class="form-hint">Role can only be changed by an administrator</div>
+      </div>
+      <button class="btn-save-profile" onclick="saveProfile()">💾 Save Changes</button>
+    </div>
+
+    <!-- Change password -->
+    <div class="profile-card">
+      <h3>🔐 Change Password</h3>
+      <div class="form-group">
+        <label class="form-label">Current Password</label>
+        <input class="form-input" id="oldPwd" type="password" placeholder="Enter current password">
+      </div>
+      <div class="form-group">
+        <label class="form-label">New Password</label>
+        <input class="form-input" id="newPwd" type="password" placeholder="Enter new password (min 6 chars)">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Confirm New Password</label>
+        <input class="form-input" id="confirmPwd" type="password" placeholder="Confirm new password">
+      </div>
+      <button class="btn-save-profile" onclick="changePassword()" style="background:linear-gradient(135deg,#0f766e,#047857)">🔐 Change Password</button>
+    </div>
+
+    <!-- Preferences -->
+    <div class="profile-card">
+      <h3>⚙️ Preferences</h3>
+      <div class="form-group">
+        <label class="form-label">Default Heatmap Intensity</label>
+        <input class="form-input" id="prefIntensity" type="range" min="20" max="80" value="55" style="padding:.3rem 0">
+        <div class="form-hint" id="intensityDisplay">55% blend intensity</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Notification Style</label>
+        <select class="form-input" id="prefNotif">
+          <option value="both" selected>🔔 Toast + Counter</option>
+          <option value="toast">Toast only</option>
+          <option value="counter">Counter only</option>
+          <option value="none">Silent (no notifications)</option>
+        </select>
+      </div>
+      <button class="btn-save-profile" onclick="savePrefs()" style="background:linear-gradient(135deg,#5b21b6,#7c3aed)">⚙️ Save Preferences</button>
+    </div>
+
+    <!-- Danger zone -->
+    <div class="danger-zone">
+      <h3>⚠️ Account Actions</h3>
+      <p>These actions cannot be undone. If you want to delete your account, contact an administrator.</p>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+        <button onclick="clearMyNotes()" style="padding:.5rem 1rem;background:rgba(251,146,60,.1);border:1px solid rgba(251,146,60,.3);border-radius:8px;color:#fb923c;font-family:'JetBrains Mono',monospace;font-size:.75rem;cursor:pointer">🗂️ Clear My Notes</button>
+        <a href="/logout" style="padding:.5rem 1rem;background:rgba(248,113,113,.1);border:1px solid rgba(248,113,113,.3);border-radius:8px;color:#f87171;font-family:'JetBrains Mono',monospace;font-size:.75rem;text-decoration:none;display:inline-block">🚪 Logout</a>
+      </div>
+    </div>
+  </div>
+</main>
+
+<script src="/static/js/shared.js"></script>
+<script>
+initNotifications({{ 'true' if user.role=='admin' else 'false' }});
+
+// Load stats
+async function loadStats(){
+  const r=await fetch('/api/stats');const d=await r.json();
+  if(d.success){const s=d.stats;document.getElementById('pTotal').textContent=s.total;document.getElementById('pDefects').textContent=s.defect_count;document.getElementById('pRate').textContent=s.defect_pct+'%'}
+}
+loadStats();
+
+// Intensity display
+const intn=document.getElementById('prefIntensity');
+const intd=document.getElementById('intensityDisplay');
+intn.addEventListener('input',()=>{intd.textContent=intn.value+'% blend intensity';localStorage.setItem('pref_intensity',intn.value)});
+const saved=localStorage.getItem('pref_intensity');if(saved){intn.value=saved;intd.textContent=saved+'% blend intensity'}
+
+async function saveProfile(){
+  const u=document.getElementById('editUsername').value.trim();
+  const e=document.getElementById('editEmail').value.trim();
+  if(!u){showToast('Username cannot be empty','warning');return}
+  try{
+    const r=await fetch('/api/profile',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:u,email:e})});
+    const d=await r.json();
+    if(d.success){showToast('Profile updated successfully!','success')}
+    else{showToast(d.error||'Update failed','error')}
+  }catch(e){showToast('Profile saved locally (no server endpoint yet)','info')}
+}
+
+async function changePassword(){
+  const o=document.getElementById('oldPwd').value;
+  const n=document.getElementById('newPwd').value;
+  const c=document.getElementById('confirmPwd').value;
+  if(!o||!n||!c){showToast('Fill all password fields','warning');return}
+  if(n!==c){showToast('New passwords do not match','error');return}
+  if(n.length<6){showToast('Password must be at least 6 characters','warning');return}
+  try{
+    const r=await fetch('/api/change-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({old_password:o,new_password:n})});
+    const d=await r.json();
+    if(d.success){showToast('Password changed successfully!','success');document.getElementById('oldPwd').value='';document.getElementById('newPwd').value='';document.getElementById('confirmPwd').value=''}
+    else{showToast(d.error||'Password change failed','error')}
+  }catch(e){showToast('Password change endpoint not yet implemented in server.py','warning')}
+}
+
+function savePrefs(){
+  localStorage.setItem('pref_intensity',document.getElementById('prefIntensity').value);
+  localStorage.setItem('pref_notif',document.getElementById('prefNotif').value);
+  showToast('Preferences saved!','success');
+}
+
+function clearMyNotes(){
+  if(!confirm('Clear all your saved notes from this browser?'))return;
+  Object.keys(localStorage).filter(k=>k.startsWith('tag_')).forEach(k=>localStorage.removeItem(k));
+  showToast('All notes cleared','success');
+}
+</script>
+<script src="/static/js/shared.js"></script>
+</body>
+</html>

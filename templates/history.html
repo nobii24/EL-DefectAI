@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-Defect — History</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.nav-section-label{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:#2a3a52;padding:.55rem .9rem .15rem;margin-top:.4rem;display:block}
+.nav-badge{display:inline-block;background:rgba(56,189,248,.15);color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:.56rem;padding:.06rem .38rem;border-radius:4px;margin-left:auto;font-weight:700}
+.fbar{background:rgba(12,20,38,.8);border:1px solid rgba(51,65,85,.5);border-radius:14px;padding:.9rem 1.1rem;margin-bottom:1.1rem;display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}
+.fl{font-family:'JetBrains Mono',monospace;font-size:.57rem;letter-spacing:.12em;text-transform:uppercase;color:#475569;flex-shrink:0}
+.fi{background:rgba(15,23,42,.9);border:1px solid rgba(51,65,85,.7);border-radius:8px;color:#e2e8f0;font-family:'JetBrains Mono',monospace;font-size:.73rem;padding:.35rem .65rem;outline:none;transition:all .2s}
+.fi:focus{border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.1)}
+.fi option{background:#0f172a}
+.fc-btn{padding:.35rem .75rem;background:rgba(51,65,85,.3);border:1px solid rgba(51,65,85,.5);border-radius:7px;color:#64748b;font-family:'JetBrains Mono',monospace;font-size:.68rem;cursor:pointer;transition:all .2s}
+.fc-btn:hover{border-color:#f87171;color:#f87171}
+.fcnt{font-family:'JetBrains Mono',monospace;font-size:.67rem;color:#38bdf8;margin-left:auto;white-space:nowrap;flex-shrink:0}
+.hs{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-bottom:1.1rem}
+.hsc{background:rgba(12,20,38,.7);border:1px solid rgba(51,65,85,.4);border-radius:12px;padding:.8rem;text-align:center;transition:all .2s}
+.hsc:hover{border-color:var(--hc,#38bdf8);transform:translateY(-2px)}
+.hsc-v{font-size:1.4rem;font-weight:700;color:var(--hc,#38bdf8);letter-spacing:-.03em}
+.hsc-l{font-family:'JetBrains Mono',monospace;font-size:.54rem;text-transform:uppercase;letter-spacing:.1em;color:#475569;margin-top:.2rem}
+.tbl-wrap{background:rgba(10,18,35,.6);border:1px solid rgba(51,65,85,.4);border-radius:16px;overflow:hidden}
+.tbl-hd{background:rgba(15,23,42,.9);padding:.65rem 1rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(51,65,85,.4)}
+.tbl-hd-t{font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.1em;text-transform:uppercase;color:#475569}
+.htbl{width:100%;border-collapse:collapse}
+.htbl thead th{font-family:'JetBrains Mono',monospace;font-size:.56rem;letter-spacing:.1em;text-transform:uppercase;color:#475569;padding:.52rem .75rem;border-bottom:1px solid rgba(51,65,85,.4);text-align:left;background:rgba(15,23,42,.6);cursor:pointer;transition:color .2s;white-space:nowrap;user-select:none}
+.htbl thead th:hover{color:#38bdf8}
+.htbl thead th.sorted{color:#38bdf8}
+.htbl tbody tr{border-bottom:1px solid rgba(15,23,42,.8);transition:background .18s;animation:rowIn .3s ease both}
+@keyframes rowIn{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+.htbl tbody tr:hover{background:rgba(56,189,248,.035)}
+.htbl tbody tr:last-child{border:none}
+.htbl td{padding:.5rem .75rem;font-size:.77rem;color:#94a3b8;vertical-align:middle}
+.htbl td:first-child{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#475569}
+.tag-d{color:#f87171;font-weight:700}.tag-nd{color:#34d399;font-weight:700}
+.sev-b{display:inline-block;font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:.1rem .45rem;border-radius:4px;font-weight:600}
+.sh{color:#f87171;background:rgba(248,113,113,.1)}.sm{color:#fb923c;background:rgba(251,146,60,.1)}
+.sl{color:#facc15;background:rgba(250,204,21,.1)}.sn{color:#34d399;background:rgba(52,211,153,.1)}.su{color:#818cf8;background:rgba(129,140,248,.1)}
+.act-b{font-family:'JetBrains Mono',monospace;font-size:.58rem;padding:.08rem .4rem;border-radius:4px;font-weight:600;border:1px solid}
+.ar{color:#f87171;border-color:rgba(248,113,113,.3);background:rgba(248,113,113,.06)}
+.ai{color:#fb923c;border-color:rgba(251,146,60,.3);background:rgba(251,146,60,.06)}
+.am{color:#facc15;border-color:rgba(250,204,21,.3);background:rgba(250,204,21,.06)}
+.ac{color:#34d399;border-color:rgba(52,211,153,.3);background:rgba(52,211,153,.06)}
+.ak{color:#818cf8;border-color:rgba(129,140,248,.3);background:rgba(129,140,248,.06)}
+.cbar{width:55px;height:4px;background:rgba(51,65,85,.5);border-radius:2px;overflow:hidden;display:inline-block;vertical-align:middle;margin-left:.4rem}
+.cfill{height:100%;border-radius:2px}
+.note-c{max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-style:italic;color:#475569}
+.note-c.has-n{color:#38bdf8;cursor:pointer;text-decoration:underline}
+.empty-h{text-align:center;padding:3rem;color:#33334a;font-family:'JetBrains Mono',monospace;font-size:.8rem}
+</style>
+</head>
+<body>
+{% set active_page = 'history' %}
+{% include '_base_sidebar.html' %}
+
+<main class="main-content" id="mainContent">
+  <div class="topbar">
+    <div><div class="topbar-title">📁 <span>Analysis History</span></div>
+    <div class="topbar-sub">{% if user.role=='admin' %}All users · complete EL defect records{% else %}Your personal EL defect records{% endif %}</div></div>
+    <div style="display:flex;gap:.6rem">
+      <button class="btn-primary" onclick="expCSV()" style="width:auto;padding:.38rem .9rem;font-size:.8rem">📥 CSV</button>
+      <a href="/api/export-excel" class="btn-secondary" style="text-decoration:none;padding:.38rem .9rem;font-size:.8rem" target="_blank">📊 Excel</a>
+      {% if user.role == "admin" %}<button class="btn-danger" onclick="clearAll()" style="font-size:.8rem">🗑 Clear</button>{% endif %}
+    </div>
+  </div>
+
+  <div class="hs">
+    <div class="hsc" style="--hc:#38bdf8"><div class="hsc-v" id="hTotal">—</div><div class="hsc-l">Total Records</div></div>
+    <div class="hsc" style="--hc:#f87171"><div class="hsc-v" id="hDefects">—</div><div class="hsc-l">Defects</div></div>
+    <div class="hsc" style="--hc:#34d399"><div class="hsc-v" id="hClean">—</div><div class="hsc-l">Clean</div></div>
+    <div class="hsc" style="--hc:#818cf8"><div class="hsc-v" id="hRate">—</div><div class="hsc-l">Defect Rate</div></div>
+  </div>
+
+  <div class="fbar">
+    <span class="fl">Filter:</span>
+    <input class="fi" id="fSearch" placeholder="Search image name..." oninput="applyFilters()" style="flex:1;min-width:150px">
+    {% if user.role == 'admin' %}
+    <select class="fi" id="fUser" onchange="applyFilters()"><option value="">All users</option></select>
+    {% endif %}
+    <select class="fi" id="fPred" onchange="applyFilters()"><option value="">All predictions</option><option value="Defect">Defect</option><option value="Non-Defect">Non-Defect</option></select>
+    <select class="fi" id="fSev" onchange="applyFilters()"><option value="">All severities</option><option value="High">🔴 High</option><option value="Medium">🟠 Medium</option><option value="Low">🟡 Low</option><option value="None">✅ None</option><option value="Uncertain">🔍 Uncertain</option></select>
+    <select class="fi" id="fAct" onchange="applyFilters()"><option value="">All actions</option><option value="REPLACE">REPLACE</option><option value="INSPECT">INSPECT</option><option value="MONITOR">MONITOR</option><option value="CLEAR">CLEAR</option><option value="RECHECK">RECHECK</option></select>
+    <button class="fc-btn" onclick="clearFilters()">✕ Clear</button>
+    <span class="fcnt" id="fcnt"></span>
+  </div>
+
+  <div class="tbl-wrap">
+    <div class="tbl-hd"><span class="tbl-hd-t" id="recCount">Loading...</span></div>
+    <div style="overflow-x:auto">
+      <table class="htbl">
+        <thead>
+          <tr>
+            <th onclick="sortBy('timestamp',this)">Timestamp ↕</th>
+            {% if user.role == 'admin' %}<th onclick="sortBy('username',this)">User ↕</th>{% endif %}
+            <th onclick="sortBy('image_name',this)">Image ↕</th>
+            <th onclick="sortBy('pipeline',this)">Pipeline ↕</th>
+            <th onclick="sortBy('panel_id',this)">Panel ↕</th>
+            <th onclick="sortBy('cell_ids',this)">Cells ↕</th>
+            <th onclick="sortBy('prediction',this)">Prediction ↕</th>
+            <th onclick="sortBy('defect_type',this)">Type ↕</th>
+            <th onclick="sortBy('power_loss',this)">Power Loss ↕</th>
+            <th onclick="sortBy('confidence',this)">Confidence ↕</th>
+            <th onclick="sortBy('severity',this)">Severity ↕</th>
+            <th>Action</th>
+            <th>Recommendation</th>
+            <th>Note</th>
+          </tr>
+        </thead>
+        <tbody id="histTbody"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script src="/static/js/shared.js"></script>
+<script>
+initNotifications({{ 'true' if user.role=='admin' else 'false' }});
+const IS_ADMIN='{{ user.role }}'==='admin';
+let _all=[],_sort='timestamp',_asc=false;
+const sev_cls={High:'sh',Medium:'sm',Low:'sl',None:'sn',Uncertain:'su'};
+const act_cls={REPLACE:'ar',INSPECT:'ai',MONITOR:'am',CLEAR:'ac',RECHECK:'ak'};
+
+async function loadHistory(){
+  const r=await fetch('/api/history?limit=500');const d=await r.json();if(!d.success)return;
+  _all=d.records;
+  if(IS_ADMIN){const sel=document.getElementById('fUser');const users=[...new Set(_all.map(r=>r.username).filter(Boolean))].sort();users.forEach(u=>{const o=document.createElement('option');o.value=u;o.textContent=u;sel.appendChild(o)})}
+  applyFilters();updateStats(_all);
+}
+
+function updateStats(records){
+  const tot=records.length,def=records.filter(r=>r.prediction==='Defect').length;
+  const setEl=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v};
+  setEl('hTotal',tot);setEl('hDefects',def);setEl('hClean',tot-def);setEl('hRate',tot>0?Math.round(def/tot*100)+'%':'0%');
+}
+
+function applyFilters(){
+  const s=document.getElementById('fSearch').value.toLowerCase();
+  const u=IS_ADMIN?document.getElementById('fUser').value:'';
+  const p=document.getElementById('fPred').value;
+  const sv=document.getElementById('fSev').value;
+  const a=document.getElementById('fAct').value;
+  let filtered=_all.filter(r=>{
+    if(s&&!r.image_name.toLowerCase().includes(s))return false;
+    if(u&&r.username!==u)return false;
+    if(p&&r.prediction!==p)return false;
+    if(sv&&r.severity!==sv)return false;
+    if(a&&r.action!==a)return false;
+    return true;
+  });
+  filtered.sort((a,b)=>{let va=a[_sort]||'',vb=b[_sort]||'';if(_sort==='confidence'||_sort==='power_loss'){va=parseFloat(String(va).replace('%',''))||0;vb=parseFloat(String(vb).replace('%',''))||0}return _asc?(va>vb?1:-1):(va<vb?1:-1)});
+  document.getElementById('fcnt').textContent=filtered.length+' shown';
+  document.getElementById('recCount').textContent=filtered.length+' RECORDS';
+  renderTable(filtered);
+}
+
+function renderTable(records){
+  const tbody=document.getElementById('histTbody');
+  const cols=IS_ADMIN?14:13;
+  if(!records.length){tbody.innerHTML=`<tr><td colspan="${cols}" class="empty-h">📭 No records match filter</td></tr>`;return}
+  const cc=r=>r.prediction==='Defect'?'#f87171':'#34d399';
+  tbody.innerHTML=records.map((r,idx)=>{
+    const note=localStorage.getItem('tag_'+r.image_name)||'';
+    const cp=parseFloat(r.confidence||0);
+    return `<tr style="animation-delay:${idx*.02}s">
+      <td>${r.timestamp||'—'}</td>
+      ${IS_ADMIN?`<td style="color:#38bdf8;font-weight:500">${r.username||'—'}</td>`:''}
+      <td style="font-family:'JetBrains Mono',monospace;font-size:.7rem">${r.image_name||'—'}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:.66rem;color:${(r.pipeline||'Local')==='Industrial'?'#fb7185':'#38bdf8'}">${r.pipeline||'Local'}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#38bdf8">${r.panel_id||'—'}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#facc15">${r.cell_ids||'—'}</td>
+      <td class="${r.prediction==='Defect'?'tag-d':'tag-nd'}">${r.prediction==='Defect'?'⚠ Defect':'✓ Non-Defect'}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#c4b5fd">${r.defect_type||'—'}</td>
+      <td style="font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#fb923c">${r.power_loss||'—'}</td>
+      <td><span style="color:${cc(r)};font-weight:600">${r.confidence||'—'}%</span><div class="cbar"><div class="cfill" style="width:${cp}%;background:${cc(r)}"></div></div></td>
+      <td><span class="sev-b ${sev_cls[r.severity]||''}">${r.severity||'—'}</span></td>
+      <td><span class="act-b ${act_cls[r.action]||''}">${r.action||'—'}</span></td>
+      <td style="max-width:160px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#64748b;font-size:.74rem">${r.recommendation||'—'}</td>
+      <td><div class="note-c ${note?'has-n':''}" ${note?`onclick="showNote('${r.image_name}')"`:''}>${note?'📝 '+note.slice(0,18)+(note.length>18?'…':''):'—'}</div></td>
+    </tr>`;
+  }).join('');
+}
+
+function showNote(imgName){const n=localStorage.getItem('tag_'+imgName)||'';if(n)showToast('📝 Note for '+imgName+': '+n,'info',6000)}
+
+function sortBy(col,th){if(_sort===col)_asc=!_asc;else{_sort=col;_asc=false}document.querySelectorAll('.htbl thead th').forEach(t=>t.classList.remove('sorted'));if(th)th.classList.add('sorted');applyFilters()}
+
+function clearFilters(){
+  document.getElementById('fSearch').value='';document.getElementById('fPred').value='';document.getElementById('fSev').value='';document.getElementById('fAct').value='';
+  if(IS_ADMIN)document.getElementById('fUser').value='';
+  applyFilters();
+}
+
+async function expCSV(){const r=await fetch('/api/history?limit=10000');const d=await r.json();if(!d.success||!d.records.length){showToast('No data','warning');return}const h=Object.keys(d.records[0]);const rows=d.records.map(r=>h.map(k=>`"${(r[k]||'').toString().replace(/"/g,'""')}"`).join(','));const csv=[h.join(','),...rows].join('\n');const b=new Blob([csv],{type:'text/csv'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='EL_History.csv';a.click()}
+async function clearAll(){if(!confirm('Clear ALL history?'))return;const r=await fetch('/api/clear-history',{method:'POST'});const d=await r.json();if(d.success){loadHistory();showToast('History cleared','success')}}
+
+document.addEventListener('DOMContentLoaded',loadHistory);
+</script>
+<script src="/static/js/shared.js"></script>
+</body>
+</html>

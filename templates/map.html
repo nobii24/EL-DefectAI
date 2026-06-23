@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-Defect — Solar Farm Map</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.nav-section-label{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:#2a3a52;padding:.55rem .9rem .15rem;margin-top:.4rem;display:block}
+.nav-badge{display:inline-block;background:rgba(56,189,248,.15);color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:.56rem;padding:.06rem .38rem;border-radius:4px;margin-left:auto;font-weight:700}
+.map-legend{display:flex;gap:1rem;flex-wrap:wrap}
+.leg{display:flex;align-items:center;gap:.4rem;font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#94a3b8}
+.leg-dot{width:12px;height:12px;border-radius:3px;flex-shrink:0}
+.ctrl-btn{padding:.32rem .75rem;background:rgba(30,41,59,.6);border:1px solid #334155;border-radius:7px;color:#94a3b8;font-family:'JetBrains Mono',monospace;font-size:.7rem;cursor:pointer;transition:all .2s}
+.ctrl-btn:hover,.ctrl-btn.active{border-color:#38bdf8;color:#38bdf8;background:rgba(56,189,248,.08)}
+.farm-wrap{background:rgba(10,18,35,.7);border:1px solid #334155;border-radius:16px;padding:1.5rem;overflow:auto;margin-top:1rem}
+.farm-grid{display:grid;gap:6px;width:fit-content;margin:0 auto}
+.cell{width:48px;height:48px;border-radius:6px;cursor:pointer;position:relative;transition:all .2s;border:2px solid transparent;display:flex;align-items:center;justify-content:center;font-size:.65rem;font-family:'JetBrains Mono',monospace;font-weight:700}
+.cell:hover{transform:scale(1.15);z-index:10;box-shadow:0 4px 20px rgba(0,0,0,.4)}
+.cell.defect-high{background:rgba(248,113,113,.25);border-color:rgba(248,113,113,.6)}
+.cell.defect-med{background:rgba(251,146,60,.2);border-color:rgba(251,146,60,.5)}
+.cell.defect-low{background:rgba(250,204,21,.15);border-color:rgba(250,204,21,.4)}
+.cell.ok{background:rgba(52,211,153,.15);border-color:rgba(52,211,153,.35)}
+.cell.uncertain{background:rgba(129,140,248,.15);border-color:rgba(129,140,248,.35)}
+.cell.unanalyzed{background:rgba(51,65,85,.2);border-color:rgba(51,65,85,.3);color:#334155}
+.cell-tooltip{position:fixed;z-index:1000;background:rgba(8,14,28,.98);border:1px solid #334155;border-radius:10px;padding:.7rem 1rem;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#94a3b8;pointer-events:none;display:none;min-width:180px;box-shadow:0 8px 32px rgba(0,0,0,.5)}
+.cell-tooltip strong{color:#e2e8f0;display:block;margin-bottom:.3rem}
+.map-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:.8rem;margin-bottom:1.1rem}
+.ms{background:rgba(12,20,38,.7);border:1px solid rgba(51,65,85,.4);border-radius:10px;padding:.7rem;text-align:center}
+.ms-v{font-size:1.2rem;font-weight:700}
+.ms-l{font-family:'JetBrains Mono',monospace;font-size:.54rem;text-transform:uppercase;letter-spacing:.08em;color:#475569;margin-top:.18rem}
+.panel-detail{background:rgba(12,20,38,.75);border:1px solid rgba(51,65,85,.5);border-radius:14px;padding:1.2rem;margin-top:1.2rem;display:none}
+</style>
+</head>
+<body>
+{% set active_page = 'map' %}
+{% include '_base_sidebar.html' %}
+
+<main class="main-content" id="mainContent">
+  <div class="topbar">
+    <div><div class="topbar-title">🗺️ <span>Solar Farm Map</span></div><div class="topbar-sub">Visual grid of solar cell panels colored by defect severity</div></div>
+    <button class="btn-secondary" onclick="loadMap()" style="padding:.4rem .9rem;font-size:.82rem">🔄 Refresh</button>
+  </div>
+
+  <div class="map-stats">
+    <div class="ms"><div class="ms-v" id="mapTotal" style="color:#38bdf8">—</div><div class="ms-l">Total Cells</div></div>
+    <div class="ms"><div class="ms-v" id="mapHigh" style="color:#f87171">—</div><div class="ms-l">🔴 Critical</div></div>
+    <div class="ms"><div class="ms-v" id="mapMed" style="color:#fb923c">—</div><div class="ms-l">🟠 Inspect</div></div>
+    <div class="ms"><div class="ms-v" id="mapOk" style="color:#34d399">—</div><div class="ms-l">✅ Healthy</div></div>
+    <div class="ms"><div class="ms-v" id="mapUnk" style="color:#475569">—</div><div class="ms-l">⬜ Unanalyzed</div></div>
+  </div>
+
+  <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;margin-bottom:.5rem">
+    <div class="map-legend">
+      <div class="leg"><div class="leg-dot" style="background:#f87171"></div>High</div>
+      <div class="leg"><div class="leg-dot" style="background:#fb923c"></div>Medium</div>
+      <div class="leg"><div class="leg-dot" style="background:#facc15"></div>Low</div>
+      <div class="leg"><div class="leg-dot" style="background:#34d399"></div>Healthy</div>
+      <div class="leg"><div class="leg-dot" style="background:#818cf8"></div>Uncertain</div>
+      <div class="leg"><div class="leg-dot" style="background:#1e293b;border:1px solid #334155"></div>Unanalyzed</div>
+    </div>
+    <div style="display:flex;gap:.5rem;align-items:center">
+      <span style="font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#475569">Grid:</span>
+      <button class="ctrl-btn active" onclick="setGrid(8,this)">8×8</button>
+      <button class="ctrl-btn" onclick="setGrid(10,this)">10×10</button>
+      <button class="ctrl-btn" onclick="setGrid(12,this)">12×12</button>
+    </div>
+  </div>
+
+  <div class="farm-wrap">
+    <div class="farm-grid" id="farmGrid"></div>
+  </div>
+  <div class="cell-tooltip" id="tooltip"></div>
+  <div class="panel-detail" id="panelDetail">
+    <div style="font-size:.85rem;font-weight:600;color:#e2e8f0;margin-bottom:.8rem">📍 Panel Details</div>
+    <div id="panelDetailContent"></div>
+  </div>
+</main>
+
+<script src="/static/js/shared.js"></script>
+<script>
+initNotifications({{ 'true' if user.role=='admin' else 'false' }});
+let gridSize=8,mapRecords=[];
+function setGrid(n,btn){gridSize=n;document.querySelectorAll('.ctrl-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderGrid()}
+async function loadMap(){
+  try{const r=await fetch('/api/map-data');const d=await r.json();if(!d.success)return;mapRecords=d.cells;renderGrid()}catch(e){console.error(e)}
+}
+function renderGrid(){
+  const grid=document.getElementById('farmGrid');grid.style.gridTemplateColumns=`repeat(${gridSize},48px)`;
+  const total=gridSize*gridSize;let high=0,med=0,ok=0;
+  const cells=[];for(let i=0;i<total;i++){const rec=mapRecords[i]||null;cells.push({idx:i,rec})}
+  grid.innerHTML=cells.map(({idx,rec})=>{
+    let cls='cell unanalyzed',label='?';
+    if(rec){const sev=rec.severity||'';if(sev==='High'){cls='cell defect-high';label='H';high++}else if(sev==='Medium'){cls='cell defect-med';label='M';med++}else if(sev==='Low'){cls='cell defect-low';label='L';med++}else if(sev==='None'){cls='cell ok';label='✓';ok++}else{cls='cell uncertain';label='?'}}
+    const row=Math.floor(idx/gridSize)+1,col=(idx%gridSize)+1;
+    const t=rec?`${rec.image_name||'?'}|${rec.prediction}|${rec.severity||'—'}|${rec.action||'—'}|${(rec.timestamp||'').slice(11,16)}|${rec.username||'—'}`:`Panel ${idx+1}|Unanalyzed|—|—|—|—`;
+    return `<div class="${cls}" data-t="${t.replace(/"/g,'&quot;')}" data-pos="R${row}C${col}" onmouseenter="showTip(event,this)" onmouseleave="hideTip()" onclick="showDetail(this)">${label}</div>`;
+  }).join('');
+  const unk=Math.max(0,total-mapRecords.length);
+  document.getElementById('mapTotal').textContent=total;document.getElementById('mapHigh').textContent=high;document.getElementById('mapMed').textContent=med;document.getElementById('mapOk').textContent=ok;document.getElementById('mapUnk').textContent=unk;
+}
+function showTip(e,el){
+  const t=document.getElementById('tooltip');const parts=el.dataset.t.split('|');
+  const sc={High:'#f87171',Medium:'#fb923c',Low:'#facc15',None:'#34d399',Uncertain:'#818cf8','—':'#475569'};
+  t.innerHTML=`<strong>${el.dataset.pos}</strong><div>Image: ${parts[0]}</div><div>Prediction: <span style="color:${parts[1]==='Defect'?'#f87171':'#34d399'}">${parts[1]}</span></div><div>Severity: <span style="color:${sc[parts[2]]||'#475569'}">${parts[2]}</span></div><div>Action: ${parts[3]}</div><div style="color:#475569;font-size:.65rem">${parts[4]} · by ${parts[5]}</div>`;
+  t.style.display='block';t.style.left=Math.min(e.clientX+14,window.innerWidth-200)+'px';t.style.top=Math.min(e.clientY-10,window.innerHeight-150)+'px';
+}
+function hideTip(){document.getElementById('tooltip').style.display='none'}
+function showDetail(el){
+  const parts=el.dataset.t.split('|');const pd=document.getElementById('panelDetail');
+  const sc={High:'#f87171',Medium:'#fb923c',Low:'#facc15',None:'#34d399',Uncertain:'#818cf8','—':'#475569'};
+  document.getElementById('panelDetailContent').innerHTML=`<div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem;font-size:.82rem">
+    <div><div style="color:#475569;font-size:.68rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase">Position</div><div style="color:#e2e8f0;margin-top:.2rem;font-weight:600">${el.dataset.pos}</div></div>
+    <div><div style="color:#475569;font-size:.68rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase">Image</div><div style="color:#94a3b8;margin-top:.2rem;font-size:.75rem">${parts[0]}</div></div>
+    <div><div style="color:#475569;font-size:.68rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase">Prediction</div><div style="color:${parts[1]==='Defect'?'#f87171':'#34d399'};margin-top:.2rem;font-weight:700">${parts[1]}</div></div>
+    <div><div style="color:#475569;font-size:.68rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase">Severity</div><div style="color:${sc[parts[2]]||'#475569'};margin-top:.2rem;font-weight:700">${parts[2]}</div></div>
+    <div><div style="color:#475569;font-size:.68rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase">Action</div><div style="color:#e2e8f0;margin-top:.2rem">${parts[3]}</div></div>
+    <div><div style="color:#475569;font-size:.68rem;font-family:'JetBrains Mono',monospace;text-transform:uppercase">Analyzed by</div><div style="color:#38bdf8;margin-top:.2rem">${parts[5]||'—'}</div></div>
+  </div>`;
+  pd.style.display='block';pd.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+document.addEventListener('DOMContentLoaded',loadMap);
+</script>
+<script src="/static/js/shared.js"></script>
+</body>
+</html>

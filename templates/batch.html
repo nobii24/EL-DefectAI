@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-DefectAI — Batch Analysis</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.nav-section-label{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:#2a3a52;padding:.55rem .9rem .15rem;margin-top:.4rem;display:block}
+.nav-badge{display:inline-block;background:rgba(56,189,248,.15);color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:.56rem;padding:.06rem .38rem;border-radius:4px;margin-left:auto;font-weight:700}
+.batch-drop{border:2px dashed #334155;border-radius:16px;padding:3rem 2rem;text-align:center;cursor:pointer;transition:all .25s;background:rgba(15,23,42,.5)}
+.batch-drop:hover,.batch-drop.over{border-color:#38bdf8;background:rgba(56,189,248,.05)}
+.batch-icon{font-size:3rem;margin-bottom:1rem;display:block}
+.batch-title{font-size:1.1rem;font-weight:600;color:#e2e8f0;margin-bottom:.4rem}
+.batch-sub{font-size:.82rem;color:#475569;font-family:'JetBrains Mono',monospace}
+.batch-btn{margin-top:1.2rem;padding:.6rem 1.5rem;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;border:none;border-radius:10px;font-family:'Space Grotesk',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;transition:all .2s}
+.batch-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(14,165,233,.3)}
+.file-list{margin-top:1.1rem;display:flex;flex-direction:column;gap:.45rem;max-height:200px;overflow-y:auto}
+.file-item{display:flex;align-items:center;gap:.7rem;background:rgba(30,41,59,.5);border:1px solid #334155;border-radius:8px;padding:.45rem .8rem;font-size:.78rem;font-family:'JetBrains Mono',monospace;color:#94a3b8}
+.fi-rm{margin-left:auto;cursor:pointer;color:#475569;transition:color .2s;font-size:1rem}
+.fi-rm:hover{color:#f87171}
+.progress-wrap{margin-top:1.1rem;display:none}
+.progress-bar{height:5px;background:#1e293b;border-radius:3px;overflow:hidden;margin-top:.4rem}
+.progress-fill{height:100%;background:linear-gradient(90deg,#38bdf8,#818cf8);border-radius:3px;width:0%;transition:width .3s}
+.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1rem;margin-top:1.3rem}
+.res-card{background:rgba(12,20,38,.75);border:1px solid rgba(51,65,85,.5);border-radius:14px;padding:1.2rem;position:relative;overflow:hidden;transition:all .2s}
+.res-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--rc,#38bdf8)}
+.res-card:hover{border-color:var(--rc,#38bdf8);transform:translateY(-2px)}
+.res-card-name{font-family:'JetBrains Mono',monospace;font-size:.7rem;color:#64748b;margin-bottom:.5rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.res-card-pred{font-size:1rem;font-weight:700;margin-bottom:.3rem}
+.res-card-meta{font-size:.74rem;color:#64748b;font-family:'JetBrains Mono',monospace;line-height:1.5}
+.res-card-img{width:100%;border-radius:8px;margin-top:.7rem;cursor:zoom-in}
+.batch-summary{background:rgba(12,20,38,.75);border:1px solid rgba(51,65,85,.5);border-radius:14px;padding:1.2rem;margin-top:1.3rem;display:none}
+.bs-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem}
+.bs-item{text-align:center;background:rgba(30,41,59,.5);border-radius:10px;padding:.7rem}
+.bs-val{font-size:1.4rem;font-weight:700;letter-spacing:-.03em}
+.bs-lbl{font-family:'JetBrains Mono',monospace;font-size:.55rem;text-transform:uppercase;letter-spacing:.1em;color:#475569;margin-top:.2rem}
+.pipe-actions{display:flex;gap:.55rem;align-items:center;flex-wrap:wrap}.pipe-chip{display:inline-flex;align-items:center;gap:.35rem;text-decoration:none;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#94a3b8;background:rgba(15,23,42,.72);border:1px solid rgba(51,65,85,.65);border-radius:8px;padding:.42rem .72rem;transition:.2s}.pipe-chip:hover{color:#e2e8f0;border-color:#38bdf8;background:rgba(56,189,248,.1);transform:translateY(-1px)}
+</style>
+</head>
+<body>
+{% set active_page = 'batch' %}
+{% include '_base_sidebar.html' %}
+
+<main class="main-content" id="mainContent">
+  <div class="topbar">
+    <div><div class="topbar-title">📸 <span>Batch Analysis</span></div><div class="topbar-sub">Upload up to 20 EL images — analyzed in parallel with Grad-CAM</div></div>
+    <div class="pipe-actions"><a class="pipe-chip" href="/batch">▦ Pipeline Home</a><a class="pipe-chip" href="/industrial-batch">🏭 Switch Pipeline</a><a class="pipe-chip" href="/overview">📊 Overview</a></div>
+  </div>
+
+  <div class="batch-drop" id="dropZone" ondrop="handleDrop(event)" ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" onclick="document.getElementById('batchInput').click()">
+    <span class="batch-icon">📁</span>
+    <div class="batch-title">Drop EL images here or click to select</div>
+    <div class="batch-sub">PNG · JPG · JPEG · Up to 20 images</div>
+    <button class="batch-btn" onclick="event.stopPropagation();document.getElementById('batchInput').click()">Select Images</button>
+  </div>
+  <input type="file" id="batchInput" accept=".png,.jpg,.jpeg" multiple style="display:none" onchange="handleFileSelect(event)">
+
+  <div class="file-list" id="fileList"></div>
+
+  <div style="margin-top:.9rem;display:flex;gap:.8rem">
+    <button class="batch-btn" id="analyzeAllBtn" onclick="analyzeAll()" style="display:none">⚡ Analyze All</button>
+    <button class="batch-btn" id="clearBtn" onclick="clearAll()" style="display:none;background:rgba(248,113,113,.15);border:1px solid rgba(248,113,113,.3);color:#f87171">✖ Clear All</button>
+  </div>
+
+  <div class="progress-wrap" id="progressWrap">
+    <div style="display:flex;justify-content:space-between;font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#64748b">
+      <span>Analyzing images...</span><span id="progressText">0 / 0</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+  </div>
+
+  <div class="batch-summary" id="batchSummary">
+    <div style="font-family:'JetBrains Mono',monospace;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:#475569;margin-bottom:.8rem">📊 Batch Summary</div>
+    <div class="bs-grid">
+      <div class="bs-item"><div class="bs-val" id="bsTotal" style="color:#38bdf8">0</div><div class="bs-lbl">Analyzed</div></div>
+      <div class="bs-item"><div class="bs-val" id="bsDefects" style="color:#f87171">0</div><div class="bs-lbl">Defects</div></div>
+      <div class="bs-item"><div class="bs-val" id="bsClean" style="color:#34d399">0</div><div class="bs-lbl">Non-Defect</div></div>
+      <div class="bs-item"><div class="bs-val" id="bsRate" style="color:#fb923c">0%</div><div class="bs-lbl">Defect Rate</div></div>
+    </div>
+  </div>
+
+  <div class="results-grid" id="resultsGrid"></div>
+
+  <div id="zm" onclick="this.style.display='none'" style="display:none;position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.88);display:none;align-items:center;justify-content:center;cursor:zoom-out;backdrop-filter:blur(4px)">
+    <img id="zmImg" style="max-width:90vw;max-height:90vh;border-radius:10px" src="" alt="Zoom">
+  </div>
+</main>
+
+<script src="/static/js/shared.js"></script>
+<script>
+initNotifications({{ 'true' if user.role=='admin' else 'false' }});
+let selectedFiles=[];
+function handleDragOver(e){e.preventDefault();document.getElementById('dropZone').classList.add('over')}
+function handleDragLeave(){document.getElementById('dropZone').classList.remove('over')}
+function handleDrop(e){e.preventDefault();document.getElementById('dropZone').classList.remove('over');addFiles(e.dataTransfer.files)}
+function handleFileSelect(e){addFiles(e.target.files)}
+function addFiles(fl){const ok=['image/png','image/jpeg','image/jpg'];Array.from(fl).forEach(f=>{if(!ok.includes(f.type))return;if(selectedFiles.length>=20)return;if(selectedFiles.find(x=>x.name===f.name))return;selectedFiles.push(f)});renderList()}
+function renderList(){const el=document.getElementById('fileList');el.innerHTML=selectedFiles.map((f,i)=>`<div class="file-item"><span>🖼️</span><span>${f.name}</span><span style="color:#38bdf8;font-size:.7rem">${(f.size/1024).toFixed(0)}KB</span><span class="fi-rm" onclick="removeFile(${i})">✕</span></div>`).join('');const show=selectedFiles.length>0;document.getElementById('analyzeAllBtn').style.display=show?'block':'none';document.getElementById('clearBtn').style.display=show?'block':'none'}
+function removeFile(i){selectedFiles.splice(i,1);renderList()}
+function clearAll(){selectedFiles=[];renderList();document.getElementById('resultsGrid').innerHTML='';document.getElementById('batchSummary').style.display='none'}
+async function analyzeAll(){
+  if(!selectedFiles.length)return;
+  const btn=document.getElementById('analyzeAllBtn');btn.disabled=true;btn.textContent='Analyzing...';
+  const pw=document.getElementById('progressWrap');pw.style.display='block';
+  const pf=document.getElementById('progressFill'),pt=document.getElementById('progressText');
+  const grid=document.getElementById('resultsGrid');grid.innerHTML='';
+  document.getElementById('batchSummary').style.display='none';
+  let done=0,defects=0,clean=0;const total=selectedFiles.length;pt.textContent=`0 / ${total}`;
+  const formData=new FormData();selectedFiles.forEach(f=>formData.append('images',f));
+  try{
+    const resp=await fetch('/api/batch-analyze',{method:'POST',body:formData});const data=await resp.json();
+    if(!data.success){showToast('Error: '+data.error,'error');return}
+    data.results.forEach(r=>{
+      done++;pf.style.width=Math.round(done/total*100)+'%';pt.textContent=`${done} / ${total}`;
+      if(r.error){grid.innerHTML+=`<div class="res-card" style="--rc:#f87171"><div class="res-card-name">${r.filename}</div><div class="res-card-pred" style="color:#f87171">❌ Error</div><div class="res-card-meta">${r.error}</div></div>`;return}
+      const isD=r.prediction==='Defect';if(isD)defects++;else clean++;
+      const sev_c={High:'#f87171',Medium:'#fb923c',Low:'#facc15',None:'#34d399',Uncertain:'#818cf8'};
+      const color=isD?'#f87171':'#34d399';
+      grid.innerHTML+=`<div class="res-card" style="--rc:${color}"><div class="res-card-name">📸 ${r.filename}</div><div class="res-card-pred" style="color:${color}">${isD?'⚠ Defect':'✓ Non-Defect'}</div><div class="res-card-meta">Confidence: ${r.confidence}%<br>Severity: <span style="color:${sev_c[r.severity]||'#94a3b8'}">${r.severity}</span><br>Action: ${r.action}</div>${r.heatmap_b64?`<img class="res-card-img" src="data:image/png;base64,${r.heatmap_b64}" alt="Grad-CAM" onclick="zoom(this.src)">`:'</div>'}</div>`;
+    });
+    const bs=document.getElementById('batchSummary');bs.style.display='block';
+    document.getElementById('bsTotal').textContent=total;document.getElementById('bsDefects').textContent=defects;document.getElementById('bsClean').textContent=clean;document.getElementById('bsRate').textContent=Math.round(defects/total*100)+'%';
+    showToast(`Batch complete: ${defects} defects in ${total} images`,'success',5000);
+  }catch(e){showToast('Error: '+e.message,'error')}
+  finally{btn.disabled=false;btn.textContent='⚡ Analyze All';pw.style.display='none'}
+}
+function zoom(src){const m=document.getElementById('zm');document.getElementById('zmImg').src=src;m.style.display='flex'}
+</script>
+<script src="/static/js/shared.js"></script>
+</body>
+</html>

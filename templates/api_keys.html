@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-Defect — API Keys</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.key-shell{display:grid;gap:1rem}.hero{border:1px solid rgba(56,189,248,.22);border-radius:8px;background:linear-gradient(135deg,rgba(56,189,248,.12),rgba(52,211,153,.05));padding:1rem 1.1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem}.hero h2{font-size:1.05rem;color:#e2e8f0}.hero p{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#64748b;margin-top:.15rem}
+.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:.75rem}.stat{background:linear-gradient(145deg,rgba(12,20,38,.96),rgba(15,23,42,.58));border:1px solid rgba(51,65,85,.58);border-radius:8px;padding:.85rem;min-height:90px;position:relative;overflow:hidden}.stat:before{content:'';position:absolute;inset:0 0 auto;height:2px;background:var(--c,#38bdf8)}.stat b{display:block;color:var(--c,#38bdf8);font-size:1.45rem;line-height:1}.stat span{font-family:'JetBrains Mono',monospace;font-size:.52rem;text-transform:uppercase;letter-spacing:.1em;color:#64748b;display:block;margin-top:.45rem}
+.grid{display:grid;grid-template-columns:380px 1fr;gap:1rem;align-items:start}.panel{background:linear-gradient(145deg,rgba(12,20,38,.9),rgba(8,13,27,.98));border:1px solid rgba(51,65,85,.6);border-radius:8px;overflow:hidden}.ph{padding:.85rem 1rem;border-bottom:1px solid rgba(51,65,85,.44);background:rgba(15,23,42,.46);display:flex;justify-content:space-between;gap:1rem;align-items:center}.pt{font-weight:800;color:#e2e8f0;font-size:.9rem}.ps{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:#64748b;margin-top:.1rem}.pb{padding:1rem}
+.form-row{display:grid;gap:.38rem;margin-bottom:.85rem}.form-row label{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;color:#64748b}.input,.select{width:100%;background:#090914;border:1px solid #1e1e3a;border-radius:7px;color:#dbeafe;padding:.68rem .74rem;font-family:'Space Grotesk',sans-serif;font-size:.86rem;color-scheme:dark}.input:focus,.select:focus{outline:none;border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,.08)}.expiry-grid{display:grid;grid-template-columns:1fr 120px;gap:.5rem}
+.copy-box{display:none;border:1px solid rgba(52,211,153,.26);background:rgba(52,211,153,.07);border-radius:8px;padding:.85rem;margin-top:1rem}.copy-box b{display:block;color:#bbf7d0;margin-bottom:.45rem}.copy-key{font-family:'JetBrains Mono',monospace;font-size:.72rem;color:#7dd3fc;background:#050814;border:1px solid rgba(51,65,85,.62);border-radius:7px;padding:.7rem;word-break:break-all}
+.table-wrap{border:0;border-radius:0}.pill{display:inline-flex;align-items:center;border-radius:4px;padding:.12rem .42rem;font-family:'JetBrains Mono',monospace;font-size:.58rem;text-transform:uppercase;border:1px solid rgba(148,163,184,.2);color:#94a3b8}.pill.active{color:#34d399;background:rgba(52,211,153,.08);border-color:rgba(52,211,153,.22)}.pill.revoked{color:#f87171;background:rgba(248,113,113,.08);border-color:rgba(248,113,113,.24)}.pill.expired,.pill.closed{color:#f59e0b;background:rgba(245,158,11,.08);border-color:rgba(245,158,11,.24)}
+.mini-actions{display:flex;gap:.35rem;flex-wrap:wrap}.mini-btn{border:1px solid #1e1e3a;background:#090914;color:#94a3b8;border-radius:6px;padding:.28rem .5rem;font-size:.68rem;cursor:pointer}.mini-btn:hover{border-color:#38bdf8;color:#e2e8f0}.mini-btn.danger:hover{border-color:#f87171;color:#f87171}
+.search-row{display:flex;gap:.5rem;align-items:center}.search-row input{max-width:320px}.session-grid{display:grid;gap:.65rem;padding:1rem}.session-card{border:1px solid rgba(51,65,85,.54);border-radius:8px;background:rgba(15,23,42,.34);padding:.75rem;display:grid;grid-template-columns:1fr auto;gap:.8rem;align-items:center}.session-card b{color:#e2e8f0;font-size:.82rem}.session-card span{display:block;font-family:'JetBrains Mono',monospace;font-size:.58rem;color:#64748b;margin-top:.18rem}.session-edit{display:flex;gap:.35rem;align-items:center;justify-content:flex-end;flex-wrap:wrap}.session-edit .select{width:128px;padding:.32rem .45rem;font-size:.68rem}.empty{padding:1rem;color:#64748b;font-family:'JetBrains Mono',monospace;font-size:.74rem}
+@media(max-width:1180px){.stats{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}}@media(max-width:720px){.stats{grid-template-columns:1fr}.hero,.search-row,.session-card,.expiry-grid{display:grid;grid-template-columns:1fr}.hist-table{min-width:920px}.session-edit{justify-content:flex-start}}
+</style>
+</head>
+<body>
+{% set active_page = 'apikeys' %}
+{% include '_base_sidebar.html' %}
+<main class="main-content" id="mainContent">
+  <div class="topbar">
+    <div><div class="topbar-title">🔑 <span>Automation API Keys</span></div><div class="topbar-sub">Create keys, watch browser sessions, and revoke access instantly</div></div>
+    <button class="btn-secondary" onclick="loadAll()" style="padding:.45rem .9rem">Refresh</button>
+  </div>
+
+  <div class="key-shell">
+    <section class="hero">
+      <div><h2>Admin Control Center</h2><p>Each key unlocks only the browser automation module for one assigned user.</p></div>
+      <a class="btn-secondary" href="/automation-login" style="text-decoration:none;padding:.48rem .8rem">Open Key Login</a>
+    </section>
+
+    <div class="stats">
+      <div class="stat" style="--c:#38bdf8"><b id="sTotal">0</b><span>Total Keys</span></div>
+      <div class="stat" style="--c:#34d399"><b id="sActive">0</b><span>Active Keys</span></div>
+      <div class="stat" style="--c:#f87171"><b id="sRevoked">0</b><span>Deleted Keys</span></div>
+      <div class="stat" style="--c:#fb923c"><b id="sSessions">0</b><span>Live Sessions</span></div>
+      <div class="stat" style="--c:#818cf8"><b id="sUses">0</b><span>Total Uses</span></div>
+    </div>
+
+    <div class="grid">
+      <section class="panel">
+        <div class="ph"><div><div class="pt">Create API Key</div><div class="ps">Generated once, stored hashed</div></div></div>
+        <div class="pb">
+          <form id="keyForm">
+            <div class="form-row">
+              <label>Assign User</label>
+              <select class="select" name="user_id" required>
+                {% for item in users %}
+                <option value="{{ item.id }}">{{ item.username }} · {{ item.role }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Label</label>
+              <select class="select" name="label" required>
+                <option value="Production Automation">Production Automation</option>
+                <option value="Night Scheduler">Night Scheduler</option>
+                <option value="Client Browser Access">Client Browser Access</option>
+                <option value="Maintenance Window">Maintenance Window</option>
+                <option value="QA Validation">QA Validation</option>
+                <option value="Temporary Contractor Access">Temporary Contractor Access</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label>Expires On</label>
+              <div class="expiry-grid">
+                <input class="input" name="expires_date" type="date" required>
+                <input class="input" name="expires_time" type="time" value="23:59" required>
+              </div>
+            </div>
+            <button class="btn-primary" type="submit">Create Key</button>
+          </form>
+          <div class="copy-box" id="copyBox">
+            <b>Copy this key now. It will not be shown again.</b>
+            <div class="copy-key" id="newKey"></div>
+            <button class="mini-btn" style="margin-top:.65rem" onclick="copyNewKey()">Copy Key</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="ph">
+          <div><div class="pt">Created Keys</div><div class="ps">Assigned user, status, usage, and revocation</div></div>
+          <div class="search-row"><input class="input" id="search" placeholder="Search user, label, prefix" oninput="renderKeys()"></div>
+        </div>
+        <div class="table-wrap">
+          <table class="hist-table">
+            <thead><tr><th>Key</th><th>User</th><th>Label</th><th>Status</th><th>Sessions</th><th>Use Count</th><th>Last Used</th><th>Actions</th></tr></thead>
+            <tbody id="keyRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="panel">
+      <div class="ph"><div><div class="pt">Browser Sessions</div><div class="ps">Close a live session without deleting the key</div></div></div>
+      <div class="session-grid" id="sessionRows"></div>
+    </section>
+  </div>
+</main>
+<script src="/static/js/shared.js"></script>
+<script>
+initNotifications(true);
+let KEYS = [], SESSIONS = [], LAST_KEY = "";
+const set = (id, value) => document.getElementById(id).textContent = value;
+const esc = value => String(value || "").replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+
+document.getElementById("keyForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const body = Object.fromEntries(new FormData(event.currentTarget).entries());
+  body.expires_at = `${body.expires_date} ${body.expires_time}:00`;
+  delete body.expires_date;
+  delete body.expires_time;
+  const res = await fetch("/api/generate-key", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)});
+  const data = await res.json();
+  if(!data.success){ showToast(data.error || "Could not create key", "error"); return; }
+  LAST_KEY = data.api_key;
+  document.getElementById("newKey").textContent = data.api_key;
+  document.getElementById("copyBox").style.display = "block";
+  event.currentTarget.reset();
+  showToast("Automation key created", "success");
+  loadAll();
+});
+
+function copyNewKey(){
+  navigator.clipboard.writeText(LAST_KEY).then(() => showToast("Key copied", "success"));
+}
+
+async function loadAll(){
+  const data = await fetch("/api/automation-keys").then(r => r.json());
+  KEYS = data.keys || [];
+  SESSIONS = data.sessions || [];
+  renderStats(); renderKeys(); renderSessions();
+}
+
+function renderStats(){
+  const active = KEYS.filter(k => k.status === "active").length;
+  const revoked = KEYS.filter(k => k.status === "revoked").length;
+  const live = SESSIONS.filter(s => s.is_active).length;
+  const uses = KEYS.reduce((sum,k) => sum + Number(k.use_count || 0), 0);
+  set("sTotal", KEYS.length); set("sActive", active); set("sRevoked", revoked); set("sSessions", live); set("sUses", uses);
+}
+
+function renderKeys(){
+  const q = document.getElementById("search").value.toLowerCase();
+  const rows = KEYS.filter(k => [k.key_prefix,k.assigned_username,k.label,k.status].join(" ").toLowerCase().includes(q));
+  document.getElementById("keyRows").innerHTML = rows.map(k => `
+    <tr>
+      <td><span style="font-family:'JetBrains Mono',monospace;color:#7dd3fc">${esc(k.key_prefix)}...</span></td>
+      <td>${esc(k.assigned_username)}<div style="font-size:.62rem;color:#64748b">${esc(k.assigned_email)}</div></td>
+      <td>${esc(k.label || "Automation access")}</td>
+      <td><span class="pill ${k.status}">${k.status}</span></td>
+      <td>${Number(k.active_sessions || 0)} live / ${Number(k.total_sessions || 0)} total</td>
+      <td>${Number(k.use_count || 0)}</td>
+      <td>${esc(k.last_used_at || "Never")}</td>
+      <td><div class="mini-actions">
+        <button class="mini-btn" ${k.api_key_plain ? "" : "disabled"} onclick="copyStoredKey(${k.id})">Copy Key</button>
+        <button class="mini-btn danger" ${k.status === "revoked" ? "disabled" : ""} onclick="deleteKey(${k.id})">Delete Key</button>
+      </div></td>
+    </tr>`).join("") || `<tr><td colspan="8">No API keys created yet.</td></tr>`;
+}
+
+function copyStoredKey(id){
+  const key = KEYS.find(k => Number(k.id) === Number(id));
+  if(!key || !key.api_key_plain){
+    showToast("Full key is not available for older records", "error");
+    return;
+  }
+  navigator.clipboard.writeText(key.api_key_plain).then(() => showToast("Key copied", "success"));
+}
+
+function renderSessions(){
+  document.getElementById("sessionRows").innerHTML = SESSIONS.map(s => {
+    const live = !!s.is_active;
+    const tokenId = tokenDomId(s.session_token);
+    return `<div class="session-card">
+      <div>
+        <b>${esc(s.username)} · ${esc(s.key_prefix)}...</b>
+        <span>${live ? "Active" : "Closed"} · started ${esc(s.started_at)} · last seen ${esc(s.last_seen_at || "—")}</span>
+        <span>expires ${esc(s.expires_at || "not set")}</span>
+        <span>${esc(s.ip_address || "local")} · ${esc(s.user_agent || "").slice(0,110)}</span>
+        ${s.ended_at ? `<span>closed ${esc(s.ended_at)} · ${esc(s.ended_reason || "closed")}</span>` : ""}
+        ${s.is_expired && !s.ended_at ? `<span style="color:#f59e0b">session expired by lifespan</span>` : ""}
+      </div>
+      <div class="mini-actions">
+        <span class="pill ${live ? "active" : "closed"}">${live ? "active" : "closed"}</span>
+        ${live ? `<div class="session-edit">
+          <select class="select" id="life-${tokenId}">
+            <option value="1">+1 hour</option>
+            <option value="8" selected>+8 hours</option>
+            <option value="24">+1 day</option>
+            <option value="168">+7 days</option>
+            <option value="720">+30 days</option>
+          </select>
+          <button class="mini-btn" onclick="extendSession('${esc(s.session_token)}','${tokenId}')">Apply</button>
+          <button class="mini-btn danger" onclick="closeSession('${esc(s.session_token)}')">Delete</button>
+        </div>` : ""}
+      </div>
+    </div>`;
+  }).join("") || `<div class="empty">No browser API-key sessions yet.</div>`;
+}
+
+function tokenDomId(token){
+  return btoa(token).replace(/[^a-zA-Z0-9]/g, "").slice(0, 18);
+}
+
+async function deleteKey(id){
+  if(!confirm("Delete this API key and close all of its active sessions?")) return;
+  const data = await fetch(`/api/automation-keys/${id}`, {method:"DELETE"}).then(r => r.json());
+  showToast(data.success ? "API key deleted" : "Could not delete key", data.success ? "success" : "error");
+  loadAll();
+}
+
+async function closeSession(token){
+  const data = await fetch(`/api/automation-sessions/${encodeURIComponent(token)}`, {method:"DELETE"}).then(r => r.json());
+  showToast(data.success ? "Session closed" : "Could not close session", data.success ? "success" : "error");
+  loadAll();
+}
+
+async function extendSession(token, tokenId){
+  const hours = document.getElementById(`life-${tokenId}`).value;
+  const data = await fetch(`/api/automation-sessions/${encodeURIComponent(token)}`, {
+    method:"PATCH",
+    headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({extend_hours: hours})
+  }).then(r => r.json());
+  showToast(data.success ? `Session lifespan updated to ${data.expires_at}` : (data.error || "Could not update session"), data.success ? "success" : "error");
+  loadAll();
+}
+
+loadAll();
+setInterval(loadAll, 10000);
+</script>
+</body>
+</html>

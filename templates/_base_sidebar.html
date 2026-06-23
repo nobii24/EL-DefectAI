@@ -1,0 +1,64 @@
+{#
+  _base_sidebar.html
+  Include in every app page with: {% include '_base_sidebar.html' %}
+  Set 'active_page' variable before including.
+  NEVER contains About or How It Works links.
+#}
+<style>
+.nav-section-label{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:#2a3a52;padding:.55rem .9rem .15rem;margin-top:.4rem;display:block}
+.nav-badge{display:inline-block;background:rgba(56,189,248,.15);color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:.56rem;padding:.06rem .38rem;border-radius:4px;margin-left:auto;font-weight:700;transition:all .2s}
+</style>
+
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-brand">
+    <div class="logo">⚡ EL-Defect</div>
+    <div class="tagline">EL crack detection system v1.0</div>
+  </div>
+  <nav class="sidebar-nav">
+
+    {% if user.automation_key_only|default(false) %}
+    <span class="nav-section-label">AUTOMATION ACCESS</span>
+    <a href="/automation" class="nav-item {{ 'active' if active_page=='automation' }}">⏱ Automation</a>
+    <a href="/automation-dashboard" class="nav-item {{ 'active' if active_page=='automation-dashboard' }}">📊 Automation Dashboard</a>
+
+    {% else %}
+    <span class="nav-section-label">MAIN</span>
+    <a href="/analyze"  class="nav-item {{ 'active' if active_page=='analyze' }}">🔍 Analyze</a>
+    <a href="/batch"    class="nav-item {{ 'active' if active_page=='batch' }}">📸 Batch Analysis</a>
+    <a href="/overview" class="nav-item {{ 'active' if active_page=='overview' }}">🏠 Overview</a>
+    <a href="/history"  class="nav-item {{ 'active' if active_page=='history' }}">📁 History</a>
+    <a href="/map"      class="nav-item {{ 'active' if active_page=='map' }}">🗺️ Solar Map</a>
+    <a href="/automation" class="nav-item {{ 'active' if active_page=='automation' }}">⏱ Automation</a>
+    <a href="/automation-dashboard" class="nav-item {{ 'active' if active_page=='automation-dashboard' }}">📊 Automation Dashboard</a>
+
+    {% if user.role == 'admin' %}
+    <span class="nav-section-label">MANAGEMENT</span>
+    <a href="/analytics"   class="nav-item {{ 'active' if active_page=='analytics' }}">📈 Analytics</a>
+    <a href="/admin/users" class="nav-item {{ 'active' if active_page=='users' }}">
+      👥 Users <span class="nav-badge" id="userBadge"></span>
+    </a>
+    <a href="/register"    class="nav-item {{ 'active' if active_page=='register' }}">➕ Add User</a>
+
+    <span class="nav-section-label">SYSTEM</span>
+    <a href="/admin/api-keys" class="nav-item {{ 'active' if active_page=='apikeys' }}">🔑 API Keys</a>
+    <a href="/api-history" class="nav-item {{ 'active' if active_page=='api-history' }}">📜 API History</a>
+
+    {% else %}
+    <span class="nav-section-label">MY ACCOUNT</span>
+    <a href="/user-analytics" class="nav-item {{ 'active' if active_page=='user-analytics' }}">📈 My Analytics</a>
+    <a href="/profile"        class="nav-item {{ 'active' if active_page=='profile' }}">👤 Profile</a>
+    {% endif %}
+    {% endif %}
+
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="sidebar-caption">
+      👤 {{ user.username }} ·
+      <span style="color:{% if user.role=='admin' %}#a5b4fc{% else %}#7dd3fc{% endif %}">{{ user.role }}</span>
+    </div>
+    <a href="{{ '/automation-logout' if user.automation_key_only|default(false) else '/logout' }}" class="sidebar-toggle" style="text-decoration:none">Logout</a>
+  </div>
+</aside>
+<button class="sidebar-open-btn" id="sidebarOpenBtn" onclick="toggleSidebar()" style="display:none">▶</button>
+<script src="/static/js/shared.js"></script>

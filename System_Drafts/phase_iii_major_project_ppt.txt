@@ -1,0 +1,589 @@
+--- Slide 1 ---
+
+1
+Major Project – MCA491P
+AI-based Electroluminescence (EL) Crack Defect Detection in Solar Cells with Intelligent Monitoring System
+USN: 1RV24MC0
+91
+Student Name: 
+Sameer Patel
+Under the Guidance 
+Of
+Chandrani Chakravorty
+Assistant Professor
+Department of MCA
+				     	
+
+--- Slide 2 ---
+
+2
+Introduction 
+Changes suggested in Phase II and Incorporation
+Implementation 
+Testing 
+Results
+Conclusion   
+References
+Details of Publication Status
+Agenda
+
+--- Slide 3 ---
+
+3
+Introduction
+ 
+Solar energy is one of the most important clean and renewable energy sources and is widely used to generate electricity. The efficiency of solar panels depends heavily on the condition of individual solar cells. In real-world environments, solar panels are exposed to various conditions that can affect their performance over time.
+ However, defects such as micro-cracks, broken cells, and internal damages are not always visible from the outside. These hidden defects can significantly reduce the efficiency and power output of solar panels. Electroluminescence (EL) imaging is an advanced technique used to capture such internal defects but analyzing these images manually is difficult and time-consuming.
+To address this problem, this project proposes an AI-based system that uses deep learning techniques to automatically detect defects in solar cells using EL images. The system improves accuracy and reduces manual effort while also providing intelligent monitoring and visualization of defects, helping in better maintenance and decision-making.
+Introduction 
+
+--- Slide 4 ---
+
+4
+List the changes suggested in Phase II
+Improve model accuracy and reduce false predictions
+Add industrial-level defect localization support
+Include visualization for defect interpretation
+Implement secure automation mechanism
+Add dashboard analytics and monitoring system
+ 
+Incorporation Done
+I
+ntegrated dual-pipeline architecture (ResNet50 
+&
+ Faster R-CNN)
+I
+mplemented Grad-CAM visualization for defect interpretation
+Added API-key-based secure automation with role-based access
+Developed dashboard analytics with prediction history database
+Added power-loss estimation with real-time industrial monitoring
+ 
+Incorporation of Changes
+
+--- Slide 5 ---
+
+5
+Implementation
+   
+Module 
+1
+: 
+Structured
+ Defect Detection Pipeline
+Input:
+ 
+This module accepts structured electroluminescence (EL) solar panel images where individual solar cells are clearly arranged in a grid format. The input dataset contains both defective and non-defective EL images for classification.
+ 
+Process:
+ 
+The uploaded image first undergoes preprocessing operations such as resizing, normalization, and enhancement to improve image quality and maintain consistency. After preprocessing, the ResNet50 deep learning model extracts important defect-related visual features automatically. The model then performs classification to determine whether the solar cell is defective or healthy. If a defect is detected, the system further analyzes the crack pattern and categorizes the defect type. This process enables accurate structured defect classification at the cell level.
+Output:
+ 
+The module generates the final classification result indicating whether the solar cell is defective or non-defective. It also provides crack-type identification for better defect understanding. A prediction confidence score is displayed to indicate model certainty.
+
+--- Slide 6 ---
+
+Implementation
+   
+Module 
+2
+: 
+Industrial
+ Defect Detection Pipeline
+Inp
+ut:
+ 
+This module accepts full industrial-scale electroluminescence solar panel images where defects may occur across larger panel surfaces. Unlike structured images, these images may contain multiple defects in different region
+s.
+ 
+Process:
+ 
+The input image first undergoes preprocessing to improve clarity and prepare it for object detection analysis. The Faster R-CNN model is then used to scan the full panel image and identify defect regions automatically. The model generates bounding boxes around damaged areas and classifies each detected defect. Multiple defects can be detected within a single image, enabling large-scale inspection capability. Crack analysis is also performed for better industrial defect interpretation.
+Output:
+ 
+The module produces detected defect labels along with their exact locations marked using bounding boxes. Confidence scores are generated for each detected defect. The system can identify multiple damaged regions in one panel image
+.
+
+--- Slide 7 ---
+
+Implementation
+   
+Module 
+3
+: 
+Visualization  Module
+Input:
+ 
+This module receives prediction outputs generated from the classification and detection modules. These outputs include defect labels, confidence scores, and detected image regions.
+Process:
+ 
+The Grad-CAM explainable AI technique is applied to analyze the internal activation behavior of the trained deep learning model. It identifies the image regions that contributed most strongly to the final prediction decision. Based on this gradient information, activation heatmaps are generated and overlaid onto the original solar panel image. This process visually explains why the model detected a particular defect. It improves transparency and interpretability of AI predictions.
+Output:
+ 
+The module generates heatmap-based visualizations showing highlighted defect regions. Users can clearly understand which part of the image influenced the AI decision. This improves trust in the model predictions and makes defect interpretation easier.
+
+--- Slide 8 ---
+
+Implementation
+   
+Module 
+4
+: 
+Analysis  Module
+Input:
+ 
+This module receives detected defect information from previous classification and visualization stages. The input includes defect labels, locations, and severity-related visual indicators.
+Process:
+ 
+The system analyzes the detected defects to estimate their severity based on defect size, intensity, and affected region. Using predefined analytical logic, the module estimates possible solar power loss caused by the detected damage. It also performs defect counting and generates performance-related statistical analysis. This helps in understanding the practical operational impact of defects. The analysis process supports decision-making for maintenance planning.
+Output:
+ 
+The module generates severity reports describing the seriousness of detected defects. Estimated power-loss percentages are provided to indicate efficiency reduction. Defect count summaries and performance insights are also generated.
+
+--- Slide 9 ---
+
+Implementation
+   
+Module 
+5
+: 
+Automation & Monitoring
+ Module
+Input:
+ 
+This module accepts user-uploaded solar panel images or automated API-based prediction requests. It also receives system-level operational inputs related to monitoring and session management.
+Process:
+ 
+The module first validates incoming requests using secure API authentication mechanisms. Once validated, automated prediction workflows are triggered without manual intervention. The system continuously monitors user sessions, tracks activity, and records prediction history for future analysis. Historical storage ensures proper monitoring and audit tracking. This process improves system automation and industrial usability.
+Output:
+ 
+The module produces secure automated prediction responses for incoming requests. Session activity logs and historical monitoring records are maintained for tracking purposes. Dashboard-ready monitoring data is also generated for operational visibility.
+
+--- Slide 10 ---
+
+6
+Testing
+ Test 
+Case_ID
+ Feature Tested 
+ 
+ Sample Input 
+Expected Output 
+Actual Output
+Remarks (Pass/Fail)
+UT01
+Structured Classification Module
+Defective EL crack image
+Detect panel as defective
+Defective detected correctly
+Pass
+UT02
+Industrial Detection Module
+EL image with hotspot defect
+Detect hotspot with bounding box
+Hotspot localized correctly
+Pass
+UT04
+Grad-CAM Visualization Module
+Defective EL prediction result
+Generate defect heatmap visualization
+Heatmap not generated due to gradient extraction error
+Fail
+Unit Testing
+Individual modules tested independently
+Verified classification, defect detection and API validation
+Confirmed expected outputs for each module
+Module-level errors identified and resolved
+Fig : 
+ResNet50 prediction
+
+--- Slide 11 ---
+
+Testing
+ Test 
+Case_ID
+ Feature Tested 
+ 
+ Sample Input 
+Expected Output 
+Actual Output
+Remarks (Pass/Fail)
+IT01
+ResNet50 + Visualization Integration
+Defective EL image
+Prediction + Grad-CAM heatmap
+Both generated successfully
+Pass
+IT02
+Faster R-CNN + Analysis Integration
+Industrial defect image
+Detection + power-loss estimation
+Output generated correctly
+Pass
+IT04
+Detection + Database Integration
+Industrial defect image
+Detection result should update database automatically
+Detection completed but database update failed
+Fail
+Integration
+ Testing
+ 
+Tested interaction between connected modules
+Verified prediction, visualization, analysis and dashboard data flow
+Confirmed API automation triggers prediction successfully
+Checked database updates after each prediction
+F
+ig : 
+Defect Detection using Faster R-CNN
+ 
+with Grad-CAM
+
+--- Slide 12 ---
+
+Testing
+ Test 
+Case_ID
+ Feature Tested 
+ 
+ Sample Input 
+Expected Output 
+Actual Output
+Remarks (Pass/Fail)
+ST01
+Complete User Workflow
+Login + upload EL image
+Full prediction workflow execution
+Workflow completed successfully
+Pass
+ST02
+Admin Monitoring Workflow
+Admin dashboard access
+Session monitoring + analytics display
+Dashboard working correctly
+Pass
+ST04
+Automated Alert System Workflow
+Valid industrial prediction event
+Email/report notification generation
+Prediction completed but alert notification failed
+Fail
+System
+ Testing
+Complete end-to-end testing of the entire application
+Verified all modules working together in real deployment conditions
+Tested login, prediction, automation, analysis and monitoring workflow
+Confirmed overall system stability and practical usability
+Fig : 
+Full dashboard
+
+--- Slide 13 ---
+
+Testing
+ Test 
+Case_ID
+ Feature Tested 
+ 
+ Sample Input 
+Expected Output 
+Actual Output
+Remarks (Pass/Fail)
+UT01
+Structured Classification Module
+Defective EL crack image
+Detect panel as defective
+Defective detected correctly
+Pass
+UT02
+API Authentication Module
+Invalid API key
+Deny access request
+Access denied successfully
+Pass
+UT03
+Grad-CAM Visualization Module
+Defective EL prediction result
+Generate defect heatmap visualization
+Heatmap generation failed 
+Fail
+IT01
+ResNet50 + Visualization Integration
+Defective EL image
+Prediction + Grad-CAM heatmap
+Both generated successfully
+Pass
+IT02
+API + Dashboard Integration
+Valid API automated request
+Prediction + dashboard update
+Dashboard updated successfully
+Pass
+IT03
+Detection + Database Integration
+Industrial defect image
+Detection result should update database automatically
+Detection completed but database update failed
+Fail
+ST01
+Complete User Workflow
+Login + upload EL image
+Full prediction workflow execution
+Workflow completed successfully
+Pass
+ST02
+Automated Industrial Monitoring
+Valid API + industrial image
+Auto defect detection + report generation
+Automation completed successfully
+Pass
+
+--- Slide 14 ---
+
+Results
+Dataset
+ 
+Structured Dataset – ELPV Dataset
+Contains Electroluminescence (EL) images of solar cells
+Includes Polycrystalline and Monocrystalline cell types
+Total: 2,624 images
+Used for grid-based (cell-level) defect detection
+Suitable for ResNet50 classification model
+https://github.com/zae-bayern/elpv-dataset
+ 
+Industrial Dataset – PVEL-AD Dataset
+Large-scale dataset with 9000+ EL images
+Captured from real photovoltaic manufacturing environments
+Contains 12 different defect types
+Includes  XML annotations for bounding boxes
+Used for industrial pipeline & object detection (Faster R-CNN)
+https://www.kaggle.com/datasets/programmer3/pvel-ad-electroluminescence-pv-defect-dataset/data
+
+--- Slide 15 ---
+
+7
+Results
+	Table 1: 
+ResNet50 Classification
+ Model Comparison
+ 
+Sl No
+Paper / Model
+AI Model Used
+Accuracy
+Crack Detection
+Power Loss Estimation
+Detection Method
+1
+Zhang, L. 
+et al.
+CNN
+92%
+Microcracks
+No
+EL Imaging
+2
+Kumar, P. 
+et al.
+ResNet
+94%
+Cell Cracks & Microcracks
+No
+EL Camera
+3
+Chen, Y. 
+et al.
+Transfer Learning CNN
+90%
+Surface Cracks
+No
+High-Resolution Camera
+4
+Wang, X. 
+et al.
+Hybrid CNN
+95%
+Nano-cracks & Microcracks
+Partial
+EL Imaging
+5
+Proposed Structured Pipeline
+ResNet50
+83.28%
+5 Types of Crack Detection (Microcrack, Cross Crack, Dendritic Crack, Cell Crack, Diagonal Crack)
+Yes
+EL Image Processing
+
+--- Slide 16 ---
+
+Results
+	Table 2: 
+Faster R-CNN Industrial Detection Model Comparison
+ 
+Sl No
+Paper / Model
+AI Model Used
+Accuracy
+Defect Detection
+Power Loss Estimation
+Detection Method
+1
+Selvaraju, R. R. 
+et al.
+CNN + Grad-CAM
+91%
+Hotspots & Surface Defects
+No
+High-Resolution Camera
+2
+Lee, J. 
+et al.
+CNN + Grad-CAM
+89%
+Nano-cracks & PID Defects
+No
+EL Imaging
+3
+Singh, V. 
+et al.
+Transfer Learning Model
+96%
+Surface Defects & Delamination
+No
+Automated Camera System
+4
+Sezen, B. 
+et al.
+Deep CNN
+91%
+Busbar Defects & Cracks
+No
+Sensor + Camera
+5
+Proposed Industrial Pipeline
+Faster R-CNN
+93.0%
+12 Types of Defect Detection (Hotspot, PID, Delamination, Cell Breakage, Busbar Defects, Burn Marks, etc.)
+Yes
+Industrial EL Imaging
+
+--- Slide 17 ---
+
+Results
+Figure 1: EL Defect Detection System Interface
+
+--- Slide 18 ---
+
+8
+ 
+Screenshots of Results  
+Figure 2: Structured Pipeline – 
+ Cell-Level Defect Detection using ResNet50 with Crack types and size of the crack- 
+Macro
+ (mm)
+ 
+with Grad-CAM
+ 
+
+--- Slide 19 ---
+
+ 
+Screenshots of Results  
+Figure 3: 
+Industrial Pipeline – Defect Detection using Faster R-CNN
+ & 
+Defect Type Classification 
+ and 
+ size of the crack
+ —  Micr
+o
+ (
+µ
+m)
+ & Macro
+ (mm
+)
+
+--- Slide 20 ---
+
+ 
+Screenshots of Results  
+Figure 4: 
+Structured 
+ Pipeline – Defect Detection using ResNet50
+ & 
+Defect Type Classification 
+ and 
+ size of the crack
+ —  Micr
+o
+ (
+µ
+m)
+ & Macro
+ (mm
+)
+
+--- Slide 21 ---
+
+ 
+Screenshots of Results  
+Figure 5: 
+Batch Processing and Automated Analysis
+ 
+Figure 
+6
+: 
+Model Performance Evaluation Results
+
+--- Slide 22 ---
+
+This project presents an intelligent solar panel defect detection and industrial monitoring system using a dual-pipeline deep learning architecture. The proposed system combines a structured pipeline for cell-level crack analysis and an industrial pipeline for full-panel multi-defect detection, making it suitable for both detailed inspection and large-scale industrial monitoring.
+The structured pipeline uses the ResNet50 model for solar cell defect classification and achieved an accuracy of 83.28%, while the industrial pipeline uses Faster R-CNN for defect localization and achieved 93.0% detection accuracy. The integration of Grad-CAM visualization, crack size estimation, defect counting, and power-loss analysis improves the interpretability and practical usefulness of the system.
+In addition, the project includes API-key-based automation security, role-based access control, scheduling automation, prediction history tracking, and a real-time web dashboard for industrial monitoring. The developed platform reduces manual inspection effort, improves maintenance planning, and provides a practical solution for smart solar infrastructure and industrial photovoltaic monitoring.
+9
+ 
+Conclusion  
+
+--- Slide 23 ---
+
+Drone Integration –
+ Enable large-scale solar farm inspection using drone-based EL image capture.
+IoT Sensor Support –
+ Combine thermal sensors and environmental monitoring for hybrid analysis.
+Cloud Deployment –
+ Support remote industrial monitoring through cloud-based infrastructure.
+Mobile Application – 
+Develop mobile-based real-time monitoring and alert system.
+Advanced Detection –
+ Extend support for nano-crack detection using specialized imaging hardware.
+10
+ 
+Future Enhancements
+
+--- Slide 24 ---
+
+11
+ 
+References
+Deitsch, S., Christlein, V., Berger, S., Buerhop-Lutz, C., Maier, A., Gallwitz, F. and Riess, C., 2019. Automatic classification of defective photovoltaic module cells in electroluminescence images. Solar Energy, 185, pp.455-468.
+Kadampur, M.A. and Al Riyaee, S., 2020. Skin cancer detection: Applying a deep learning based model driven architecture in the cloud for classifying dermal cell images. Informatics in Medicine Unlocked, 18, p.100282.
+He, K., Zhang, X., Ren, S. and Sun, J., 2016. Deep residual learning for image recognition. In Proceedings of the IEEE conference computer vision and pattern recognition (pp. 770-778).
+Selvaraju, R.R., Cogswell, M., Das, A., Vedantam, R., Parikh, D. and Batra, D., 2017. Grad-cam: Visual explanations from deep networks via gradient-based localization. In Proceedings of the IEEE international conference on computer vision (pp. 618-626).
+Song, X., Chen, K. and Cao, Z., 2020, July. ResNet-based image classification of railway shelling defect. In 2020 39th Chinese Control Conference (CCC) (pp. 6589-6593). IEEE.
+Krizhevsky, A., Sutskever, I. and Hinton, G.E., 2012. Imagenet classification with deep convolutional neural networks. Advances in neural information processing systems, 25.
+Karakan, A., 2025. Detection of defective solar panel cells in electroluminescence images with deep learning. Sustainability, 17(3), p.1141.  
+Junior, C.R.D.S., Sousa, C.E.R. and Alves, R.H.F., 2025. Automatic fault classification in photovoltaic modules using denoising diffusion probabilistic model, generative adversarial networks, and convolutional neural networks. Energies, 18(4), p.776.  
+Ahmad, J.P. and Arshad, N., 2025. Reliability and power loss estimation of solar PV modules using electroluminescence imaging and lightweight deep CNNs. IEEE Transactions on Industry Applications, 62, pp.446-455.  
+Li, Y., Wang, X. and Zhang, H., 2025. Advanced deep learning modeling to enhance detection of defective photovoltaic cells in electroluminescence images. Scientific Reports, 15, p.196.
+
+--- Slide 25 ---
+
+12
+Details of Publication Status
+ 
+Details of Publication Status
+
+--- Slide 26 ---
+
+THANK YOU
+ 

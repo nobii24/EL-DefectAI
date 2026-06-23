@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-Defect — Analytics</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.nav-section-label{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.18em;text-transform:uppercase;color:#334155;padding:.6rem .8rem .2rem;margin-top:.4rem}
+.nav-badge-cnt{background:rgba(56,189,248,.15);color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:.58rem;padding:.1rem .4rem;border-radius:4px;margin-left:auto;font-weight:700}
+
+/* Analytics layout */
+.an-hero{background:linear-gradient(135deg,rgba(99,102,241,.1),rgba(168,85,247,.07));border:1px solid rgba(99,102,241,.18);border-radius:16px;padding:1.3rem 1.8rem;margin-bottom:1.4rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+.an-hero h2{font-size:1.1rem;font-weight:700;color:#e2e8f0;letter-spacing:-.02em}
+.an-hero p{font-size:.78rem;color:#64748b;margin-top:.15rem}
+.live-pill{display:flex;align-items:center;gap:.4rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#34d399;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2);border-radius:6px;padding:.28rem .7rem}
+.ldot{width:5px;height:5px;border-radius:50%;background:#34d399;animation:lbk 1.5s ease-in-out infinite}
+@keyframes lbk{0%,100%{opacity:1;box-shadow:0 0 5px #34d399}50%{opacity:.3}}
+
+/* Big stat cards row */
+.bstat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.8rem;margin-bottom:1.3rem}
+.bsc{background:rgba(12,20,38,.75);border:1px solid rgba(51,65,85,.5);border-radius:12px;padding:.9rem;text-align:center;position:relative;overflow:hidden;transition:all .2s;cursor:default}
+.bsc:hover{transform:translateY(-2px);border-color:var(--bc,#38bdf8)}
+.bsc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--bc,#38bdf8);opacity:.55}
+.bsc-val{font-size:1.5rem;font-weight:700;letter-spacing:-.04em;color:var(--bc,#38bdf8);line-height:1}
+.bsc-lbl{font-family:'JetBrains Mono',monospace;font-size:.54rem;text-transform:uppercase;letter-spacing:.1em;color:#475569;margin-top:.3rem}
+.bsc-sub{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:#64748b;margin-top:.24rem;min-height:.8rem}
+.bsc-bg{position:absolute;right:.3rem;bottom:.1rem;font-size:2rem;opacity:.04}
+
+/* Section grid layouts */
+.ag{display:grid;gap:1rem;margin-bottom:1rem}
+.ag2{grid-template-columns:1fr 1fr}
+.ag3{grid-template-columns:1fr 1fr 1fr}
+.ag21{grid-template-columns:2fr 1fr}
+.ag12{grid-template-columns:1fr 2fr}
+
+/* Analytics cards */
+.ac{background:rgba(12,20,38,.75);border:1px solid rgba(51,65,85,.5);border-radius:14px;padding:1.2rem;overflow:hidden;transition:border-color .2s}
+.ac:hover{border-color:rgba(56,189,248,.15)}
+.ac-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem}
+.ac-title{font-size:.82rem;font-weight:600;color:#cbd5e1}
+.ac-sub{font-size:.63rem;font-family:'JetBrains Mono',monospace;color:#475569;margin-top:.15rem}
+.abadge{font-family:'JetBrains Mono',monospace;font-size:.58rem;padding:.16rem .52rem;border-radius:4px}
+.ab-live{background:rgba(52,211,153,.1);color:#34d399;border:1px solid rgba(52,211,153,.2)}
+.ab-adm{background:rgba(248,113,113,.1);color:#f87171;border:1px solid rgba(248,113,113,.2)}
+.ab-acc{background:rgba(56,189,248,.1);color:#38bdf8;border:1px solid rgba(56,189,248,.2)}
+
+/* Bar rows */
+.br{display:flex;align-items:center;gap:.55rem;margin-bottom:.5rem}
+.br-lbl{width:78px;color:#94a3b8;font-size:.74rem;text-align:right;flex-shrink:0}
+.br-track{flex:1;height:22px;background:rgba(30,41,59,.6);border-radius:5px;overflow:hidden;position:relative}
+.br-fill{height:100%;border-radius:5px;transition:width 1.2s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;padding-left:.4rem;min-width:24px}
+.br-fill-txt{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:rgba(255,255,255,.9);font-weight:700}
+.br-pct{width:32px;color:#64748b;font-family:'JetBrains Mono',monospace;font-size:.68rem;text-align:right;flex-shrink:0}
+
+/* User table */
+.utbl{width:100%;border-collapse:collapse;font-size:.78rem}
+.utbl th{font-family:'JetBrains Mono',monospace;font-size:.55rem;letter-spacing:.1em;text-transform:uppercase;color:#475569;padding:.38rem .55rem;border-bottom:1px solid #1e293b;text-align:left}
+.utbl td{padding:.42rem .55rem;border-bottom:1px solid #0f172a;color:#94a3b8}
+.utbl tr:hover td{background:rgba(30,41,59,.35)}
+.urole{font-family:'JetBrains Mono',monospace;font-size:.57rem;padding:.1rem .42rem;border-radius:4px;font-weight:600}
+.ur-admin{color:#a5b4fc;background:rgba(165,180,252,.1);border:1px solid rgba(165,180,252,.2)}
+.ur-eng{color:#7dd3fc;background:rgba(125,211,252,.1);border:1px solid rgba(125,211,252,.2)}
+
+/* Timeline */
+.tl{display:flex;flex-direction:column;gap:.4rem;max-height:230px;overflow-y:auto}
+.tl-item{display:flex;align-items:flex-start;gap:.55rem;padding:.38rem 0;border-bottom:1px solid rgba(30,41,59,.6)}
+.tl-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.tl-body{flex:1;font-size:.76rem;line-height:1.4}
+.tl-time{font-family:'JetBrains Mono',monospace;font-size:.63rem;color:#475569;flex-shrink:0}
+
+/* Donut */
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.donut-rel{position:relative;width:150px;height:150px}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+.donut-pct{font-size:1.55rem;font-weight:700;color:#f87171}
+.donut-tag{font-family:'JetBrains Mono',monospace;font-size:.56rem;color:#475569;text-transform:uppercase;letter-spacing:.08em}
+
+/* Export */
+.exp-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.5rem}
+.ebtn{padding:.48rem 1rem;border:1px solid rgba(56,189,248,.25);border-radius:8px;background:rgba(56,189,248,.08);color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:.73rem;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:.4rem}
+.ebtn:hover{background:rgba(56,189,248,.15);border-color:rgba(56,189,248,.4)}
+.ebtn.green{color:#34d399;border-color:rgba(52,211,153,.25);background:rgba(52,211,153,.08)}
+.ebtn.green:hover{background:rgba(52,211,153,.15)}
+.ebtn.orange{color:#fb923c;border-color:rgba(251,146,60,.25);background:rgba(251,146,60,.08)}
+
+/* Model performance cards */
+.dual-model-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:.5rem}
+.model-card{background:linear-gradient(135deg,rgba(15,23,42,.88),rgba(30,41,59,.62));border:1px solid rgba(51,65,85,.55);border-radius:14px;padding:1rem;position:relative;overflow:hidden}
+.model-card::before{content:'';position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--mc,#38bdf8),transparent)}
+.model-title{font-size:.9rem;font-weight:700;color:#e2e8f0;margin-bottom:.15rem}
+.model-sub{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:#64748b;margin-bottom:.8rem;line-height:1.45}
+.model-perf{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.mp-item{background:rgba(30,41,59,.5);border:1px solid rgba(51,65,85,.34);border-radius:10px;padding:.7rem;text-align:center}
+.mp-val{font-size:1.02rem;font-weight:800;color:var(--mc,#e2e8f0)}
+.mp-lbl{font-family:'JetBrains Mono',monospace;font-size:.52rem;text-transform:uppercase;letter-spacing:.08em;color:#475569;margin-top:.18rem}
+.insight-list{display:grid;gap:.55rem}
+.insight-row{display:grid;grid-template-columns:132px 1fr 54px;gap:.6rem;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#94a3b8}
+.insight-track{height:18px;background:rgba(30,41,59,.65);border-radius:5px;overflow:hidden}
+.insight-fill{height:100%;border-radius:5px;display:flex;align-items:center;padding-left:.35rem;color:#fff;font-size:.56rem;font-weight:700}
+
+@media(max-width:1000px){.bstat-row{grid-template-columns:repeat(3,1fr)}.ag21,.ag12,.ag2,.ag3,.dual-model-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+{% set active_page = 'analytics' %}
+{% include '_base_sidebar.html' %}
+
+<main class="main-content" id="mainContent">
+  <div class="topbar">
+    <div>
+      <div class="topbar-title">📈 <span>Advanced Analytics</span></div>
+      <div class="topbar-sub">All users · Deep dive into EL defect patterns, trends & performance</div>
+    </div>
+    <div style="display:flex;gap:.6rem;flex-wrap:wrap">
+      <button class="btn-secondary" onclick="loadAll()" style="padding:.4rem .9rem;font-size:.82rem">🔄 Refresh</button>
+      <button class="btn-danger" onclick="clearAll()" style="font-size:.82rem">🗑 Clear History</button>
+    </div>
+  </div>
+
+  <!-- Hero banner -->
+  <div class="an-hero">
+    <div><h2>📈 Deep Analytics Dashboard — Admin</h2><p>Complete EL defect patterns, trends, user activity & AI model performance metrics</p></div>
+    <div class="live-pill"><span class="ldot"></span>Live · Auto-refresh 30s</div>
+  </div>
+
+  <!-- Big stats -->
+  <div class="bstat-row">
+    <div class="bsc" style="--bc:#38bdf8"><div class="bsc-val" id="anTotal">—</div><div class="bsc-lbl">Total Analyzed</div><div class="bsc-bg">🔬</div></div>
+    <div class="bsc" style="--bc:#f87171"><div class="bsc-val" id="anDef">—</div><div class="bsc-lbl">Defects Found</div><div class="bsc-bg">⚠️</div></div>
+    <div class="bsc" style="--bc:#34d399"><div class="bsc-val" id="anNd">—</div><div class="bsc-lbl">Non-Defect</div><div class="bsc-bg">✅</div></div>
+    <div class="bsc" style="--bc:#fb923c"><div class="bsc-val" id="anRate">—</div><div class="bsc-lbl">Defect Rate</div><div class="bsc-bg">📈</div></div>
+    <div class="bsc" style="--bc:#818cf8"><div class="bsc-val" id="anConf">—</div><div class="bsc-lbl">Avg Confidence</div><div class="bsc-bg">🎯</div></div>
+    <div class="bsc" style="--bc:#f59e0b"><div class="bsc-val" id="anUsers">—</div><div class="bsc-lbl">Active Users</div><div class="bsc-bg">👥</div></div>
+    <div class="bsc" style="--bc:#38bdf8"><div class="bsc-val" id="anLocal">—</div><div class="bsc-lbl">Local Records</div><div class="bsc-bg">▦</div></div>
+    <div class="bsc" style="--bc:#fb7185"><div class="bsc-val" id="anIndustrial">—</div><div class="bsc-lbl">Industrial Records</div><div class="bsc-bg">🏭</div></div>
+    <div class="bsc" style="--bc:#c4b5fd"><div class="bsc-val" id="anTopType">—</div><div class="bsc-lbl">Top Defect Type</div><div class="bsc-sub" id="anTopTypeSub">No type yet</div><div class="bsc-bg">◇</div></div>
+    <div class="bsc" style="--bc:#fb923c"><div class="bsc-val" id="anPower">—</div><div class="bsc-lbl">Avg Power Loss</div><div class="bsc-bg">⚡</div></div>
+  </div>
+
+  <!-- Row 1: Trend + Donut -->
+  <div class="ag ag21" style="margin-bottom:1rem">
+    <div class="ac">
+      <div class="ac-hd">
+        <div><div class="ac-title">📊 EL Defect Trend Over Time</div><div class="ac-sub">Daily totals vs defect count · all users combined</div></div>
+        <span class="abadge ab-live">● Live</span>
+      </div>
+      <canvas id="trendChart" height="180"></canvas>
+      <div style="display:flex;gap:1.2rem;margin-top:.55rem">
+        <div style="display:flex;align-items:center;gap:.38rem;font-size:.73rem;color:#94a3b8"><div style="width:14px;height:3px;background:#38bdf8;border-radius:2px"></div>Total Analyzed</div>
+        <div style="display:flex;align-items:center;gap:.38rem;font-size:.73rem;color:#94a3b8"><div style="width:14px;height:3px;background:#f87171;border-radius:2px"></div>Defects</div>
+      </div>
+    </div>
+    <div class="ac">
+      <div class="ac-hd"><div><div class="ac-title">🍩 Detection Distribution</div><div class="ac-sub">Defect vs Non-Defect ratio</div></div><span class="abadge ab-live">● Live</span></div>
+      <div class="donut-wrap">
+        <div class="donut-rel">
+          <canvas id="donutChart" width="150" height="150"></canvas>
+          <div class="donut-center"><div class="donut-pct" id="donutPct">—</div><div class="donut-tag">Defect Rate</div></div>
+        </div>
+        <div style="display:flex;gap:1rem">
+          <div style="display:flex;align-items:center;gap:.35rem;font-size:.74rem;color:#94a3b8"><div style="width:8px;height:8px;border-radius:50%;background:#f87171"></div>Defect <span id="dCnt" style="color:#f87171;font-weight:700;margin-left:2px"></span></div>
+          <div style="display:flex;align-items:center;gap:.35rem;font-size:.74rem;color:#94a3b8"><div style="width:8px;height:8px;border-radius:50%;background:#34d399"></div>Non-Defect <span id="ndCnt" style="color:#34d399;font-weight:700;margin-left:2px"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Row 2: Severity + Action -->
+  <div class="ag ag2" style="margin-bottom:1rem">
+    <div class="ac">
+      <div class="ac-hd"><div><div class="ac-title">🚦 Severity Breakdown</div><div class="ac-sub">Distribution across all severity levels</div></div></div>
+      <div id="sevBars"></div>
+    </div>
+    <div class="ac">
+      <div class="ac-hd"><div><div class="ac-title">⚡ Action Breakdown</div><div class="ac-sub">Recommended maintenance actions</div></div></div>
+      <div id="actBars"></div>
+    </div>
+  </div>
+
+  <!-- Row 3: User table + Activity feed -->
+  <div class="ag ag2" style="margin-bottom:1rem">
+    <div class="ac">
+      <div class="ac-hd"><div><div class="ac-title">👥 User Activity Statistics</div><div class="ac-sub">Analysis count and defect rate per engineer</div></div><span class="abadge ab-adm">Admin Only</span></div>
+      <div style="overflow-x:auto">
+        <table class="utbl">
+          <thead><tr><th>User</th><th>Role</th><th>Total</th><th>Defects</th><th>Rate</th><th>Last Active</th></tr></thead>
+          <tbody id="userTbody"></tbody>
+        </table>
+      </div>
+    </div>
+    <div class="ac">
+      <div class="ac-hd"><div><div class="ac-title">🕐 Live Activity Feed</div><div class="ac-sub">Latest analyses across all users</div></div><span class="abadge ab-live">● Live</span></div>
+      <div class="tl" id="actFeed"></div>
+    </div>
+  </div>
+
+  <!-- Row 4: Confidence distribution + Hour chart -->
+  <div class="ag ag2" style="margin-bottom:1rem">
+    <div class="ac">
+      <div class="ac-hd"><div><div class="ac-title">🎯 Confidence Distribution</div><div class="ac-sub">Model confidence across all analyses (0–100%)</div></div><span class="abadge ab-acc">ResNet50</span></div>
+      <canvas id="confChart" height="150"></canvas>
+    </div>
+    <div class="ac">
+      <div class="ac-hd"><div><div class="ac-title">⏰ Analysis Volume by Hour</div><div class="ac-sub">When engineers are most active (24h)</div></div></div>
+      <canvas id="hourChart" height="150"></canvas>
+    </div>
+  </div>
+
+  <!-- Row 4b: Defect type and pipeline usage -->
+  <div class="ag ag2" style="margin-bottom:1rem">
+    <div class="ac">
+      <div class="ac-hd"><div><div class="ac-title">◇ Defect Type Leaderboard</div><div class="ac-sub">Most frequent labels across local and industrial results</div></div><span class="abadge ab-live">● Live</span></div>
+      <div class="insight-list" id="adminTypeInsight"></div>
+    </div>
+    <div class="ac">
+      <div class="ac-hd"><div><div class="ac-title">🔀 User Pipeline Usage</div><div class="ac-sub">Local vs Industrial analyses grouped by engineer</div></div><span class="abadge ab-acc">Pipeline</span></div>
+      <canvas id="pipelineUserChart" height="170"></canvas>
+    </div>
+  </div>
+
+  <!-- Row 5: Model performance + Export -->
+  <div class="ag" style="margin-bottom:1rem">
+    <div class="ac">
+      <div class="ac-hd"><div><div class="ac-title">🧠 Dual Pipeline Model Performance</div><div class="ac-sub">Separate local structured and industrial raw EL model information</div></div></div>
+      <div class="dual-model-grid">
+        <div class="model-card" style="--mc:#38bdf8">
+          <div class="model-title">⚡ Local (Residential) Structured Pipeline</div>
+          <div class="model-sub">ResNet50 binary classifier with R1C1 cell mapping, Grad-CAM, crack type map, crack size map, and power-loss estimate.</div>
+          <div class="model-perf">
+            <div class="mp-item"><div class="mp-val">78.78%</div><div class="mp-lbl">Current Test Accuracy</div></div>
+            <div class="mp-item"><div class="mp-val">ResNet50</div><div class="mp-lbl">Architecture</div></div>
+            <div class="mp-item"><div class="mp-val">model.pth</div><div class="mp-lbl">Checkpoint</div></div>
+            <div class="mp-item"><div class="mp-val">80/20</div><div class="mp-lbl">Dataset Split</div></div>
+            <div class="mp-item"><div class="mp-val">5 Types</div><div class="mp-lbl">Crack Classes</div></div>
+            <div class="mp-item"><div class="mp-val">RTX 3050</div><div class="mp-lbl">GPU Device</div></div>
+          </div>
+        </div>
+        <div class="model-card" style="--mc:#fb7185">
+          <div class="model-title">🏭 Industrial Raw EL Pipeline</div>
+          <div class="model-sub">Full-image industrial inspection with classifier, detection maps, defect family labels, width/confidence map, and Grad-CAM.</div>
+          <div class="model-perf">
+            <div class="mp-item"><div class="mp-val">ResNet50</div><div class="mp-lbl">Classifier</div></div>
+            <div class="mp-item"><div class="mp-val">Faster R-CNN</div><div class="mp-lbl">Detector</div></div>
+            <div class="mp-item"><div class="mp-val">12</div><div class="mp-lbl">Defect Families</div></div>
+            <div class="mp-item"><div class="mp-val">Raw EL</div><div class="mp-lbl">Input Mode</div></div>
+            <div class="mp-item"><div class="mp-val">Power %</div><div class="mp-lbl">Loss Estimate</div></div>
+            <div class="mp-item"><div class="mp-val">&lt;5s</div><div class="mp-lbl">Inference Time</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="ag" style="margin-bottom:1rem">
+    <div class="ac">
+      <div class="ac-hd"><div><div class="ac-title">📥 Export & Reports</div><div class="ac-sub">Download data or send scheduled reports</div></div></div>
+      <div class="exp-row">
+        <button class="ebtn" onclick="expCSV()">📄 Export CSV</button>
+        <button class="ebtn green" onclick="expExcel()">📊 Export Excel (.xlsx)</button>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="/static/js/shared.js"></script>
+<script src="/static/js/chart_enhance.js"></script>
+<script>
+function setEl(id,v){const e=document.getElementById(id);if(e)e.textContent=v}
+
+async function loadAll(){
+  try{
+    const [sr,hr,ur]=await Promise.all([fetch('/api/stats'),fetch('/api/history?limit=1000'),fetch('/api/users')]);
+    const sd=await sr.json(),hd=await hr.json(),ud=await ur.json();
+    if(sd.success){
+      const s=sd.stats;
+      setEl('anTotal',s.total);setEl('anDef',s.defect_count);setEl('anNd',s.nondefect_count);
+      setEl('anRate',s.defect_pct+'%');setEl('anConf',s.avg_confidence+'%');
+      if(ud.success){setEl('anUsers',ud.users.length);setEl('nbUsers',ud.users.length)}
+      const pc=s.pipeline_counts||{};
+      setEl('anLocal',pc.Local||0);setEl('anIndustrial',pc.Industrial||0);
+      setEl('anPower',(s.avg_power_loss||0)+'%');
+      const topType=Object.entries(s.defect_type_counts||{}).sort((a,b)=>b[1]-a[1])[0];
+      setEl('anTopType',topType?topType[0]:'—');
+      setEl('anTopTypeSub',topType?`${topType[1]} matching record${topType[1]===1?'':'s'}`:'No type yet');
+      setEl('donutPct',s.defect_pct+'%');setEl('dCnt',s.defect_count);setEl('ndCnt',s.nondefect_count);
+      drawDonut(s.defect_count,s.nondefect_count);
+      if(window.registerChartMeta){
+        const t=(s.defect_count+s.nondefect_count)||1, start=-Math.PI/2, defect=(s.defect_count/t)*Math.PI*2;
+        registerChartMeta('donutChart',{cx:75,cy:75,r:58,ir:38,segments:[
+          {start:start,end:start+defect,label:'Defect',value:s.defect_count,pct:s.defect_pct,color:'#f87171'},
+          {start:start+defect,end:start+Math.PI*2,label:'Non-Defect',value:s.nondefect_count,pct:Math.round(s.nondefect_count/t*100),color:'#34d399'}
+        ]});
+      }
+      drawBars('sevBars',s.severity_counts||{},{High:'#f87171',Medium:'#fb923c',Low:'#facc15',None:'#34d399',Uncertain:'#818cf8'});
+      drawBars('actBars',s.action_counts||{},{REPLACE:'#f87171',INSPECT:'#fb923c',MONITOR:'#facc15',CLEAR:'#34d399',RECHECK:'#818cf8'});
+      drawAdminTypeInsight(s.defect_type_counts||{});
+    }
+    if(hd.success){
+      drawTrend(hd.records);drawConfDist(hd.records);drawHour(hd.records);drawPipelineUserChart(hd.records);drawFeed(hd.records);
+      if(ud.success)drawUserTable(hd.records,ud.users);
+    }
+  }catch(e){console.error(e)}
+}
+
+function drawBars(id,data,colors){
+  const el=document.getElementById(id);if(!el)return;
+  const entries=Object.entries(data);const mx=Math.max(...entries.map(([,v])=>v),1);
+  const total=entries.reduce((s,[,v])=>s+v,0)||1;
+  el.innerHTML=entries.map(([k,v])=>`<div class="br" title="${k}: ${v} (${Math.round(v/total*100)}%)"><span class="br-lbl">${k}</span><div class="br-track"><div class="br-fill" style="width:${Math.round(v/mx*100)}%;background:${colors[k]||'#38bdf8'}"><span class="br-fill-txt">${v}</span></div></div><span class="br-pct">${Math.round(v/total*100)}%</span></div>`).join('');
+}
+
+function drawAdminTypeInsight(types){
+  const el=document.getElementById('adminTypeInsight');if(!el)return;
+  const entries=Object.entries(types).sort((a,b)=>b[1]-a[1]).slice(0,7);
+  if(!entries.length){el.innerHTML='<div style="color:#64748b;font-size:.78rem">No defect type history yet.</div>';return}
+  const mx=Math.max(...entries.map(([,v])=>v),1);
+  const colors=['#c4b5fd','#fb7185','#fb923c','#38bdf8','#34d399','#facc15','#818cf8'];
+  el.innerHTML=entries.map(([k,v],i)=>`<div class="insight-row"><span>${k}</span><div class="insight-track"><div class="insight-fill" style="width:${Math.round(v/mx*100)}%;background:${colors[i]||'#38bdf8'}">${v}</div></div><span>${Math.round(v/mx*100)}%</span></div>`).join('');
+}
+
+function drawDonut(d,nd){
+  const cv=document.getElementById('donutChart');if(!cv)return;
+  const ctx=cv.getContext('2d'),t=d+nd;if(!t)return;
+  const cx=75,cy=75,r=58,ir=38,s=-Math.PI/2,da=(d/t)*Math.PI*2;
+  ctx.clearRect(0,0,150,150);
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,s+da,s+Math.PI*2);ctx.lineTo(cx,cy);ctx.fillStyle='rgba(52,211,153,.82)';ctx.fill();
+  ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,s,s+da);ctx.lineTo(cx,cy);ctx.fillStyle='rgba(248,113,113,.88)';ctx.fill();
+  ctx.beginPath();ctx.arc(cx,cy,ir,0,Math.PI*2);ctx.fillStyle='rgba(8,14,28,.95)';ctx.fill();
+}
+
+function drawTrend(records){
+  const cv = document.getElementById('trendChart');
+  if (!cv) return;
+
+  const ctx = cv.getContext('2d');
+  const W = cv.offsetWidth || 500;
+  const H = cv.height || 180;
+
+  cv.width = W;
+  cv.height = H;
+
+  const byTime = {};
+
+  records.forEach(r => {
+    const ts = r.timestamp || '';
+    if (!ts) return;
+
+    const [date, time] = ts.split(' ');
+
+    // 🔥 KEY FIX: if same day → use time also
+    const key = time ? `${date} ${time.slice(0,5)}` : date;
+
+    if (!byTime[key]) byTime[key] = { t: 0, def: 0 };
+
+    byTime[key].t++;
+    if (r.prediction === 'Defect') byTime[key].def++;
+  });
+
+  let labels = Object.keys(byTime).sort();
+  let tots = labels.map(k => byTime[k].t);
+  let defs = labels.map(k => byTime[k].def);
+
+  // No data
+  if (labels.length === 0) {
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#64748b';
+    ctx.font = '12px JetBrains Mono';
+    ctx.textAlign = 'center';
+    ctx.fillText('No analysis data yet', W/2, H/2);
+    return;
+  }
+
+  // Single point fallback
+  if (labels.length === 1) {
+    labels.push(labels[0] + ' ');
+    tots.push(tots[0]);
+    defs.push(defs[0]);
+  }
+
+  const pad = { t:15, r:15, b:30, l:35 };
+  const cw = W - pad.l - pad.r;
+  const ch = H - pad.t - pad.b;
+  const mx = Math.max(...tots, 1);
+  const step = cw / (labels.length - 1);
+
+  ctx.clearRect(0,0,W,H);
+
+  // Grid
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + ch - (i/4)*ch;
+
+    ctx.beginPath();
+    ctx.moveTo(pad.l, y);
+    ctx.lineTo(pad.l + cw, y);
+    ctx.strokeStyle = 'rgba(51,65,85,.4)';
+    ctx.stroke();
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '9px JetBrains Mono';
+    ctx.fillText(Math.round(mx*i/4), 2, y+3);
+  }
+
+  // Labels (🔥 show time now)
+  ctx.fillStyle = '#475569';
+  ctx.textAlign = 'center';
+  ctx.font = '9px JetBrains Mono';
+
+  labels.forEach((l,i) => {
+    if (i % Math.ceil(labels.length / 6) === 0){
+      const parts = l.split(' ');
+      const label = parts.length > 1 ? parts[1] : parts[0].slice(5);
+      ctx.fillText(label, pad.l + i*step, H-5);
+    }
+  });
+
+  function line(data, color, fillColor){
+    const pts = data.map((v,i)=>({
+      x: pad.l + i*step,
+      y: pad.t + ch - (v/mx)*ch
+    }));
+
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pad.t + ch);
+    pts.forEach(p=>ctx.lineTo(p.x,p.y));
+    ctx.lineTo(pts[pts.length-1].x, pad.t + ch);
+    ctx.closePath();
+    ctx.fillStyle = fillColor;
+    ctx.fill();
+
+    ctx.beginPath();
+    pts.forEach((p,i)=> i===0 ? ctx.moveTo(p.x,p.y) : ctx.lineTo(p.x,p.y));
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    pts.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,3,0,Math.PI*2);
+      ctx.fillStyle = color;
+      ctx.fill();
+    });
+  }
+
+  line(tots, '#38bdf8', 'rgba(56,189,248,.06)');
+  line(defs, '#f87171', 'rgba(248,113,113,.06)');
+  if(window.registerChartMeta){
+    registerChartMeta('trendChart',{points:[
+      ...tots.map((v,i)=>({x:pad.l+i*step,y:pad.t+ch-(v/mx)*ch,label:labels[i],series:'Total analyzed',value:v,color:'#38bdf8'})),
+      ...defs.map((v,i)=>({x:pad.l+i*step,y:pad.t+ch-(v/mx)*ch,label:labels[i],series:'Defects',value:v,color:'#f87171'}))
+    ]});
+    enhanceDashboardInteractions();
+  }
+}
+
+function drawConfDist(records){
+  const cv=document.getElementById('confChart');if(!cv)return;
+  const ctx=cv.getContext('2d');const W=cv.offsetWidth||400,H=150;cv.width=W;cv.height=H;
+  const bins=Array(10).fill(0);records.forEach(r=>{const c=parseFloat(r.confidence||0);bins[Math.min(Math.floor(c/10),9)]++});
+  const mx=Math.max(...bins,1),bw=(W-50)/10,pad={t:12,l:35,b:25};
+  ctx.clearRect(0,0,W,H);
+  const bars=[];
+  bins.forEach((b,i)=>{const x=pad.l+i*bw+1,bh=(b/mx)*(H-pad.t-pad.b),y=H-pad.b-bh;const g=ctx.createLinearGradient(x,y,x,H-pad.b);g.addColorStop(0,'rgba(56,189,248,.85)');g.addColorStop(1,'rgba(129,140,248,.5)');ctx.fillStyle=g;ctx.fillRect(x,y,bw-2,bh);bars.push({x,y,w:bw-2,h:bh,label:`${i*10}-${i*10+9}%`,value:b,color:'#38bdf8'});ctx.fillStyle='#475569';ctx.font='8px JetBrains Mono';ctx.textAlign='center';ctx.fillText(i*10+'%',x+(bw-2)/2,H-8)});
+  ctx.fillStyle='#64748b';ctx.font='10px JetBrains Mono';ctx.textAlign='left';ctx.fillText('Confidence Distribution',pad.l,10);
+  if(window.registerChartMeta)registerChartMeta('confChart',{bars});
+}
+
+function drawHour(records){
+  const cv=document.getElementById('hourChart');if(!cv)return;
+  const ctx=cv.getContext('2d');const W=cv.offsetWidth||400,H=150;cv.width=W;cv.height=H;
+  const hrs=Array(24).fill(0);records.forEach(r=>{const m=(r.timestamp||'').match(/\d{2}:\d{2}/);if(m){const h=parseInt(m[0]);hrs[h]++}});
+  const mx=Math.max(...hrs,1),bw=(W-35)/24,pad={t:12,l:20,b:25};
+  ctx.clearRect(0,0,W,H);
+  const bars=[];
+  hrs.forEach((h,i)=>{const x=pad.l+i*bw,bh=(h/mx)*(H-pad.t-pad.b),y=H-pad.b-bh;const color=h===Math.max(...hrs)?'#facc15':'#38bdf8';ctx.fillStyle=h===Math.max(...hrs)?'rgba(252,211,77,.85)':'rgba(56,189,248,.55)';ctx.fillRect(x+1,y,bw-2,bh);bars.push({x:x+1,y,w:bw-2,h:bh,label:`${i}:00`,value:h,color});if(i%6===0){ctx.fillStyle='#475569';ctx.font='8px JetBrains Mono';ctx.textAlign='center';ctx.fillText(i+'h',x+bw/2,H-8)}});
+  ctx.fillStyle='#64748b';ctx.font='10px JetBrains Mono';ctx.textAlign='left';ctx.fillText('Analyses by Hour',pad.l,10);
+  if(window.registerChartMeta)registerChartMeta('hourChart',{bars});
+}
+
+function drawPipelineUserChart(records){
+  const cv=document.getElementById('pipelineUserChart');if(!cv)return;
+  const ctx=cv.getContext('2d');const W=cv.offsetWidth||420,H=170;cv.width=W;cv.height=H;
+  const byUser={};
+  records.forEach(r=>{const u=r.username||'unknown';if(!byUser[u])byUser[u]={Local:0,Industrial:0};const p=(r.pipeline||'Local').toLowerCase().includes('industrial')?'Industrial':'Local';byUser[u][p]++});
+  const users=Object.keys(byUser).slice(0,8);const mx=Math.max(...users.flatMap(u=>[byUser[u].Local,byUser[u].Industrial]),1);
+  const pad={t:14,l:32,b:34,r:12},cw=W-pad.l-pad.r,ch=H-pad.t-pad.b,groupW=cw/Math.max(1,users.length),barW=Math.max(6,groupW*.28);
+  ctx.clearRect(0,0,W,H);
+  for(let i=0;i<=3;i++){const y=pad.t+ch-(i/3)*ch;ctx.strokeStyle='rgba(51,65,85,.35)';ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(W-pad.r,y);ctx.stroke();ctx.fillStyle='#475569';ctx.font='8px JetBrains Mono';ctx.fillText(Math.round(mx*i/3),4,y+3)}
+  const bars=[];
+  users.forEach((u,i)=>{const base=pad.l+i*groupW+groupW*.18;[['Local','#38bdf8'],['Industrial','#fb7185']].forEach(([k,c],j)=>{const v=byUser[u][k],bh=(v/mx)*ch,x=base+j*(barW+4),y=pad.t+ch-bh;ctx.fillStyle=c;ctx.fillRect(x,y,barW,bh);bars.push({x,y,w:barW,h:bh,label:u,series:k,value:v,color:c})});ctx.fillStyle='#64748b';ctx.font='8px JetBrains Mono';ctx.textAlign='center';ctx.fillText(u.slice(0,7),base+barW,H-9)});
+  ctx.textAlign='left';ctx.fillStyle='#38bdf8';ctx.fillText('Local',pad.l,10);ctx.fillStyle='#fb7185';ctx.fillText('Industrial',pad.l+48,10);
+  if(window.registerChartMeta)registerChartMeta('pipelineUserChart',{bars});
+}
+
+function drawFeed(records){
+  const el=document.getElementById('actFeed');if(!el)return;
+  const sev_colors={High:'#f87171',Medium:'#fb923c',Low:'#facc15',None:'#34d399',Uncertain:'#818cf8'};
+  el.innerHTML=records.slice(0,12).map(r=>`<div class="tl-item"><div class="tl-dot" style="background:${r.prediction==='Defect'?'#f87171':'#34d399'}"></div><div class="tl-body"><span style="color:#e2e8f0;font-weight:500">${r.image_name}</span> <span style="color:${r.prediction==='Defect'?'#f87171':'#34d399'}">${r.prediction}</span> <span style="color:${sev_colors[r.severity]||'#94a3b8'};font-size:.7rem">[${r.severity||'—'}]</span><div style="color:#475569;font-size:.7rem">by ${r.username||'—'}</div></div><div class="tl-time">${(r.timestamp||'').slice(11,16)}</div></div>`).join('');
+}
+
+function drawUserTable(records,users){
+  const tbody=document.getElementById('userTbody');if(!tbody)return;
+  const us={};records.forEach(r=>{const u=r.username||'?';if(!us[u])us[u]={total:0,def:0,last:''};us[u].total++;if(r.prediction==='Defect')us[u].def++;if(r.timestamp>us[u].last)us[u].last=r.timestamp});
+  tbody.innerHTML=users.map(u=>{const s=us[u.username]||{total:0,def:0,last:'Never'};const rt=s.total>0?Math.round(s.def/s.total*100):0;return`<tr><td style="color:#e2e8f0;font-weight:500">${u.username}</td><td><span class="urole ${u.role==='admin'?'ur-admin':'ur-eng'}">${u.role}</span></td><td style="color:#38bdf8;font-weight:700">${s.total}</td><td style="color:#f87171">${s.def}</td><td style="color:${rt>50?'#f87171':rt>25?'#fb923c':'#34d399'}">${rt}%</td><td style="font-size:.7rem;color:#475569">${s.last?s.last.slice(0,16):'Never'}</td></tr>`}).join('');
+}
+
+async function expCSV(){const r=await fetch('/api/history?limit=10000');const d=await r.json();if(!d.success||!d.records.length){alert('No data');return}const h=Object.keys(d.records[0]);const rows=d.records.map(r=>h.map(k=>`"${(r[k]||'').toString().replace(/"/g,'""')}"`).join(','));const csv=[h.join(','),...rows].join('\n');const b=new Blob([csv],{type:'text/csv'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='EL_Analytics.csv';a.click();URL.revokeObjectURL(u)}
+async function expExcel(){const r=await fetch('/api/export-excel');if(!r.ok){const e=await r.json();alert(e.error);return}const b=await r.blob();const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='EL_History.xlsx';a.click();URL.revokeObjectURL(u)}
+function sendReport(){const e=prompt('Enter email for weekly report:');if(!e)return;fetch('/api/send-report',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:e})}).then(r=>r.json()).then(d=>alert(d.message||'Queued!'))}
+async function genApiKey(){const r=await fetch('/api/generate-key',{method:'POST'});const d=await r.json();if(d.success)prompt('Your API Key (copy it now):',d.api_key)}
+async function clearAll(){if(!confirm('Clear ALL history?'))return;const r=await fetch('/api/clear-history',{method:'POST'});const d=await r.json();if(d.success)loadAll()}
+
+document.addEventListener('DOMContentLoaded',loadAll);
+setInterval(loadAll,30000);
+</script>
+</body>
+</html>

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-Defect — About</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#020817;--s1:#0f172a;--s2:#1e293b;--border:#334155;--acc:#38bdf8;--acc2:#818cf8;--hot:#fb7185;--ok:#34d399;--warn:#fb923c;--text:#f1f5f9;--muted:#94a3b8;--dim:#475569;--font:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace}
+html,body{min-height:100%;font-family:var(--font);background:var(--bg);color:var(--text)}
+body::before{content:'';position:fixed;inset:0;background-image:linear-gradient(rgba(56,189,248,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.03) 1px,transparent 1px);background-size:60px 60px;pointer-events:none;z-index:0}
+nav{position:sticky;top:0;z-index:100;padding:1rem 3rem;display:flex;align-items:center;justify-content:space-between;background:rgba(2,8,23,.9);backdrop-filter:blur(16px);border-bottom:1px solid rgba(51,65,85,.4)}
+.nav-logo{font-size:1.05rem;font-weight:700;color:var(--text);text-decoration:none;display:flex;align-items:center;gap:.4rem}
+.nav-logo span{background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.nav-links{display:flex;gap:1.5rem;align-items:center}.nav-links a{font-size:.88rem;color:var(--muted);text-decoration:none;transition:color .2s}.nav-links a:hover{color:var(--text)}
+.nav-btn{padding:.4rem 1.1rem;background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff!important;border-radius:8px;font-weight:600;font-size:.85rem!important}
+.page-wrap{max-width:1120px;margin:0 auto;padding:3rem 2rem 5rem;position:relative;z-index:1}
+.hero{background:linear-gradient(135deg,rgba(14,165,233,.1),rgba(99,102,241,.07));border:1px solid rgba(56,189,248,.18);border-radius:20px;padding:2.2rem 2.5rem;margin-bottom:1.4rem;position:relative;overflow:hidden}
+.hero::after{content:'▦';position:absolute;right:2rem;top:50%;transform:translateY(-50%);font-size:7rem;opacity:.045}
+.tag{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:.6rem}
+.title{font-size:clamp(1.65rem,4vw,2.6rem);font-weight:800;letter-spacing:-.04em;line-height:1.12;margin-bottom:.65rem}
+.sub{max-width:760px;color:var(--muted);font-size:.92rem;line-height:1.75}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;margin-bottom:1.4rem}
+.metric{background:rgba(15,23,42,.72);border:1px solid rgba(51,65,85,.45);border-radius:13px;padding:1rem;text-align:center}
+.metric-val{font-size:1.35rem;font-weight:800;color:var(--acc)}.metric-lbl{font-family:var(--mono);font-size:.56rem;text-transform:uppercase;letter-spacing:.1em;color:var(--dim);margin-top:.24rem}
+.section{margin-top:1.4rem}.sec-title{font-family:var(--mono);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--acc);margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem}.sec-title::before{content:'';width:3px;height:13px;background:var(--acc);border-radius:3px}
+.pipe-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.pipe-card,.info-card{background:rgba(15,23,42,.76);border:1px solid rgba(51,65,85,.5);border-radius:16px;padding:1.25rem;transition:all .22s;position:relative;overflow:hidden}
+.pipe-card:hover,.info-card:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.28)}
+.pipe-card::before,.info-card::before{content:'';position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,var(--pc,#38bdf8),transparent)}
+.pipe-head{display:flex;align-items:flex-start;gap:.8rem;margin-bottom:.9rem}.pipe-icon{width:42px;height:42px;border-radius:12px;background:rgba(56,189,248,.09);border:1px solid rgba(56,189,248,.2);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0}
+.pipe-title{font-weight:800;color:#e2e8f0}.pipe-sub{font-family:var(--mono);font-size:.6rem;color:#64748b;margin-top:.1rem}
+.rows{display:grid;gap:.45rem}.row{display:flex;justify-content:space-between;gap:1rem;padding:.48rem .6rem;background:rgba(30,41,59,.38);border-radius:8px;font-size:.78rem}.key{color:#64748b;font-family:var(--mono)}.val{color:#cbd5e1;text-align:right;font-weight:600}
+.feature-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+.feature{background:rgba(15,23,42,.72);border:1px solid rgba(51,65,85,.44);border-radius:14px;padding:1.1rem}.feature-ic{font-size:1.25rem;margin-bottom:.55rem}.feature-t{font-weight:700;color:#e2e8f0;margin-bottom:.32rem}.feature-d{font-size:.8rem;color:var(--muted);line-height:1.65}
+.model-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.model-metrics{display:grid;grid-template-columns:1fr 1fr;gap:.55rem;margin-top:.8rem}.model-box{background:rgba(30,41,59,.5);border:1px solid rgba(51,65,85,.35);border-radius:10px;padding:.7rem;text-align:center}.model-v{font-size:1rem;font-weight:800;color:var(--pc,#38bdf8)}.model-l{font-family:var(--mono);font-size:.52rem;text-transform:uppercase;letter-spacing:.08em;color:#475569;margin-top:.16rem}
+.cta{text-align:center;margin-top:2rem}.btn{display:inline-block;padding:.8rem 2rem;border-radius:12px;font-weight:700;text-decoration:none}.btn-primary{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff}.btn-ghost{background:rgba(15,23,42,.8);color:var(--text);border:1px solid var(--border);margin-left:.7rem}
+@media(max-width:850px){nav{padding:1rem 1.5rem}.nav-links{display:none}.metrics{grid-template-columns:repeat(2,1fr)}.pipe-grid,.model-grid,.feature-grid{grid-template-columns:1fr}.btn-ghost{margin-left:0;margin-top:.7rem}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-logo" href="/landing">⚡ <span>EL-Defect</span></a>
+  <div class="nav-links">
+    <a href="/landing">Home</a>
+    <a href="/how-it-works">How It Works</a>
+    <a href="/about" style="color:var(--text)">About</a>
+    <a href="/login" class="nav-btn">Launch App →</a>
+  </div>
+</nav>
+<div class="page-wrap">
+  <section class="hero">
+    <div class="tag">Project Overview</div>
+    <h1 class="title">Dual-Pipeline EL Defect Detection And Monitoring</h1>
+    <p class="sub">EL-DefectAI is a web-based solar inspection system for electroluminescence images. It separates residential structured-cell analysis from industrial raw EL inspection, then adds explainable visual maps, severity, power-loss estimates, reports, and analytics.</p>
+  </section>
+
+  <div class="metrics">
+    <div class="metric"><div class="metric-val">2</div><div class="metric-lbl">Pipelines</div></div>
+    <div class="metric"><div class="metric-val">R1C1</div><div class="metric-lbl">Grid Mapping</div></div>
+    <div class="metric"><div class="metric-val">12</div><div class="metric-lbl">Industrial Types</div></div>
+    <div class="metric"><div class="metric-val">Grad-CAM</div><div class="metric-lbl">Explainability</div></div>
+  </div>
+
+  <section class="section">
+    <div class="sec-title">Pipeline Modes</div>
+    <div class="pipe-grid">
+      <div class="pipe-card" style="--pc:#38bdf8">
+        <div class="pipe-head"><div class="pipe-icon">▦</div><div><div class="pipe-title">Local (Residential) Structured Pipeline</div><div class="pipe-sub">Single cell and generated-grid inspection</div></div></div>
+        <div class="rows">
+          <div class="row"><span class="key">Input</span><span class="val">Mono/poly cell images, folders, created grids</span></div>
+          <div class="row"><span class="key">Model</span><span class="val">ResNet50 binary classifier</span></div>
+          <div class="row"><span class="key">Outputs</span><span class="val">Defect status, R1C1 cells, crack type, crack size</span></div>
+          <div class="row"><span class="key">Maps</span><span class="val">Grad-CAM, defect type map, crack size map</span></div>
+          <div class="row"><span class="key">Metrics</span><span class="val">Affected cells, severity, action, power loss %</span></div>
+        </div>
+      </div>
+      <div class="pipe-card" style="--pc:#fb7185">
+        <div class="pipe-head"><div class="pipe-icon" style="background:rgba(251,113,133,.09);border-color:rgba(251,113,133,.2)">🏭</div><div><div class="pipe-title">Industrial Raw EL Pipeline</div><div class="pipe-sub">Full-frame industrial inspection</div></div></div>
+        <div class="rows">
+          <div class="row"><span class="key">Input</span><span class="val">Raw industrial EL images</span></div>
+          <div class="row"><span class="key">Models</span><span class="val">Classifier + detector map pipeline</span></div>
+          <div class="row"><span class="key">Outputs</span><span class="val">Defect family, confidence, severity</span></div>
+          <div class="row"><span class="key">Maps</span><span class="val">Grad-CAM, label map, width/confidence map</span></div>
+          <div class="row"><span class="key">Metrics</span><span class="val">Power loss %, defect features, action</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-title">Core Capabilities</div>
+    <div class="feature-grid">
+      <div class="feature"><div class="feature-ic">🧠</div><div class="feature-t">AI Classification</div><div class="feature-d">Classifies EL images into Defect and Non-Defect with confidence scores and pipeline-specific overrides for poor quality, dark, or blocked images.</div></div>
+      <div class="feature"><div class="feature-ic">🗺️</div><div class="feature-t">Explainable Maps</div><div class="feature-d">Grad-CAM and overlay maps expose crack regions, defect types, estimated sizes, and detector confidence instead of only showing a label.</div></div>
+      <div class="feature"><div class="feature-ic">📊</div><div class="feature-t">Monitoring Dashboard</div><div class="feature-d">Stores history per user, separates local and industrial records, tracks top defect type, power loss, severity, actions, and trends.</div></div>
+      <div class="feature"><div class="feature-ic">📄</div><div class="feature-t">Reports And Export</div><div class="feature-d">Generates analysis records, PDF reports, CSV downloads, and Excel exports for maintenance review.</div></div>
+      <div class="feature"><div class="feature-ic">🔐</div><div class="feature-t">Role-Based Access</div><div class="feature-d">Supports engineer and admin workflows with personal analytics for users and system-level analytics for administrators.</div></div>
+      <div class="feature"><div class="feature-ic">⚡</div><div class="feature-t">Real-World Metrics</div><div class="feature-d">Adds severity, recommended action, crack size class, affected cell count, and power-loss estimates for practical inspection decisions.</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-title">Separate Model Information</div>
+    <div class="model-grid">
+      <div class="info-card" style="--pc:#38bdf8">
+        <div class="pipe-title">⚡ Local Structured Model</div>
+        <div class="pipe-sub">Residential cell/grid inference</div>
+        <div class="model-metrics">
+          <div class="model-box"><div class="model-v">ResNet50</div><div class="model-l">Architecture</div></div>
+          <div class="model-box"><div class="model-v">model.pth</div><div class="model-l">Checkpoint</div></div>
+          <div class="model-box"><div class="model-v">80/20</div><div class="model-l">Auto Split</div></div>
+          <div class="model-box"><div class="model-v">5</div><div class="model-l">Crack Types</div></div>
+          <div class="model-box"><div class="model-v">R1C1</div><div class="model-l">Cell Mapping</div></div>
+          <div class="model-box"><div class="model-v">Power %</div><div class="model-l">Loss Output</div></div>
+        </div>
+      </div>
+      <div class="info-card" style="--pc:#fb7185">
+        <div class="pipe-title">🏭 Industrial Raw EL Model</div>
+        <div class="pipe-sub">Raw full-image inference</div>
+        <div class="model-metrics">
+          <div class="model-box"><div class="model-v">ResNet50</div><div class="model-l">Classifier</div></div>
+          <div class="model-box"><div class="model-v">Faster R-CNN</div><div class="model-l">Detector</div></div>
+          <div class="model-box"><div class="model-v">12</div><div class="model-l">Families</div></div>
+          <div class="model-box"><div class="model-v">Raw EL</div><div class="model-l">Input</div></div>
+          <div class="model-box"><div class="model-v">Labels</div><div class="model-l">Map Output</div></div>
+          <div class="model-box"><div class="model-v">Width</div><div class="model-l">Size Output</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta">
+    <a href="/login" class="btn btn-primary">⚡ Launch App →</a>
+    <a href="/how-it-works" class="btn btn-ghost">How It Works</a>
+  </div>
+</div>
+<script src="/static/js/shared.js"></script>
+</body>
+</html>

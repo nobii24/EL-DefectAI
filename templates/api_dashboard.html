@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-Defect — Automation Dashboard</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.dash-hero{background:linear-gradient(135deg,rgba(99,102,241,.12),rgba(56,189,248,.06));border:1px solid rgba(129,140,248,.22);border-radius:8px;padding:1rem 1.2rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;position:relative;overflow:hidden}
+.dash-hero h2{font-size:1.05rem;color:#e2e8f0}.dash-hero p{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#64748b;margin-top:.15rem}
+.live{font-family:'JetBrains Mono',monospace;font-size:.62rem;color:#34d399;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.22);border-radius:5px;padding:.25rem .65rem}
+.cards{display:grid;grid-template-columns:repeat(8,1fr);gap:.75rem;margin-bottom:1rem}
+.card{background:linear-gradient(145deg,rgba(12,20,38,.96),rgba(15,23,42,.58));border:1px solid rgba(51,65,85,.58);border-radius:8px;padding:.85rem;min-height:95px;position:relative;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);border-color:var(--c,#38bdf8);box-shadow:0 16px 36px rgba(0,0,0,.24)}
+.card:before{content:'';position:absolute;inset:0 0 auto;height:2px;background:var(--c,#38bdf8)}
+.card b{display:block;color:var(--c,#38bdf8);font-size:1.45rem;line-height:1}.card span{font-family:'JetBrains Mono',monospace;font-size:.52rem;text-transform:uppercase;letter-spacing:.1em;color:#64748b;display:block;margin-top:.45rem}.card small{font-family:'JetBrains Mono',monospace;font-size:.56rem;color:#475569}
+.grid{display:grid;grid-template-columns:1.2fr .8fr;gap:1rem;margin-bottom:1rem}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.panel{background:linear-gradient(145deg,rgba(12,20,38,.9),rgba(8,13,27,.98));border:1px solid rgba(51,65,85,.6);border-radius:8px;overflow:hidden;transition:transform .2s,border-color .2s,box-shadow .2s}
+.panel:hover{transform:translateY(-2px);border-color:rgba(56,189,248,.26);box-shadow:0 18px 44px rgba(0,0,0,.22)}
+.ph{padding:.82rem 1rem;border-bottom:1px solid rgba(51,65,85,.44);background:rgba(15,23,42,.46);display:flex;justify-content:space-between;align-items:center}.pt{font-weight:800;color:#e2e8f0;font-size:.9rem}.ps{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:#64748b;margin-top:.1rem}
+.bar-list{padding:1rem;display:grid;gap:.6rem}.bar-row{display:grid;grid-template-columns:120px 1fr 48px;gap:.65rem;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.66rem;color:#94a3b8}.track{height:22px;background:rgba(30,41,59,.68);border-radius:5px;overflow:hidden}.fill{height:100%;border-radius:5px;background:linear-gradient(90deg,var(--c,#38bdf8),rgba(129,140,248,.9))}
+.spark{height:245px;display:flex;align-items:end;gap:.7rem;padding:1rem}.run-group{flex:1;min-width:54px;display:grid;grid-template-columns:1fr 1fr;gap:.22rem;align-items:end;height:100%;position:relative}.spark-bar{background:linear-gradient(180deg,#38bdf8,#6366f1);border-radius:5px 5px 0 0;position:relative;transition:filter .2s}.spark-bar.def{background:linear-gradient(180deg,#f87171,#fb7185)}.run-group:hover .spark-bar{filter:brightness(1.2)}.run-label{position:absolute;bottom:-1rem;left:0;right:0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.5rem;color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bar-num{position:absolute;top:-1rem;left:0;right:0;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.52rem;color:#dbeafe}
+.donut{height:245px;display:grid;place-items:center}.ring{width:168px;height:168px;border-radius:50%;background:conic-gradient(#f87171 var(--deg,0deg),#34d399 0);display:grid;place-items:center}.ring-inner{width:108px;height:108px;border-radius:50%;background:#0b1020;display:grid;place-items:center;text-align:center}.ring-inner b{color:#f87171;font-size:1.35rem}.ring-inner span{font-family:'JetBrains Mono',monospace;font-size:.55rem;color:#64748b;text-transform:uppercase}
+.run-row{display:grid;grid-template-columns:.9fr .8fr .6fr .6fr .6fr;gap:.8rem;padding:.65rem .85rem;border-bottom:1px solid rgba(15,23,42,.9);font-size:.73rem;color:#94a3b8}.run-row.head{font-family:'JetBrains Mono',monospace;font-size:.54rem;text-transform:uppercase;letter-spacing:.1em;color:#475569;background:rgba(15,23,42,.55)}
+.empty{padding:2rem;text-align:center;color:#475569;font-family:'JetBrains Mono',monospace;font-size:.78rem}.bad{color:#f87171}.ok{color:#34d399}.power{color:#fb923c}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}.compare-list{padding:1rem;display:grid;gap:.7rem}.compare-row{display:grid;grid-template-columns:120px 1fr 54px;gap:.65rem;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.66rem;color:#94a3b8}.mini-table{width:100%;border-collapse:collapse}.mini-table th{font-family:'JetBrains Mono',monospace;font-size:.54rem;text-transform:uppercase;letter-spacing:.1em;color:#475569;text-align:left;padding:.55rem .75rem;background:rgba(15,23,42,.55)}.mini-table td{padding:.6rem .75rem;border-top:1px solid rgba(15,23,42,.9);font-size:.73rem;color:#94a3b8}
+@media(max-width:1200px){.cards{grid-template-columns:repeat(4,1fr)}.grid,.grid2,.admin-grid{grid-template-columns:1fr}}@media(max-width:720px){.cards{grid-template-columns:1fr}.run-row,.compare-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+{% set active_page = 'automation-dashboard' %}
+{% include '_base_sidebar.html' %}
+<main class="main-content" id="mainContent">
+  <div class="topbar">
+    <div><div class="topbar-title">📊 <span>Automation Dashboard</span></div><div class="topbar-sub">Automation-only overview and analytics</div></div>
+    <div style="display:flex;gap:.55rem;flex-wrap:wrap;justify-content:flex-end">
+      <a class="btn-secondary" href="/automation" style="padding:.45rem .9rem;text-decoration:none">← Back</a>
+      {% if not user.automation_key_only|default(false) %}
+      <a class="btn-secondary" href="/analyze" style="padding:.45rem .9rem;text-decoration:none">Main App</a>
+      {% endif %}
+      <button class="btn-secondary" onclick="loadAll()" style="padding:.45rem .9rem">Refresh</button>
+    </div>
+  </div>
+
+  <div class="dash-hero"><div><h2>Automation Intelligence Dashboard</h2><p>Only scheduler/API-driven analysis is counted here. Manual uploads stay in regular History and Analytics.</p></div><span class="live">Live · 30s refresh</span></div>
+
+  <div class="cards">
+    <div class="card" style="--c:#38bdf8"><b id="cJobs">0</b><span>Jobs</span></div>
+    <div class="card" style="--c:#34d399"><b id="cRuns">0</b><span>Runs</span></div>
+    <div class="card" style="--c:#38bdf8"><b id="cImages">0</b><span>Images</span></div>
+    <div class="card" style="--c:#f87171"><b id="cDefects">0</b><span>Defects</span></div>
+    <div class="card" style="--c:#fb923c"><b id="cRate">0%</b><span>Defect Rate</span></div>
+    <div class="card" style="--c:#818cf8"><b id="cPower">0%</b><span>Avg Power Loss</span></div>
+    <div class="card" style="--c:#22d3ee"><b id="cStructured">0</b><span>Structured Calls</span></div>
+    <div class="card" style="--c:#fb7185"><b id="cIndustrial">0</b><span>Industrial Calls</span></div>
+  </div>
+
+  <div class="grid">
+    <section class="panel"><div class="ph"><div><div class="pt">Run Volume</div><div class="ps">Images processed vs defects per run</div></div></div><div class="spark" id="volumeSpark"></div></section>
+    <section class="panel"><div class="ph"><div><div class="pt">Detection Distribution</div><div class="ps">Automation defect ratio</div></div></div><div class="donut"><div class="ring" id="ring"><div class="ring-inner"><div><b id="ringPct">0%</b><span>Defect Rate</span></div></div></div></div></section>
+  </div>
+
+  <div class="grid2">
+    <section class="panel"><div class="ph"><div><div class="pt">Pipeline Usage</div><div class="ps">Scheduled API call split</div></div></div><div class="bar-list" id="pipelineBars"></div></section>
+    <section class="panel"><div class="ph"><div><div class="pt">Defect Type Leaderboard</div><div class="ps">Most frequent automation labels</div></div></div><div class="bar-list" id="typeBars"></div></section>
+  </div>
+
+  {% if user.role == 'admin' %}
+  <div class="admin-grid">
+    <section class="panel"><div class="ph"><div><div class="pt">User Detection Comparison</div><div class="ps">Defects found by automation user</div></div></div><div class="compare-list" id="userDefectBars"></div></section>
+    <section class="panel"><div class="ph"><div><div class="pt">User Image Throughput</div><div class="ps">Images processed per automation user</div></div></div><div class="compare-list" id="userImageBars"></div></section>
+    <section class="panel"><div class="ph"><div><div class="pt">User Pipeline Split</div><div class="ps">Structured vs industrial calls by user</div></div></div><div class="compare-list" id="userPipelineBars"></div></section>
+    <section class="panel"><div class="ph"><div><div class="pt">User Automation Ranking</div><div class="ps">Runs, images, defects, and average power loss</div></div></div><div style="overflow-x:auto"><table class="mini-table"><thead><tr><th>User</th><th>Runs</th><th>Images</th><th>Defects</th><th>Power</th></tr></thead><tbody id="userRankRows"></tbody></table></div></section>
+  </div>
+  {% endif %}
+
+  <section class="panel">
+    <div class="ph"><div><div class="pt">Latest Automation Runs</div><div class="ps">Recent scheduler batches and aggregate results</div></div></div>
+    <div class="run-row head"><div>Run Time</div><div>Folder</div><div>Pipeline</div><div>Images</div><div>Defects</div></div>
+    <div id="runRows"></div>
+  </section>
+</main>
+<script src="/static/js/shared.js"></script>
+<script>
+const IS_ADMIN = {{ 'true' if user.role=='admin' else 'false' }};
+initNotifications(IS_ADMIN);
+let jobs=[], runs=[], rows=[];
+const pct = v => parseFloat(String(v || '0').replace('%','')) || 0;
+
+async function loadAll(){
+  const [j,h] = await Promise.all([fetch('/api/jobs').then(r=>r.json()), fetch('/api/job-history').then(r=>r.json())]);
+  jobs = j.jobs || [];
+  runs = h.history || [];
+  rows = runs.flatMap(run => (run.records || []).map(r => ({...r, run_time: run.run_time, job_id: run.job_id, folder: run.folder})));
+  updateCards(); renderCharts(); renderRuns(); if(IS_ADMIN) renderAdminComparisons();
+}
+
+function updateCards(){
+  const images = runs.reduce((s,r)=>s + Number(r.images_processed || 0),0);
+  const defects = runs.reduce((s,r)=>s + Number(r.defect_count || 0),0);
+  const powers = runs.map(r=>pct(r.power_loss));
+  const avgPower = powers.length ? powers.reduce((a,b)=>a+b,0)/powers.length : 0;
+  const structured = rows.filter(r=>r.pipeline === 'structured' || r.endpoint === '/api/analyze').length;
+  const industrial = rows.filter(r=>r.pipeline === 'industrial' || r.endpoint === '/api/industrial-analyze').length;
+  set('cJobs', jobs.length); set('cRuns', runs.length); set('cImages', images); set('cDefects', defects);
+  set('cRate', images ? Math.round(defects/images*100)+'%' : '0%'); set('cPower', avgPower.toFixed(2)+'%');
+  set('cStructured', structured); set('cIndustrial', industrial);
+}
+function set(id,val){document.getElementById(id).textContent = val}
+
+function renderCharts(){
+  const images = runs.reduce((s,r)=>s + Number(r.images_processed || 0),0);
+  const defects = runs.reduce((s,r)=>s + Number(r.defect_count || 0),0);
+  const rate = images ? defects/images : 0;
+  document.getElementById('ring').style.setProperty('--deg', `${rate*360}deg`);
+  set('ringPct', Math.round(rate*100)+'%');
+  const vals = runs.slice(0,16).reverse();
+  const max = Math.max(1, ...vals.map(r=>Number(r.images_processed || 0)));
+  document.getElementById('volumeSpark').innerHTML = vals.map(r=>`<div class="run-group" title="${r.folder || ''}">
+    <div class="spark-bar" style="height:${Math.max(8, Number(r.images_processed || 0)/max*100)}%"><span class="bar-num">${r.images_processed || 0}</span></div>
+    <div class="spark-bar def" style="height:${Math.max(5, Number(r.defect_count || 0)/max*100)}%"><span class="bar-num">${r.defect_count || 0}</span></div>
+    <span class="run-label">${(r.folder || 'run').replace('set ', 'S')}</span>
+  </div>`).join('') || '<div class="empty">No automation runs yet.</div>';
+  renderBars('pipelineBars', {'Structured': rows.filter(r=>r.endpoint === '/api/analyze' || r.pipeline === 'structured').length, 'Industrial': rows.filter(r=>r.endpoint === '/api/industrial-analyze' || r.pipeline === 'industrial').length});
+  const types = {};
+  rows.filter(r=>r.prediction === 'Defect' || r.is_defect).forEach(r => { const k = r.defect_type || 'Defect'; types[k] = (types[k] || 0) + 1; });
+  renderBars('typeBars', Object.fromEntries(Object.entries(types).sort((a,b)=>b[1]-a[1]).slice(0,6)));
+}
+
+function renderBars(id, data){
+  const entries = Object.entries(data);
+  const max = Math.max(1, ...entries.map(([,v])=>v));
+  document.getElementById(id).innerHTML = entries.map(([k,v],i)=>`<div class="bar-row"><span>${k}</span><div class="track"><div class="fill" style="--c:${['#38bdf8','#fb7185','#34d399','#fb923c','#818cf8','#f87171'][i%6]};width:${v/max*100}%"></div></div><b>${v}</b></div>`).join('') || '<div class="empty">No data yet.</div>';
+}
+
+function renderRuns(){
+  document.getElementById('runRows').innerHTML = runs.slice(0,12).map(r=>`<div class="run-row"><div>${r.run_time || '—'}</div><div>${r.folder || '—'}</div><div>${r.pipeline_used || '—'}</div><div class="ok">${r.images_processed || 0}</div><div class="${Number(r.defect_count || 0) ? 'bad' : 'ok'}">${r.defect_count || 0}</div></div>`).join('') || '<div class="empty">No automation runs yet.</div>';
+}
+
+function userStats(){
+  const stats = {};
+  runs.forEach(run => {
+    const user = run.created_by || 'automation';
+    stats[user] ||= {runs:0, images:0, defects:0, power:[], structured:0, industrial:0};
+    stats[user].runs += 1;
+    stats[user].images += Number(run.images_processed || 0);
+    stats[user].defects += Number(run.defect_count || 0);
+    stats[user].power.push(pct(run.power_loss));
+  });
+  rows.forEach(row => {
+    const user = row.username || 'automation';
+    stats[user] ||= {runs:0, images:0, defects:0, power:[], structured:0, industrial:0};
+    if(row.endpoint === '/api/industrial-analyze' || row.pipeline === 'industrial') stats[user].industrial += 1;
+    else stats[user].structured += 1;
+  });
+  return stats;
+}
+
+function renderCompare(id, metric, color){
+  const stats = userStats();
+  const entries = Object.entries(stats).sort((a,b)=>b[1][metric]-a[1][metric]);
+  const max = Math.max(1, ...entries.map(([,v])=>v[metric]));
+  document.getElementById(id).innerHTML = entries.map(([user,v]) => `<div class="compare-row"><span>${user}</span><div class="track"><div class="fill" style="--c:${color};width:${v[metric]/max*100}%"></div></div><b>${v[metric]}</b></div>`).join('') || '<div class="empty">No user data yet.</div>';
+}
+
+function renderAdminComparisons(){
+  renderCompare('userDefectBars', 'defects', '#f87171');
+  renderCompare('userImageBars', 'images', '#38bdf8');
+  const stats = userStats();
+  const entries = Object.entries(stats);
+  document.getElementById('userPipelineBars').innerHTML = entries.map(([user,v]) => {
+    const total = Math.max(1, v.structured + v.industrial);
+    return `<div class="compare-row"><span>${user}</span><div class="track" style="display:flex"><div class="fill" style="--c:#38bdf8;width:${v.structured/total*100}%"></div><div class="fill" style="--c:#fb7185;width:${v.industrial/total*100}%"></div></div><b>${v.structured}/${v.industrial}</b></div>`;
+  }).join('') || '<div class="empty">No user data yet.</div>';
+  document.getElementById('userRankRows').innerHTML = entries.sort((a,b)=>b[1].images-a[1].images).map(([user,v]) => {
+    const avg = v.power.length ? v.power.reduce((a,b)=>a+b,0)/v.power.length : 0;
+    return `<tr><td>${user}</td><td>${v.runs}</td><td class="ok">${v.images}</td><td class="${v.defects ? 'bad' : 'ok'}">${v.defects}</td><td class="power">${avg.toFixed(2)}%</td></tr>`;
+  }).join('') || '<tr><td colspan="5" class="empty">No user data yet.</td></tr>';
+}
+
+loadAll();
+setInterval(loadAll, 30000);
+</script>
+</body>
+</html>

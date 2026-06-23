@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-Defect — My Analytics</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.nav-section-label{font-family:'JetBrains Mono',monospace;font-size:.5rem;letter-spacing:.18em;text-transform:uppercase;color:#2a3a52;padding:.55rem .9rem .15rem;margin-top:.4rem;display:block}
+.nav-badge{display:inline-block;background:rgba(56,189,248,.15);color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:.56rem;padding:.06rem .38rem;border-radius:4px;margin-left:auto;font-weight:700}
+/* Hero */
+.an-hero{background:linear-gradient(135deg,rgba(56,189,248,.09),rgba(129,140,248,.06));border:1px solid rgba(56,189,248,.16);border-radius:16px;padding:1.2rem 1.6rem;margin-bottom:1.3rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem}
+.an-hero h2{font-size:1.1rem;font-weight:700;color:#e2e8f0}
+.an-hero p{font-size:.78rem;color:#64748b;margin-top:.15rem}
+.live-pill{display:flex;align-items:center;gap:.38rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#34d399;background:rgba(52,211,153,.1);border:1px solid rgba(52,211,153,.2);border-radius:6px;padding:.28rem .68rem}
+.ldot{width:5px;height:5px;border-radius:50%;background:#34d399;animation:lbk 1.5s ease-in-out infinite}
+@keyframes lbk{0%,100%{opacity:1}50%{opacity:.3}}
+/* Stat cards */
+.bstat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1.3rem}
+.bsc{background:rgba(12,20,38,.75);border:1px solid rgba(51,65,85,.5);border-radius:12px;padding:.9rem;text-align:center;position:relative;overflow:hidden;transition:all .2s}
+.bsc:hover{transform:translateY(-2px);border-color:var(--bc,#38bdf8)}
+.bsc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--bc,#38bdf8);opacity:.55}
+.bsc-val{font-size:1.45rem;font-weight:700;letter-spacing:-.04em;color:var(--bc,#38bdf8)}
+.bsc-lbl{font-family:'JetBrains Mono',monospace;font-size:.54rem;text-transform:uppercase;letter-spacing:.1em;color:#475569;margin-top:.28rem}
+.bsc-sub{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:#64748b;margin-top:.24rem;min-height:.8rem}
+/* Card */
+.ac{background:rgba(12,20,38,.75);border:1px solid rgba(51,65,85,.5);border-radius:14px;padding:1.2rem;overflow:hidden}
+.ac-t{font-size:.82rem;font-weight:600;color:#cbd5e1}
+.ac-s{font-size:.63rem;font-family:'JetBrains Mono',monospace;color:#475569;margin-top:.14rem}
+.ag{display:grid;gap:1rem;margin-bottom:1rem}
+.ag2{grid-template-columns:1fr 1fr}
+.ag21{grid-template-columns:2fr 1fr}
+/* Bars */
+.br{display:flex;align-items:center;gap:.55rem;margin-bottom:.5rem}
+.br-lbl{width:78px;color:#94a3b8;font-size:.74rem;text-align:right;flex-shrink:0}
+.br-track{flex:1;height:22px;background:rgba(30,41,59,.6);border-radius:5px;overflow:hidden}
+.br-fill{height:100%;border-radius:5px;transition:width 1.2s cubic-bezier(.34,1.56,.64,1);display:flex;align-items:center;padding-left:.4rem;min-width:24px}
+.br-fill-txt{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:rgba(255,255,255,.9);font-weight:700}
+.br-pct{width:32px;color:#64748b;font-family:'JetBrains Mono',monospace;font-size:.68rem;text-align:right}
+/* Donut */
+.donut-wrap{display:flex;flex-direction:column;align-items:center;gap:.8rem}
+.donut-rel{position:relative;width:150px;height:150px}
+.donut-center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none}
+/* Recent images */
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:.7rem;margin-top:.7rem}
+.img-card{background:rgba(30,41,59,.5);border:1px solid rgba(51,65,85,.4);border-radius:10px;padding:.6rem;text-align:center;font-family:'JetBrains Mono',monospace;font-size:.62rem;transition:all .2s;cursor:default}
+.img-card:hover{border-color:rgba(56,189,248,.3);transform:translateY(-2px)}
+.img-card-name{color:#64748b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.img-card-pred{font-weight:700;margin-top:.3rem}
+/* Streak */
+.streak-wrap{background:linear-gradient(135deg,rgba(251,146,60,.08),rgba(250,204,21,.06));border:1px solid rgba(251,146,60,.15);border-radius:14px;padding:1.2rem;margin-bottom:1rem;display:flex;align-items:center;gap:1.2rem;flex-wrap:wrap}
+.streak-num{font-size:2.5rem;font-weight:800;color:#fb923c;letter-spacing:-.05em}
+.streak-lbl{font-size:.8rem;color:#94a3b8;line-height:1.6}
+.streak-sub{font-family:'JetBrains Mono',monospace;font-size:.65rem;color:#475569}
+/* Export */
+.exp-row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:.7rem}
+.ebtn{padding:.45rem .9rem;border:1px solid rgba(56,189,248,.25);border-radius:8px;background:rgba(56,189,248,.08);color:#38bdf8;font-family:'JetBrains Mono',monospace;font-size:.72rem;cursor:pointer;transition:all .2s}
+.ebtn:hover{background:rgba(56,189,248,.15)}
+.insight-list{display:grid;gap:.55rem}
+.insight-row{display:grid;grid-template-columns:130px 1fr 54px;gap:.6rem;align-items:center;font-family:'JetBrains Mono',monospace;font-size:.68rem;color:#94a3b8}
+.insight-track{height:18px;background:rgba(30,41,59,.65);border-radius:5px;overflow:hidden}
+.insight-fill{height:100%;border-radius:5px;display:flex;align-items:center;padding-left:.35rem;color:#fff;font-size:.56rem;font-weight:700}
+.pipeline-summary{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem}
+.pipe-mini{background:rgba(30,41,59,.45);border:1px solid rgba(51,65,85,.38);border-radius:10px;padding:.8rem}
+.pipe-mini-v{font-size:1.2rem;font-weight:800}.pipe-mini-l{font-family:'JetBrains Mono',monospace;font-size:.56rem;color:#64748b;text-transform:uppercase;letter-spacing:.08em;margin-top:.16rem}
+.dual-model-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.model-card{background:linear-gradient(135deg,rgba(15,23,42,.88),rgba(30,41,59,.62));border:1px solid rgba(51,65,85,.55);border-radius:14px;padding:1rem;position:relative;overflow:hidden}
+.model-card::before{content:'';position:absolute;inset:0 0 auto 0;height:2px;background:linear-gradient(90deg,var(--mc,#38bdf8),transparent)}
+.model-title{font-size:.9rem;font-weight:700;color:#e2e8f0;margin-bottom:.15rem}
+.model-sub{font-family:'JetBrains Mono',monospace;font-size:.58rem;color:#64748b;margin-bottom:.8rem}
+.model-metrics{display:grid;grid-template-columns:1fr 1fr;gap:.55rem}
+.model-metric{background:rgba(30,41,59,.5);border:1px solid rgba(51,65,85,.35);border-radius:9px;padding:.62rem;text-align:center}
+.model-val{font-size:1rem;font-weight:800;color:var(--mc,#38bdf8)}
+.model-lbl{font-family:'JetBrains Mono',monospace;font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;color:#475569;margin-top:.15rem}
+@media(max-width:900px){.bstat{grid-template-columns:repeat(3,1fr)}.ag21,.ag2{grid-template-columns:1fr}}
+@media(max-width:900px){.dual-model-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+{% set active_page = 'user-analytics' %}
+{% include '_base_sidebar.html' %}
+
+<main class="main-content" id="mainContent">
+  <div class="topbar">
+    <div><div class="topbar-title">📈 <span>My Analytics</span></div><div class="topbar-sub">Your personal EL defect analysis performance & patterns</div></div>
+    <button class="btn-secondary" onclick="loadAll()" style="padding:.4rem .9rem;font-size:.82rem">🔄 Refresh</button>
+  </div>
+
+  <div class="an-hero">
+    <div><h2>📈 My Personal Analytics — {{ user.username }}</h2><p>Your EL defect detection patterns, trends & performance metrics</p></div>
+    <div class="live-pill"><span class="ldot"></span>Live · Your data only</div>
+  </div>
+
+  <!-- Big stats -->
+  <div class="bstat">
+    <div class="bsc" style="--bc:#38bdf8"><div class="bsc-val" id="anTotal">—</div><div class="bsc-lbl">Total Analyzed</div></div>
+    <div class="bsc" style="--bc:#f87171"><div class="bsc-val" id="anDef">—</div><div class="bsc-lbl">Defects Found</div></div>
+    <div class="bsc" style="--bc:#34d399"><div class="bsc-val" id="anNd">—</div><div class="bsc-lbl">Non-Defect</div></div>
+    <div class="bsc" style="--bc:#fb923c"><div class="bsc-val" id="anRate">—</div><div class="bsc-lbl">My Defect Rate</div></div>
+    <div class="bsc" style="--bc:#818cf8"><div class="bsc-val" id="anConf">—</div><div class="bsc-lbl">Avg Confidence</div></div>
+    <div class="bsc" style="--bc:#38bdf8"><div class="bsc-val" id="anLocal">—</div><div class="bsc-lbl">Local Pipeline</div></div>
+    <div class="bsc" style="--bc:#fb7185"><div class="bsc-val" id="anIndustrial">—</div><div class="bsc-lbl">Industrial Pipeline</div></div>
+    <div class="bsc" style="--bc:#c4b5fd"><div class="bsc-val" id="anTopType">—</div><div class="bsc-lbl">Top Defect Type</div><div class="bsc-sub" id="anTopTypeSub">No type yet</div></div>
+    <div class="bsc" style="--bc:#f59e0b"><div class="bsc-val" id="anPower">—</div><div class="bsc-lbl">Avg Power Loss</div></div>
+  </div>
+
+  <!-- Trend + Donut -->
+  <div class="ag ag21" style="margin-bottom:1rem">
+    <div class="ac">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+        <div><div class="ac-t">📊 My Defect Trend Over Time</div><div class="ac-s">My daily analysis vs defects detected</div></div>
+        <span style="font-family:'JetBrains Mono',monospace;font-size:.6rem;padding:.16rem .52rem;border-radius:4px;background:rgba(52,211,153,.1);color:#34d399;border:1px solid rgba(52,211,153,.2)">● Live</span>
+      </div>
+      <canvas id="trendChart" height="180"></canvas>
+      <div style="display:flex;gap:1.2rem;margin-top:.55rem">
+        <div style="display:flex;align-items:center;gap:.38rem;font-size:.73rem;color:#94a3b8"><div style="width:14px;height:3px;background:#38bdf8;border-radius:2px"></div>My Total</div>
+        <div style="display:flex;align-items:center;gap:.38rem;font-size:.73rem;color:#94a3b8"><div style="width:14px;height:3px;background:#f87171;border-radius:2px"></div>My Defects</div>
+      </div>
+    </div>
+    <div class="ac">
+      <div style="margin-bottom:1rem"><div class="ac-t">🍩 My Distribution</div><div class="ac-s">Defect vs Non-Defect</div></div>
+      <div class="donut-wrap">
+        <div class="donut-rel">
+          <canvas id="donutChart" width="150" height="150"></canvas>
+          <div class="donut-center"><div id="dPct" style="font-size:1.5rem;font-weight:700;color:#f87171">—</div><div style="font-family:'JetBrains Mono',monospace;font-size:.56rem;color:#475569;text-transform:uppercase">Defect</div></div>
+        </div>
+        <div style="display:flex;gap:1rem">
+          <div style="display:flex;align-items:center;gap:.35rem;font-size:.73rem;color:#94a3b8"><div style="width:7px;height:7px;border-radius:50%;background:#f87171"></div>Defect <span id="dCnt" style="color:#f87171;font-weight:700;margin-left:2px"></span></div>
+          <div style="display:flex;align-items:center;gap:.35rem;font-size:.73rem;color:#94a3b8"><div style="width:7px;height:7px;border-radius:50%;background:#34d399"></div>Non-Defect <span id="ndCnt" style="color:#34d399;font-weight:700;margin-left:2px"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Severity + Action -->
+  <div class="ag ag2" style="margin-bottom:1rem">
+    <div class="ac">
+      <div style="margin-bottom:.8rem"><div class="ac-t">🚦 My Severity Breakdown</div></div>
+      <div id="sevBars"></div>
+    </div>
+    <div class="ac">
+      <div style="margin-bottom:.8rem"><div class="ac-t">⚡ My Action Breakdown</div></div>
+      <div id="actBars"></div>
+    </div>
+  </div>
+
+  <!-- Pipeline insight + defect family insight -->
+  <div class="ag ag2" style="margin-bottom:1rem">
+    <div class="ac">
+      <div style="margin-bottom:.8rem"><div class="ac-t">🔀 My Pipeline Mix</div><div class="ac-s">How your analyses are split between both pipelines</div></div>
+      <div class="pipeline-summary" id="pipelineInsight"></div>
+    </div>
+    <div class="ac">
+      <div style="margin-bottom:.8rem"><div class="ac-t">◇ My Top Defect Types</div><div class="ac-s">Most repeated defect labels across local and industrial records</div></div>
+      <div class="insight-list" id="typeInsight"></div>
+    </div>
+  </div>
+
+  <!-- Recent analyses + Export -->
+  <div class="dual-model-grid">
+    <div class="model-card" style="--mc:#38bdf8">
+      <div class="model-title">⚡ Local (Residential) Structured Model</div>
+      <div class="model-sub">Cell/grid ResNet50 pipeline with R1C1 mapping, crack type, crack size, and Grad-CAM.</div>
+      <div class="model-metrics">
+        <div class="model-metric"><div class="model-val">ResNet50</div><div class="model-lbl">Architecture</div></div>
+        <div class="model-metric"><div class="model-val">model.pth</div><div class="model-lbl">Checkpoint</div></div>
+        <div class="model-metric"><div class="model-val">80/20</div><div class="model-lbl">Auto Split</div></div>
+        <div class="model-metric"><div class="model-val">5 Types</div><div class="model-lbl">Crack Classes</div></div>
+        <div class="model-metric"><div class="model-val">R1C1</div><div class="model-lbl">Grid Output</div></div>
+        <div class="model-metric"><div class="model-val">&lt;5s</div><div class="model-lbl">Inference</div></div>
+      </div>
+    </div>
+    <div class="model-card" style="--mc:#fb7185">
+      <div class="model-title">🏭 Industrial Raw EL Model</div>
+      <div class="model-sub">Full-image industrial pipeline with defect family detection, label maps, width maps, power-loss estimate.</div>
+      <div class="model-metrics">
+        <div class="model-metric"><div class="model-val">ResNet50</div><div class="model-lbl">Classifier</div></div>
+        <div class="model-metric"><div class="model-val">Faster R-CNN</div><div class="model-lbl">Detector</div></div>
+        <div class="model-metric"><div class="model-val">12</div><div class="model-lbl">Defect Families</div></div>
+        <div class="model-metric"><div class="model-val">Raw EL</div><div class="model-lbl">Input Mode</div></div>
+        <div class="model-metric"><div class="model-val">Grad-CAM</div><div class="model-lbl">Explainability</div></div>
+        <div class="model-metric"><div class="model-val">Power %</div><div class="model-lbl">Loss Estimate</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="ag ag2" style="margin-bottom:1rem">
+    <div class="ac">
+      <div style="margin-bottom:.8rem"><div class="ac-t">📸 My Recent Analyses</div></div>
+      <div class="img-grid" id="recentGrid"></div>
+    </div>
+    <div class="ac">
+      <div style="margin-bottom:.8rem"><div class="ac-t">📥 Export My Data</div></div>
+      <div class="exp-row">
+        <button class="ebtn" onclick="expCSV()">📄 Export My CSV</button>
+        <button class="ebtn" onclick="expExcel()" style="color:#34d399;border-color:rgba(52,211,153,.25);background:rgba(52,211,153,.08)">📊 Export Excel</button>
+      </div>
+      <div style="margin-top:1rem;color:#64748b;font-size:.78rem;line-height:1.6">Exports include prediction, pipeline, defect type, severity, confidence, action, power loss, and timestamp for both Local and Industrial analyses.</div>
+    </div>
+  </div>
+</main>
+
+<script src="/static/js/shared.js"></script>
+<script src="/static/js/chart_enhance.js"></script>
+<script>
+initNotifications(false);
+
+function setEl(id,v){const e=document.getElementById(id);if(e)e.textContent=v}
+
+async function loadAll(){
+  try{
+    const [sr,hr]=await Promise.all([fetch('/api/stats'),fetch('/api/history?limit=500')]);
+    const sd=await sr.json(),hd=await hr.json();
+    if(sd.success){
+      const s=sd.stats;
+      setEl('anTotal',s.total);setEl('anDef',s.defect_count);setEl('anNd',s.nondefect_count);
+      setEl('anRate',s.defect_pct+'%');setEl('anConf',s.avg_confidence+'%');
+      const pc=s.pipeline_counts||{};
+      setEl('anLocal',pc.Local||0);setEl('anIndustrial',pc.Industrial||0);
+      setEl('anPower',(s.avg_power_loss||0)+'%');
+      const topType=Object.entries(s.defect_type_counts||{}).sort((a,b)=>b[1]-a[1])[0];
+      setEl('anTopType',topType?topType[0]:'—');
+      setEl('anTopTypeSub',topType?`${topType[1]} matching record${topType[1]===1?'':'s'}`:'No type yet');
+      setEl('dPct',s.defect_pct+'%');setEl('dCnt',s.defect_count);setEl('ndCnt',s.nondefect_count);
+      drawDonut(s.defect_count,s.nondefect_count);
+      if(window.registerChartMeta){
+        const t=(s.defect_count+s.nondefect_count)||1, start=-Math.PI/2, defect=(s.defect_count/t)*Math.PI*2;
+        registerChartMeta('donutChart',{cx:75,cy:75,r:58,ir:38,segments:[
+          {start:start,end:start+defect,label:'Defect',value:s.defect_count,pct:s.defect_pct,color:'#f87171'},
+          {start:start+defect,end:start+Math.PI*2,label:'Non-Defect',value:s.nondefect_count,pct:Math.round(s.nondefect_count/t*100),color:'#34d399'}
+        ]});
+      }
+      drawBars('sevBars',s.severity_counts||{},{High:'#f87171',Medium:'#fb923c',Low:'#facc15',None:'#34d399',Uncertain:'#818cf8'});
+      drawBars('actBars',s.action_counts||{},{REPLACE:'#f87171',INSPECT:'#fb923c',MONITOR:'#facc15',CLEAR:'#34d399',RECHECK:'#818cf8'});
+      drawPipelineInsight(pc, s.total || 0);
+      drawTypeInsight(s.defect_type_counts || {});
+    }
+    if(hd.success){
+      drawTrend(hd.records);drawRecent(hd.records);
+    }
+  }catch(e){console.error(e)}
+}
+
+function drawPipelineInsight(pc,total){
+  const el=document.getElementById('pipelineInsight');if(!el)return;
+  const local=pc.Local||0, industrial=pc.Industrial||0, base=total||local+industrial||1;
+  el.innerHTML=[
+    ['Local Structured',local,'#38bdf8','R1C1 grid + crack metrics'],
+    ['Industrial Raw',industrial,'#fb7185','12-family raw EL mode']
+  ].map(([label,val,color,sub])=>`<div class="pipe-mini"><div class="pipe-mini-v" style="color:${color}">${val}</div><div class="pipe-mini-l">${label}</div><div style="margin-top:.35rem;height:4px;background:rgba(30,41,59,.75);border-radius:99px"><div style="height:100%;width:${Math.round(val/base*100)}%;background:${color};border-radius:99px"></div></div><div style="font-size:.68rem;color:#64748b;margin-top:.35rem">${sub}</div></div>`).join('');
+}
+
+function drawTypeInsight(types){
+  const el=document.getElementById('typeInsight');if(!el)return;
+  const entries=Object.entries(types).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  if(!entries.length){el.innerHTML='<div style="color:#64748b;font-size:.78rem">No defect type history yet.</div>';return}
+  const mx=Math.max(...entries.map(([,v])=>v),1);
+  el.innerHTML=entries.map(([k,v],i)=>`<div class="insight-row"><span>${k}</span><div class="insight-track"><div class="insight-fill" style="width:${Math.round(v/mx*100)}%;background:${['#c4b5fd','#fb7185','#fb923c','#38bdf8','#34d399'][i]||'#38bdf8'}">${v}</div></div><span>${Math.round(v/mx*100)}%</span></div>`).join('');
+}
+
+function drawBars(id,data,colors){
+  const el=document.getElementById(id);if(!el)return;
+  const entries=Object.entries(data);const mx=Math.max(...entries.map(([,v])=>v),1);
+  const total=entries.reduce((s,[,v])=>s+v,0)||1;
+  el.innerHTML=entries.map(([k,v])=>`<div class="br" title="${k}: ${v} (${Math.round(v/total*100)}%)"><span class="br-lbl">${k}</span><div class="br-track"><div class="br-fill" style="width:${Math.round(v/mx*100)}%;background:${colors[k]||'#38bdf8'}"><span class="br-fill-txt">${v}</span></div></div><span class="br-pct">${Math.round(v/total*100)}%</span></div>`).join('');
+}
+
+function drawDonut(d,nd){const cv=document.getElementById('donutChart');if(!cv)return;const ctx=cv.getContext('2d'),t=d+nd;if(!t)return;const cx=75,cy=75,r=58,ir=38,s=-Math.PI/2,da=(d/t)*Math.PI*2;ctx.clearRect(0,0,150,150);ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,s+da,s+Math.PI*2);ctx.lineTo(cx,cy);ctx.fillStyle='rgba(52,211,153,.82)';ctx.fill();ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,s,s+da);ctx.lineTo(cx,cy);ctx.fillStyle='rgba(248,113,113,.88)';ctx.fill();ctx.beginPath();ctx.arc(cx,cy,ir,0,Math.PI*2);ctx.fillStyle='rgba(8,14,28,.95)';ctx.fill()}
+
+function drawTrend(records){
+  const cv = document.getElementById('trendChart');
+  if (!cv) return;
+
+  const ctx = cv.getContext('2d');
+  const W = cv.offsetWidth || 500;
+  const H = cv.height || 180;
+
+  cv.width = W;
+  cv.height = H;
+
+  const byTime = {};
+
+  records.forEach(r => {
+    const ts = r.timestamp || '';
+    if (!ts) return;
+
+    const [date, time] = ts.split(' ');
+
+    // 🔥 KEY FIX: if same day → use time also
+    const key = time ? `${date} ${time.slice(0,5)}` : date;
+
+    if (!byTime[key]) byTime[key] = { t: 0, def: 0 };
+
+    byTime[key].t++;
+    if (r.prediction === 'Defect') byTime[key].def++;
+  });
+
+  let labels = Object.keys(byTime).sort();
+  let tots = labels.map(k => byTime[k].t);
+  let defs = labels.map(k => byTime[k].def);
+
+  // No data
+  if (labels.length === 0) {
+    ctx.clearRect(0,0,W,H);
+    ctx.fillStyle = '#64748b';
+    ctx.font = '12px JetBrains Mono';
+    ctx.textAlign = 'center';
+    ctx.fillText('No analysis data yet', W/2, H/2);
+    return;
+  }
+
+  // Single point fallback
+  if (labels.length === 1) {
+    labels.push(labels[0] + ' ');
+    tots.push(tots[0]);
+    defs.push(defs[0]);
+  }
+
+  const pad = { t:15, r:15, b:30, l:35 };
+  const cw = W - pad.l - pad.r;
+  const ch = H - pad.t - pad.b;
+  const mx = Math.max(...tots, 1);
+  const step = cw / (labels.length - 1);
+
+  ctx.clearRect(0,0,W,H);
+
+  // Grid
+  for (let i = 0; i <= 4; i++) {
+    const y = pad.t + ch - (i/4)*ch;
+
+    ctx.beginPath();
+    ctx.moveTo(pad.l, y);
+    ctx.lineTo(pad.l + cw, y);
+    ctx.strokeStyle = 'rgba(51,65,85,.4)';
+    ctx.stroke();
+
+    ctx.fillStyle = '#475569';
+    ctx.font = '9px JetBrains Mono';
+    ctx.fillText(Math.round(mx*i/4), 2, y+3);
+  }
+
+  // Labels (🔥 show time now)
+  ctx.fillStyle = '#475569';
+  ctx.textAlign = 'center';
+  ctx.font = '9px JetBrains Mono';
+
+  labels.forEach((l,i) => {
+    if (i % Math.ceil(labels.length / 6) === 0){
+      const parts = l.split(' ');
+      const label = parts.length > 1 ? parts[1] : parts[0].slice(5);
+      ctx.fillText(label, pad.l + i*step, H-5);
+    }
+  });
+
+  function line(data, color, fillColor){
+    const pts = data.map((v,i)=>({
+      x: pad.l + i*step,
+      y: pad.t + ch - (v/mx)*ch
+    }));
+
+    ctx.beginPath();
+    ctx.moveTo(pts[0].x, pad.t + ch);
+    pts.forEach(p=>ctx.lineTo(p.x,p.y));
+    ctx.lineTo(pts[pts.length-1].x, pad.t + ch);
+    ctx.closePath();
+    ctx.fillStyle = fillColor;
+    ctx.fill();
+
+    ctx.beginPath();
+    pts.forEach((p,i)=> i===0 ? ctx.moveTo(p.x,p.y) : ctx.lineTo(p.x,p.y));
+    ctx.strokeStyle = color;
+    ctx.lineWidth = 2.2;
+    ctx.stroke();
+
+    pts.forEach(p=>{
+      ctx.beginPath();
+      ctx.arc(p.x,p.y,3,0,Math.PI*2);
+      ctx.fillStyle = color;
+      ctx.fill();
+    });
+  }
+
+  line(tots, '#38bdf8', 'rgba(56,189,248,.06)');
+  line(defs, '#f87171', 'rgba(248,113,113,.06)');
+  if(window.registerChartMeta){
+    registerChartMeta('trendChart',{points:[
+      ...tots.map((v,i)=>({x:pad.l+i*step,y:pad.t+ch-(v/mx)*ch,label:labels[i],series:'My total',value:v,color:'#38bdf8'})),
+      ...defs.map((v,i)=>({x:pad.l+i*step,y:pad.t+ch-(v/mx)*ch,label:labels[i],series:'My defects',value:v,color:'#f87171'}))
+    ]});
+    enhanceDashboardInteractions();
+  }
+}
+
+function drawConfDist(records){const cv=document.getElementById('confChart');if(!cv)return;const ctx=cv.getContext('2d');const W=cv.offsetWidth||380,H=150;cv.width=W;cv.height=H;const bins=Array(10).fill(0);records.forEach(r=>{const c=parseFloat(r.confidence||0);bins[Math.min(Math.floor(c/10),9)]++});const mx=Math.max(...bins,1),bw=(W-50)/10,pad={t:12,l:35,b:25};ctx.clearRect(0,0,W,H);bins.forEach((b,i)=>{const x=pad.l+i*bw+1,bh=(b/mx)*(H-pad.t-pad.b),y=H-pad.b-bh;const g=ctx.createLinearGradient(x,y,x,H-pad.b);g.addColorStop(0,'rgba(56,189,248,.85)');g.addColorStop(1,'rgba(129,140,248,.5)');ctx.fillStyle=g;ctx.fillRect(x,y,bw-2,bh);ctx.fillStyle='#475569';ctx.font='8px JetBrains Mono';ctx.textAlign='center';ctx.fillText(i*10+'%',x+(bw-2)/2,H-8)});ctx.fillStyle='#64748b';ctx.font='10px JetBrains Mono';ctx.textAlign='left';ctx.fillText('My Confidence Distribution',pad.l,10)}
+
+function drawHour(records){const cv=document.getElementById('hourChart');if(!cv)return;const ctx=cv.getContext('2d');const W=cv.offsetWidth||380,H=150;cv.width=W;cv.height=H;const hrs=Array(24).fill(0);records.forEach(r=>{const m=(r.timestamp||'').match(/\d{2}:\d{2}/);if(m){const h=parseInt(m[0]);hrs[h]++}});const mx=Math.max(...hrs,1),bw=(W-35)/24,pad={t:12,l:20,b:25};ctx.clearRect(0,0,W,H);hrs.forEach((h,i)=>{const x=pad.l+i*bw,bh=(h/mx)*(H-pad.t-pad.b),y=H-pad.b-bh;ctx.fillStyle=h===Math.max(...hrs)?'rgba(252,211,77,.85)':'rgba(56,189,248,.55)';ctx.fillRect(x+1,y,bw-2,bh);if(i%6===0){ctx.fillStyle='#475569';ctx.font='8px JetBrains Mono';ctx.textAlign='center';ctx.fillText(i+'h',x+bw/2,H-8)}});ctx.fillStyle='#64748b';ctx.font='10px JetBrains Mono';ctx.textAlign='left';ctx.fillText('My Activity by Hour',pad.l,10)}
+
+function drawRecent(records){
+  const el=document.getElementById('recentGrid');if(!el)return;
+  el.innerHTML=records.slice(0,12).map(r=>`
+    <div class="img-card">
+      <div class="img-card-name" title="${r.image_name}">${r.image_name}</div>
+      <div class="img-card-pred" style="color:${r.prediction==='Defect'?'#f87171':'#34d399'}">${r.prediction==='Defect'?'⚠':'✓'} ${r.severity||''}</div>
+    </div>`).join('');
+}
+
+async function expCSV(){const r=await fetch('/api/history?limit=10000');const d=await r.json();if(!d.success||!d.records.length){showToast('No data','warning');return}const h=Object.keys(d.records[0]);const rows=d.records.map(r=>h.map(k=>`"${(r[k]||'').toString().replace(/"/g,'""')}"`).join(','));const csv=[h.join(','),...rows].join('\n');const b=new Blob([csv],{type:'text/csv'});const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='My_EL_Analytics.csv';a.click()}
+async function expExcel(){const r=await fetch('/api/export-excel');if(!r.ok){const e=await r.json();showToast(e.error,'error');return}const b=await r.blob();const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download='My_EL_History.xlsx';a.click()}
+
+document.addEventListener('DOMContentLoaded',loadAll);
+</script>
+<script src="/static/js/shared.js"></script>
+</body>
+</html>

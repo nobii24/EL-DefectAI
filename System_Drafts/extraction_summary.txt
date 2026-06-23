@@ -1,0 +1,8 @@
+Processed EL crack and defect detection in solar panel.pptx -> Saved to el_crack_defect_solar_panel_ppt.txt (19554 chars)
+Processed Phase II Major Project.pptx -> Saved to phase_ii_major_project_ppt.txt (12369 chars)
+Processed Phase III Major Project.pptx -> Saved to phase_iii_major_project_ppt.txt (17941 chars)
+Processed Sameer_phase1.pptx -> Saved to sameer_phase1_ppt.txt (8348 chars)
+Processed HR template_Suman_Ghorai_163.docx -> Saved to hr_template_suman_ghorai.txt (19701 chars)
+Processed Introduction.docx -> Saved to introduction_doc.txt (21262 chars)
+Processed Major Project Report Format_2026 (1).docx -> Saved to major_project_report_format.txt (9285 chars)
+Processed finalmajor.docx -> Saved to finalmajor_report.txt (52508 chars)

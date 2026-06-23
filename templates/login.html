@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-Defect — Login</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#020817;--surface:#0f172a;--surface2:#1e293b;
+  --border:#334155;--accent:#38bdf8;--accent2:#818cf8;--accent3:#34d399;
+  --danger:#f87171;--text:#f1f5f9;--muted:#94a3b8;--dim:#475569;
+  --font:'Space Grotesk',sans-serif;--mono:'JetBrains Mono',monospace;
+}
+html,body{height:100%;font-family:var(--font);background:var(--bg);color:var(--text);overflow:hidden}
+#bg-canvas{position:fixed;inset:0;z-index:0}
+.grid-overlay{
+  position:fixed;inset:0;z-index:1;
+  background-image:
+    linear-gradient(rgba(56,189,248,0.035) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(56,189,248,0.035) 1px,transparent 1px);
+  background-size:55px 55px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%,black 30%,transparent 100%);
+}
+.scanline{position:fixed;top:-2px;left:0;right:0;height:2px;z-index:2;
+  background:linear-gradient(90deg,transparent 0%,rgba(56,189,248,0.5) 50%,transparent 100%);
+  animation:scan 5s linear infinite}
+@keyframes scan{0%{top:-2px}100%{top:100vh}}
+
+.orb{position:fixed;border-radius:50%;filter:blur(90px);z-index:1;animation:float 9s ease-in-out infinite;pointer-events:none}
+.orb1{width:450px;height:450px;background:radial-gradient(circle,rgba(56,189,248,0.1),transparent);top:-120px;left:-100px}
+.orb2{width:380px;height:380px;background:radial-gradient(circle,rgba(129,140,248,0.09),transparent);bottom:-100px;right:-80px;animation-delay:-4s}
+.orb3{width:280px;height:280px;background:radial-gradient(circle,rgba(52,211,153,0.07),transparent);top:40%;right:15%;animation-delay:-7s}
+@keyframes float{0%,100%{transform:translate(0,0)}33%{transform:translate(18px,-18px)}66%{transform:translate(-12px,14px)}}
+
+.login-wrap{position:relative;z-index:10;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:1rem}
+
+.login-card{
+  width:100%;max-width:445px;
+  background:rgba(10,18,35,0.88);
+  border:1px solid rgba(51,65,85,0.8);
+  border-radius:22px;overflow:hidden;
+  backdrop-filter:blur(28px);
+  box-shadow:0 0 0 1px rgba(56,189,248,0.05),0 30px 70px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.04);
+  animation:cardIn 0.9s cubic-bezier(0.16,1,0.3,1) both;
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(28px) scale(0.95)}to{opacity:1;transform:none}}
+
+.card-topbar{height:3px;background:linear-gradient(90deg,var(--accent2),var(--accent),var(--accent3));position:relative;overflow:hidden}
+.card-topbar::after{content:'';position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.5),transparent);animation:shimmer 2.5s linear infinite}
+@keyframes shimmer{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+
+.card-inner{padding:2rem 2.2rem 1.6rem}
+
+.brand{text-align:center;margin-bottom:1.8rem;animation:fadeUp 0.7s ease 0.15s both}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+.brand-icon{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:62px;height:62px;border-radius:18px;
+  background:linear-gradient(135deg,rgba(56,189,248,0.18),rgba(129,140,248,0.18));
+  border:1px solid rgba(56,189,248,0.28);font-size:1.7rem;
+  margin-bottom:0.9rem;
+  box-shadow:0 0 0 6px rgba(56,189,248,0.04),0 0 30px rgba(56,189,248,0.12);
+  animation:iconPulse 3s ease-in-out infinite;
+}
+@keyframes iconPulse{0%,100%{box-shadow:0 0 0 6px rgba(56,189,248,0.04),0 0 25px rgba(56,189,248,0.1)}50%{box-shadow:0 0 0 10px rgba(56,189,248,0.07),0 0 45px rgba(56,189,248,0.2)}}
+
+.brand-name{font-size:1.65rem;font-weight:700;letter-spacing:-0.03em;background:linear-gradient(135deg,#e2e8f0 0%,var(--accent) 50%,var(--accent2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.brand-tag{font-family:var(--mono);font-size:0.65rem;color:var(--muted);letter-spacing:0.1em;text-transform:uppercase;margin-top:0.35rem}
+.brand-full{font-size:0.7rem;color:var(--dim);margin-top:0.55rem;line-height:1.65;font-style:italic;padding:0 0.3rem}
+
+.sep{display:flex;align-items:center;gap:0.75rem;margin:1.3rem 0;animation:fadeUp 0.7s ease 0.25s both}
+.sep-line{flex:1;height:1px;background:var(--border)}
+.sep-txt{font-family:var(--mono);font-size:0.6rem;color:var(--dim);text-transform:uppercase;letter-spacing:0.12em;white-space:nowrap}
+
+.error-box{background:rgba(248,113,113,0.07);border:1px solid rgba(248,113,113,0.2);border-left:3px solid var(--danger);border-radius:0 8px 8px 0;padding:0.65rem 0.9rem;font-family:var(--mono);font-size:0.78rem;color:#fca5a5;margin-bottom:1rem;animation:shake 0.4s ease}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+.fgroup{margin-bottom:1rem;animation:fadeUp 0.6s ease both}
+.fgroup:nth-child(1){animation-delay:0.32s}
+.fgroup:nth-child(2){animation-delay:0.42s}
+
+.flabel{display:block;font-family:var(--mono);font-size:0.6rem;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted);margin-bottom:0.45rem}
+.iwrap{position:relative}
+.finput{
+  width:100%;padding:0.72rem 1rem 0.72rem 2.8rem;
+  background:rgba(22,33,55,0.9);border:1px solid var(--border);border-radius:10px;
+  color:var(--text);font-family:var(--font);font-size:0.9rem;
+  outline:none;transition:all 0.2s;
+}
+.finput::placeholder{color:var(--dim)}
+.finput:focus{border-color:var(--accent);background:rgba(22,33,55,1);box-shadow:0 0 0 3px rgba(56,189,248,0.1)}
+.iicon{position:absolute;left:0.88rem;top:50%;transform:translateY(-50%);font-size:0.95rem;pointer-events:none;opacity:0.45;transition:opacity 0.2s}
+.finput:focus~.iicon{opacity:0.9}
+
+.btn-login{
+  width:100%;padding:0.78rem;margin-top:0.3rem;
+  background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;
+  border:none;border-radius:10px;
+  font-family:var(--font);font-weight:600;font-size:0.95rem;
+  cursor:pointer;position:relative;overflow:hidden;
+  box-shadow:0 4px 22px rgba(14,165,233,0.28);
+  transition:all 0.25s;animation:fadeUp 0.6s ease 0.52s both;
+}
+.btn-login::after{content:'';position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,0.12),transparent);opacity:0;transition:opacity 0.2s}
+.btn-login:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(14,165,233,0.4)}
+.btn-login:hover::after{opacity:1}
+.btn-login:active{transform:none}
+.btn-arr{display:inline-block;transition:transform 0.2s;margin-left:0.35rem}
+.btn-login:hover .btn-arr{transform:translateX(5px)}
+
+.footer-note{text-align:center;margin-top:1rem;font-family:var(--mono);font-size:0.66rem;color:var(--dim);animation:fadeUp 0.6s ease 0.62s both}
+
+/* roles */
+.roles{margin:0 1.5rem 1.5rem;background:rgba(15,25,45,0.7);border:1px solid var(--border);border-radius:12px;padding:0.9rem 1rem;animation:fadeUp 0.6s ease 0.72s both}
+.roles-hd{font-family:var(--mono);font-size:0.57rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--dim);margin-bottom:0.6rem}
+.rrow{display:flex;align-items:flex-start;gap:0.55rem;margin-bottom:0.45rem;font-size:0.74rem}
+.rbadge{font-family:var(--mono);font-size:0.6rem;padding:0.18rem 0.55rem;border-radius:4px;flex-shrink:0;margin-top:1px;font-weight:600;letter-spacing:0.04em}
+.radmin{background:rgba(129,140,248,0.12);color:#a5b4fc;border:1px solid rgba(129,140,248,0.25)}
+.reng{background:rgba(56,189,248,0.1);color:#7dd3fc;border:1px solid rgba(56,189,248,0.22)}
+.rdesc{color:#64748b;line-height:1.45}
+
+/* status bar */
+.sbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.55rem 1.1rem;
+  background:rgba(15,25,45,0.6);border-top:1px solid var(--border);
+  font-family:var(--mono);font-size:0.6rem;color:var(--dim);
+}
+.sdot{width:5px;height:5px;border-radius:50%;background:var(--accent3);
+  box-shadow:0 0 6px var(--accent3);display:inline-block;margin-right:0.35rem;
+  animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.3}}
+</style>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+<div class="grid-overlay"></div>
+<div class="orb orb1"></div>
+<div class="orb orb2"></div>
+<div class="orb orb3"></div>
+<div class="scanline"></div>
+
+<div class="login-wrap">
+  <div style="width:100%;max-width:445px">
+    <div class="login-card">
+      <div class="card-topbar"></div>
+      <div class="card-inner">
+        <div class="brand">
+          <div class="brand-icon">⚡</div>
+          <div class="brand-name">EL-Defect</div>
+          <div class="brand-tag">EL Crack Detection System v1.0</div>
+          <div class="brand-full">
+            AI-based Electroluminescence (EL) Crack Defect Detection<br>
+            in Solar Cells with Intelligent Monitoring System
+          </div>
+        </div>
+
+        <div class="sep">
+          <div class="sep-line"></div>
+          <div class="sep-txt">Secure Authentication</div>
+          <div class="sep-line"></div>
+        </div>
+
+        {% if error %}
+        <div class="error-box">⚠ {{ error }}</div>
+        {% endif %}
+
+        <form method="POST" action="/login">
+          <div class="fgroup">
+            <label class="flabel" for="username">Username</label>
+            <div class="iwrap">
+              <input class="finput" type="text" id="username" name="username"
+                     placeholder="Enter your username" autocomplete="username" required>
+              <span class="iicon">👤</span>
+            </div>
+          </div>
+          <div class="fgroup">
+            <label class="flabel" for="password">Password</label>
+            <div class="iwrap">
+              <input class="finput" type="password" id="password" name="password"
+                     placeholder="Enter your password" autocomplete="current-password" required>
+              <span class="iicon">🔒</span>
+            </div>
+          </div>
+          <button type="submit" class="btn-login">
+            Sign In <span class="btn-arr">→</span>
+          </button>
+        </form>
+        <div class="footer-note">Contact your administrator to create an account</div>
+      </div>
+
+      <div class="roles">
+        <div class="roles-hd">Access Levels</div>
+        <div class="rrow"><span class="rbadge radmin">👑 Admin</span><span class="rdesc">Full access — analyze, analytics dashboard, manage users, view all data</span></div>
+        <div class="rrow"><span class="rbadge reng">🔧 Engineer</span><span class="rdesc">Analyze EL images, view own history & personal statistics</span></div>
+      </div>
+
+      <div class="sbar">
+        <div><span class="sdot"></span>System Online · GPU Active</div>
+        <div>Local + Industrial Pipelines</div>
+        <div>Explainable EL Inspection</div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:0.7rem;font-family:'JetBrains Mono',monospace;font-size:0.58rem;color:#1e293b">EL-DefectAI v1.0 · Phase 6 · Flask · PyTorch · CUDA</div>
+  </div>
+</div>
+
+<script>
+const cv=document.getElementById('bg-canvas'),ctx=cv.getContext('2d');
+let W,H;
+function resize(){W=cv.width=window.innerWidth;H=cv.height=window.innerHeight}
+resize();window.addEventListener('resize',resize);
+
+const pts=[];
+for(let i=0;i<110;i++)pts.push({x:Math.random()*2000,y:Math.random()*1200,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*1.4+.4,a:Math.random(),c:Math.random()>.5?'56,189,248':'129,140,248'});
+
+const nodes=[];
+for(let i=0;i<20;i++)nodes.push({x:Math.random()*2000,y:Math.random()*1200,vx:(Math.random()-.5)*.2,vy:(Math.random()-.5)*.2,p:Math.random()*Math.PI*2});
+
+function tick(){
+  ctx.clearRect(0,0,W,H);
+  nodes.forEach((a,i)=>{
+    nodes.slice(i+1).forEach(b=>{
+      const dx=a.x-b.x,dy=a.y-b.y,d=Math.sqrt(dx*dx+dy*dy);
+      if(d<200){ctx.beginPath();ctx.moveTo(a.x,a.y);ctx.lineTo(b.x,b.y);ctx.strokeStyle=`rgba(56,189,248,${(1-d/200)*.12})`;ctx.lineWidth=.7;ctx.stroke()}
+    });
+    a.p+=.018;
+    const g=(Math.sin(a.p)+1)/2;
+    ctx.beginPath();ctx.arc(a.x,a.y,2+g*1.5,0,Math.PI*2);
+    ctx.fillStyle=`rgba(56,189,248,${.25+g*.35})`;ctx.fill();
+    a.x+=a.vx;a.y+=a.vy;
+    if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
+  });
+  pts.forEach(p=>{
+    p.x+=p.vx;p.y+=p.vy;
+    if(p.x<0)p.x=W;if(p.x>W)p.x=0;
+    if(p.y<0)p.y=H;if(p.y>H)p.y=0;
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle=`rgba(${p.c},${p.a*.45})`;ctx.fill();
+  });
+  requestAnimationFrame(tick);
+}
+tick();
+
+document.querySelector('form').addEventListener('submit',()=>{
+  const b=document.querySelector('.btn-login');
+  b.innerHTML='<span style="display:inline-block;animation:spin .6s linear infinite">⟳</span> Authenticating...';
+  b.style.opacity='.8';
+});
+</script>
+<script src="/static/js/shared.js"></script>
+</body>
+</html>

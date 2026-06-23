@@ -1,0 +1,260 @@
+--- Slide 1 ---
+
+Major Project – MCA491P
+AI-based Electroluminescence (EL) Crack Defect Detection in Solar Cells with Intelligent Monitoring System
+ 
+Sameer Patel 
+USN
+:1RV24MC0
+91
+Under the Guidance of
+Prof. Chandrani Chakravorty
+Assistant Professor
+Department of MCA,RVCE
+   		                                                                      	                                                           
+	                          			
+
+--- Slide 2 ---
+
+Agenda
+Introduction
+Literature Survey
+Objectives of the Project Work 
+Proposed Methodology 
+Work Progress 
+Plan for Next Phase
+References
+
+--- Slide 3 ---
+
+Introduction
+Solar energy is one of the most important clean and renewable energy sources and is widely used to generate electricity. The efficiency of solar panels depends heavily on the condition of individual solar cells. In real-world environments, solar panels are exposed to various conditions that can affect their performance over time.
+	
+However, defects such as micro-cracks, broken cells, and internal damages are not always visible from the outside. These hidden defects can significantly reduce the efficiency and power output of solar panels. Electroluminescence (EL) imaging is an advanced technique used to capture such internal defects, but analyzing these images manually is difficult and time-consuming.
+	
+To address this problem, this project proposes an AI-based system that uses deep learning techniques to automatically detect defects in solar cells using EL images. The system improves accuracy and reduces manual effort while also providing intelligent monitoring and visualization of defects, helping in better maintenance and decision-making.
+
+--- Slide 4 ---
+
+Problem Statement
+Early detection of defects is challenging
+Internal defects are difficult to detect
+ to the human eye
+Manual inspection takes more time
+ 
+Human errors may occur during inspection
+There is a need for an automated and reliable system
+
+--- Slide 5 ---
+
+Literature Survey
+Sl No
+Author (s) & Paper title
+Details of Publication
+Summary of the Paper
+1
+Kim, H. et al. – 
+Deep Learning-Based Automated Inspection Systems
+Springer, 2025
+Developed automated inspection systems using deep learning with high efficiency.
+2
+Chen, X. et al. – 
+AI-Based Inspection System for Solar Energy Applications
+Springer, 2025
+Proposed AI-driven system for improving solar panel efficiency through defect detection.
+3
+Wang, Y. et al. – 
+ResNet and CNN Models for Defect Detection in Images
+IEEE, 2025
+Compared CNN and ResNet models, showing better performance of ResNet.
+4
+Gupta, R. et al. – 
+Explainable AI for Defect Detection Using Grad-CAM
+Elsevier, 2025
+Applied Grad-CAM for visual explanation of defect detection models.
+5
+Lee, J. et al. – 
+Grad-CAM-Based Visualization for Image Classification Models
+IEEE, 2024
+Used Grad-CAM to visualize important regions in deep learning predictions.
+
+--- Slide 6 ---
+
+Literature Survey
+Sl No
+Author (s) & Paper title
+Details of Publication
+Summary of the Paper
+6
+Kumar, S. et al. – 
+Deep Learning-Based Solar Cell Defect Detection Using EL Images
+IEEE, 2024
+Proposed CNN and ResNet-based approach for detecting cracks in solar cells with improved accuracy.
+7
+Sharma, R. et al. – 
+Automated Solar Panel Inspection Using Computer Vision
+Elsevier, 2024
+Developed an automated inspection system using deep learning for identifying solar panel defects.
+8
+Patel, A. et al. – 
+ResNet-Based Image Classification for Defect Detection
+Springer, 2024
+Demonstrated high accuracy using ResNet for classification of defective and non-defective images.
+9
+Singh, V. et al. – 
+Transfer Learning for Industrial Defect Detection
+IEEE, 2024
+Applied transfer learning models to improve performance on limited datasets.
+10
+Zhao, L. et al. – 
+Deep Learning Techniques for Surface Defect Detection
+Elsevier, 2024
+Compared multiple deep learning models for defect detection in industrial applications.
+
+--- Slide 7 ---
+
+Summary of Literature Survey
+Recent studies show that deep learning models like CNN and ResNet are widely used for defect detection 
+ in solar cells using EL images.
+Many approaches achieve good accuracy in identifying cracks and internal defects in photovoltaic systems.
+Transfer learning techniques are used to improve performance when datasets are limited.
+ interpretation.
+Limitation / Gap
+Limited visualization of defect regions
+Lack of explainable AI
+No intelligent monitoring system
+Summary of Existing Work
+
+--- Slide 8 ---
+
+Objectives of the Project Work
+D
+esign a simple intelligent monitoring system for analyzing and displaying results.
+Detect cracks in solar cells using 
+Electroluminescence (EL) images
+.
+Implement a ResNet-based deep learning model for classification of defective and non-defective cells.
+Improve 
+detection accuracy and reliability using advanced deep learning techniques
+.
+ 
+Use Grad-CAM to highlight defect areas in the images.
+
+--- Slide 9 ---
+
+Proposed Methodology
+The proposed system uses Artificial Intelligence and Deep Learning to detect defects in solar cells using EL images.
+The system takes Electroluminescence (EL) images as input and processes them for analysis.
+Image preprocessing techniques such as resizing, normalization, and augmentation are applied.
+The preprocessed image is passed through the ResNet50 model to extract important features.
+The model classifies the solar cell as defective or non-defective with a confidence score.
+Grad-CAM is used to highlight defect regions and improve understanding of the prediction.
+The final output including prediction and heatmap is displayed on a monitoring interface.
+
+--- Slide 10 ---
+
+T
+ools, Techniques and Algorithms
+Programming Language
+Python 3.10.13
+Libraries / Frameworks
+OpenCV 4.9.0,
+PyTorch 2.2.2,
+Torchvision 0.17.2,
+NumPy 1.26.4,
+Matplotlib 3.8.3,
+Scikit-learn 1.4.2
+Backend
+FastAPI
+ 0.110.0
+Frontend
+React 18.2.0 
+Dataset Sources
+Defect Detection in Solar Cells
+ Dataset – Kaggle and 
+Github
+ResNet50 –
+ 
+Image classification (defect / non-defect)
+Transfer Learning –
+ 
+Pre-trained model fine-tunin
+g
+Grad-CAM – 
+Defect visualization (heatmap generation)
+Image Preprocessing –
+ 
+Resizing, Normalization, Augmentation
+ enhancement
+Models / Algorithm
+s
+
+--- Slide 11 ---
+
+Work
+ 
+Progress
+Study of solar cell defects and domain understanding has been completed
+Interaction with 
+project guide
+ and Electrical Department faculty has been done to understand domain aspects and identify relevant datasets.
+Dataset collection and literature survey have been completed
+Literature survey on deep learning and defect detection has been completed
+Image preprocessing and 
+initial model training 
+have been completed
+User interface development is currently ongoing
+
+--- Slide 12 ---
+
+Plan for Next Phase Review
+Complete full training of the ResNet model
+Improve model performance using 
+better techniques
+Implement Grad-CAM for defect visualization and analysis
+Evaluate model performance using accuracy, precision, and recall
+Develop the user interface for image input and result display
+
+--- Slide 13 ---
+
+References
+Deitsch, S., Christlein, V., Berger, S., Buerhop-Lutz, C., Maier, A., Gallwitz, F. and Riess, C., 2019. Automatic classification of defective photovoltaic module cells in electroluminescence images.
+ 
+Solar Energy
+,
+ 
+185
+, pp.455-468.
+Kadampur, M.A. and Al Riyaee, S., 2020. Skin cancer detection: Applying a deep learning based model driven architecture in the cloud for classifying dermal cell images.
+ 
+Informatics in Medicine Unlocked
+,
+ 
+18
+, p.100282.
+He, K., Zhang, X., Ren, S. and Sun, J., 2016. Deep residual learning for image recognition. In
+ 
+Proceedings of the IEEE conference on computer vision and pattern recognition
+ 
+(pp. 770-778).
+Selvaraju, R.R., Cogswell, M., Das, A., Vedantam, R., Parikh, D. and Batra, D., 2017. Grad-cam: Visual explanations from deep networks via gradient-based localization. In
+ 
+Proceedings of the IEEE international conference on computer vision
+ 
+(pp. 618-626).
+Song, X., Chen, K. and Cao, Z., 2020, July. ResNet-based image classification of railway shelling defect. In
+ 
+2020 39th Chinese Control Conference (CCC)
+ 
+(pp. 6589-6593). IEEE.
+Krizhevsky, A., Sutskever, I. and Hinton, G.E., 2012. Imagenet classification with deep convolutional neural networks.
+ 
+Advances in neural information processing systems
+,
+ 
+25
+.
+
+--- Slide 14 ---
+
+Thank You

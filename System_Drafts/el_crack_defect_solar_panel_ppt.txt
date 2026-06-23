@@ -1,0 +1,741 @@
+--- Slide 1 ---
+
+AI-based Electroluminescence (EL) Crack Defect Detection in Solar Cells with Intelligent Monitoring System
+USN: 1RV24MC0
+91
+Student Name: 
+Sameer Patel
+Under the Guidance 
+Of
+Chandrani Chakravorty
+Assistant Professor
+Department of MCA
+				     	
+1
+Major Project 
+- 
+MCA491P
+
+--- Slide 2 ---
+
+2
+Introduction
+Problem Statement
+Literature Survey
+Comparison of Existing Research Papers
+Summary of Literature Survey
+Model Comparison
+ - ResNet50  & Faster RCNN 
+Proposed Methodology
+Tools and Technologies Used
+Dataset
+Algorithms to be Implemented
+Hardware and Software Requirements
+Result
+References
+Agenda
+
+--- Slide 3 ---
+
+3
+In
+troduction
+ 
+Solar energy is one of the most important clean and renewable energy sources and is widely used to generate electricity. The efficiency of solar panels depends heavily on the condition of individual solar cells. In real-world environments, solar panels are exposed to various conditions that can affect their performance over time.
+	
+However, defects such as micro-cracks, broken cells, and internal damages are not always visible from the outside. These hidden defects can significantly reduce the efficiency and power output of solar panels. Electroluminescence (EL) imaging is an advanced technique used to capture such internal defects but analyzing these images manually is difficult and time-consuming.
+	
+To address this problem, this project proposes an AI-based system that uses deep learning techniques to automatically detect defects in solar cells using EL images. 
+The system improves accuracy and reduces manual effort while also providing intelligent monitoring and visualization of defects, helping in better maintenance and decision-making.
+ 
+
+--- Slide 4 ---
+
+Problem Statement
+ 
+Defects such as cracks, finger interruptions, material faults, etc. reduce solar cell efficiency
+These defects cause energy leakage and power loss in photovoltaic systems or solar panel
+Many defects are internal (microcracks) and not visible to the human eye
+Different defect types have different impacts on performance and severity
+Manual inspection is time-consuming and prone to human error
+There is a need for an automated, accurate and intelligent detection system
+ 
+
+--- Slide 5 ---
+
+Problem Statement
+ 
+Single Crack
+A single fracture within a cell
+Size: ~10 µm to 200 µm width
+Length: few mm
+Initially microcracks (even <10 µm) but EL detects when it 
+affects current flow
+Cell-Piercing Crack
+A crack extending from one side of the cell to the other
+Size: 50 µm – 500 µm width
+Length: Entire cell (10–15 cm)
+This is a macro-level defect
+Types of Cracks
+ (Visualized in the EL images) are:-
+Fig:-
+ Single Crack
+Fig:- 
+Cell-Piercing
+ Crack
+
+--- Slide 6 ---
+
+Problem Statement
+ 
+Cross Crack
+A common, intersecting crack
+Size: 100 µm – 1 mm width
+Intersection region thicker
+Happens due to mechanical stress → becomes visible quickly
+Dendritic Crack
+A critical, branch-like crack that can severely affect performance
+Size: starts ~5 – 50 µm width
+Branch spread: several mm
+Starts small but spreads like tree branches
+Can begin micro-scale but grows → performance loss
+Types of Cracks
+ (Visualized in the EL images) are:-
+Fig:-
+ Cross Crack
+Fig:- 
+Dendritic Crack
+
+--- Slide 7 ---
+
+Problem Statement
+ 
+Cell Breakage
+A broken corner or piece of a cell
+Size: mm to cm width
+Missing portion of cell
+Clearly macro defect (visible by eye)
+Types of Cracks
+ (Visualized in the EL images) are:-
+Fig:-
+ Cell Breakage Crack
+
+--- Slide 8 ---
+
+Problem Statement
+ 
+Crack
+Finger Interruption
+Black Core
+Thick Line
+Corrosion
+Material Defect
+Broken Cell
+Short Circuit
+Star Crack
+Inactive Region
+Busbar Defect
+Junction Box Issue
+Types of 	Defects
+ (Visualized in the EL images) are:-
+Fig: Types of Defects
+
+--- Slide 9 ---
+
+	
+    
+ 
+Literature Survey
+Sl No
+Author(s) & Paper Title
+Details of Publication
+Summary of the Paper
+1
+Zhang, L. 
+et al.
+ – 
+Deep Learning-Based Solar Cell Crack Detection Using EL Imaging
+IEEE, 2026
+Developed a CNN-based method to accurately detect microcracks in solar cells using EL images.
+2
+Kumar, P. 
+et al.
+ – 
+ResNet-Based Automated Defect Detection in Photovoltaic Modules
+IEEE, 2026
+Used a ResNet model to effectively classify defective and non-defective photovoltaic modules.
+3
+Chen, Y. 
+et al.
+ – 
+Transfer Learning Approach for Solar Cell Defect Classification
+IEEE, 2025
+Applied transfer learning to improve defect-classification performance on limited EL datasets.
+4
+Wang, X. 
+et al.
+ – 
+Hybrid CNN Model for EL Image-Based Defect Detection in Solar Cells
+IEEE, 2025
+Introduced a hybrid CNN model to enhance feature extraction and improve defect detection accuracy.
+5
+Wang, Y. 
+et al.
+ – 
+ResNet and CNN Models for Defect Detection in Images
+IEEE, 2025
+Compared CNN and ResNet models, showing better performance of ResNet for image defect detection.
+
+--- Slide 10 ---
+
+4
+	
+    
+ 
+Literature Survey
+Sl No
+Author(s) & Paper Title
+Details of Publication
+Summary of the Paper
+6
+Lee, J. 
+et al.
+ – 
+Grad-CAM-Based Visualization for Image Classification Models
+IEEE, 2024
+Used Grad-CAM to visualize important regions in deep learning classification models.
+7
+Kumar, S. 
+et al.
+ – 
+Deep Learning-Based Solar Cell Defect Detection Using EL Images
+IEEE, 2024
+Proposed CNN and ResNet-based approaches for detecting cracks in solar cells with improved accuracy.
+8
+Singh, V. 
+et al.
+ – 
+Transfer Learning for Industrial Defect Detection
+IEEE, 2024
+Applied transfer learning models to improve industrial defect detection performance on small datasets.
+9
+Sezen, B. 
+et al.
+ – 
+Solar Cell Busbar Surface Defect Detection using Deep CNN
+IEEE, 2023
+Used deep convolutional neural networks for detecting surface defects in solar cells from EL images.
+10
+Selvaraju, R. R. 
+et al.
+ – 
+Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization
+IEEE, 2017
+Proposed Grad-CAM visualization to highlight important regions responsible for deep learning predictions.
+
+--- Slide 11 ---
+
+	
+    
+ 
+Comparison of Existing Research Papers
+Sl No
+Paper Title
+AI Model Used
+Algorithm / Technique
+Accuracy
+Power/Electricity Loss Estimation
+Detection Area
+Crack Type Supported
+Detection Method
+1
+Deep Learning-Based Solar Cell Crack Detection Using EL Imaging
+CNN
+Deep Learning + EL Imaging
+~92%
+Not Available
+Inner Solar Cells
+Microcracks
+High-Resolution EL Camera
+2
+ResNet-Based Automated Defect Detection in Photovoltaic Modules
+ResNet
+Transfer Learning + Classification
+~94%
+Not Available
+Inner Solar Panels
+Microcracks
+EL Imaging Camera
+3
+Transfer Learning Approach for Solar Cell Defect Classification
+Transfer Learning CNN
+Feature Extraction + Fine Tuning
+~90%
+Not Available
+Inner Solar Cells
+Microcracks
+High-Resolution Camera
+4
+Hybrid CNN Model for EL Image-Based Defect Detection in Solar Cells
+Hybrid CNN
+CNN + Feature Fusion
+~95%
+Partial Estimation
+Solar Cell Surface & Internal Cells
+Nano & Micro Cracks
+EL Imaging
+5
+Grad-CAM Based Explainable AI for Solar Cell Defect Detection
+CNN + Grad-CAM
+Explainable AI Visualization
+~91%
+Not Available
+Inner Solar Panels
+Microcracks
+High-Resolution Camera
+
+--- Slide 12 ---
+
+	
+    
+ 
+Comparison of Existing Research Papers
+Sl No
+Paper Title
+AI Model Used
+Algorithm / Technique
+Accuracy
+Power/Electricity Loss Estimation
+Detection Area
+Crack Type Supported
+Detection Method
+6
+ResNet and CNN Models for Defect Detection in Images
+ResNet + CNN
+Deep Feature Learning
+~93%
+Not Available
+Surface Defects
+Microcracks
+Industrial Camera
+7
+Grad-CAM-Based Visualization for Image Classification Models
+CNN + Grad-CAM
+Visualization & Heatmap Localization
+~89%
+Not Available
+Image Regions
+Crack Localization
+Heatmap Visualization
+8
+Deep Learning-Based Solar Cell Defect Detection Using EL Images
+ResNet + CNN
+EL-Based Classification
+~94%
+Partial Estimation
+Solar Cell Interior
+Microcracks & Cell Damage
+EL Imaging
+9
+Transfer Learning for Industrial Defect Detection
+Transfer Learning
+Industrial Defect Classification
+~90%
+Not Available
+Industrial Surface
+Surface Cracks
+High-Resolution Industrial Camera
+10
+Solar Cell Busbar Surface Defect Detection using Deep CNN
+Deep CNN
+CNN-Based Surface Inspection
+~92%
+Not Available
+Solar Busbar Surface
+Surface Cracks
+EL Image Camera
+
+--- Slide 13 ---
+
+5
+ 
+ 
+Summary of Literature Survey
+Summary of Existing Work:
+Recent studies show that deep learning models like CNN and ResNet are widely used for defect detection 
+ in solar cells using EL images.
+Many approaches achieve good accuracy in identifying cracks, microcracks and internal defects in photovoltaic systems.
+Transfer learning techniques are used to improve performance when datasets are limited.
+ 
+Some research also focuses on automated inspection and monitoring systems for real-time solar panel analysis
+Limitation / Gap
+:
+No dual pipeline approach
+No real industrial dataset usage
+Lack of object detection models and 
+no crack size & power loss estimation
+
+--- Slide 14 ---
+
+	
+    
+ 
+ResNet50 Classification
+ Model Comparison
+Sl No
+Paper / Model
+AI Model Used
+Accuracy
+Crack Detection
+Power Loss Estimation
+Detection Method
+1
+Zhang, L. 
+et al.
+CNN
+92%
+Microcracks
+No
+EL Imaging
+2
+Kumar, P. 
+et al.
+ResNet
+94%
+Cell Cracks & Microcracks
+No
+EL Camera
+3
+Chen, Y. 
+et al.
+Transfer Learning CNN
+90%
+Surface Cracks
+No
+High-Resolution Camera
+4
+Wang, X. 
+et al.
+Hybrid CNN
+95%
+Nano-cracks & Microcracks
+Partial
+EL Imaging
+5
+Proposed Structured Pipeline
+ResNet50
+83.28%
+5 Types of Crack Detection (Microcrack, Cross Crack, Dendritic Crack, Cell Crack, Diagonal Crack)
+Yes
+EL Image Processing
+
+--- Slide 15 ---
+
+	
+    
+ 
+Sl No
+Paper / Model
+AI Model Used
+Accuracy
+Defect Detection
+Power Loss Estimation
+Detection Method
+1
+Selvaraju, R. R. 
+et al.
+CNN + Grad-CAM
+91%
+Hotspots & Surface Defects
+No
+High-Resolution Camera
+2
+Lee, J. 
+et al.
+CNN + Grad-CAM
+89%
+Nano-cracks & PID Defects
+No
+EL Imaging
+3
+Singh, V. 
+et al.
+Transfer Learning Model
+96%
+Surface Defects & Delamination
+No
+Automated Camera System
+4
+Sezen, B. 
+et al.
+Deep CNN
+91%
+Busbar Defects & Cracks
+No
+Sensor + Camera
+5
+Proposed Industrial Pipeline
+Faster R-CNN
+93.0%
+12 Types of Defect Detection (Hotspot, PID, Delamination, Cell Breakage, Busbar Defects, Burn Marks, etc.)
+Yes
+Industrial EL Imaging
+Faster R-CNN Industrial Detection Model Comparison
+
+--- Slide 16 ---
+
+ 
+Proposed Methodology
+Pipeline Selection
+ - User selects Structured (grid-based) or Industrial (full-image detection) mode.
+EL Image Input - 
+ Electroluminescence (EL) images are provided through upload or batch folder.
+Preprocessing - 
+Images are resized, normalized, denoised and enhanced for better analysis.
+Feature Extraction - 
+Deep features are extracted using a pre-trained ResNet50 model.
+Classification / Detection - 
+Structured pipeline performs crack classification, while industrial pipeline uses Faster R-CNN for multi-defect detection.
+Localization & Visualization - 
+Defect regions are highlighted using grid mapping, Grad-CAM, or bounding boxes.
+Advanced Analysis & Output - 
+ System performs crack type detection, size estimation, defect count, and power loss estimation, and displays results on the dashboard.
+Automation & Scheduling - 
+Automated monitoring, scheduled inspections, API-key authorization, report generation and alert notifications are handled using scheduler-based automation.
+Power Loss Estimation
+ - 
+Estimated power loss (%) is calculated based on defect severity and affected area.
+Output & Monitoring
+ - 
+Final results including defect type, location, severity, analytics and prediction history are displayed on the dashboard.
+
+--- Slide 17 ---
+
+ 
+Proposed Methodology
+Fig:
+Proposed Methodology
+
+--- Slide 18 ---
+
+ 
+ 
+Tools
+ & 
+Technologies
+Component
+Tools / Technologies
+Version / Details
+Programming Language
+Python
+3.10.13
+AI / Deep Learning
+PyTorch, Torchvision, ResNet50, Faster R-CNN
+PyTorch 2.2.2
+Image Processing
+OpenCV, NumPy, Matplotlib
+OpenCV 4.9.0
+Web Development
+Flask, FastAPI, React, HTML5, CSS3, JavaScript
+React 18.2.0
+Database & Automation
+SQLite3, Flask-CORS, Schedule Library
+Local Automation System
+Dataset & GPU Support
+ELPV Dataset, PVEL-AD Dataset, CUDA
+11,000+ EL Images
+
+--- Slide 19 ---
+
+8
+ 
+Dataset
+ 
+Structured Dataset – ELPV Dataset
+Contains Electroluminescence (EL) images of solar cells
+Includes Polycrystalline and Monocrystalline cell types
+Total: 2,624 images
+Used for grid-based (cell-level) defect detection
+Suitable for ResNet50 classification model
+https://github.com/zae-bayern/elpv-dataset
+ 
+Industrial Dataset – PVEL-AD Dataset
+Large-scale dataset with 9000+ EL images
+Captured from real photovoltaic manufacturing environments
+Contains 12 different defect types
+Includes  XML annotations for bounding boxes
+Used for industrial pipeline & object detection (Faster R-CNN)
+https://www.kaggle.com/datasets/programmer3/pvel-ad-electroluminescence-pv-defect-dataset/data
+
+--- Slide 20 ---
+
+1. ResNet50 (Deep Convolutional Neural Network)
+Purpose:
+ To extract deep features from electroluminescence (EL) images of solar cells.
+This architecture utilizes a 50-layer deep structure to identify intricate patterns and micro-cracks that are often invisible to the naked eye. By processing electroluminescence data through multiple convolutional filters, it transforms raw pixel values into high-level feature maps.
+Advantage:
+ Uses residual (skip) connections to improve accuracy and avoid vanishing gradient problem.
+2. Transfer Learning
+Purpose:
+ To use a pre-trained ResNet50 model (trained on ImageNet) and adapt it to solar cell defect detection.
+By leveraging weights already optimized on millions of general images, the model starts with a baseline understanding of shapes and textures. This foundation is then fine-tuned to recognize the specific geometric signatures of solar cell cracks and finger failures.
+Benefit:
+ Reduces training time and improves performance with limited dataset.
+3. 
+Faster R-CNN
+Purpose:
+ 
+To detect and localize defects in industrial images (EL images)
+.
+ 
+The algorithm employs a Region Proposal Network (RPN) to rapidly scan the solar panel and highlight candidate areas where defects might exist. It then performs simultaneous classification and bounding box regression to pin down the exact coordinates of every flaw.
+Benefit:
+ 
+Identifies multiple defects simultane
+ously.
+6
+Algorithms Implemented
+
+--- Slide 21 ---
+
+Grad-CAM (Gradient-weighted Class Activation Mapping)
+Purpose:
+ To generate a heatmap highlighting the important regions in the image that influence the model’s prediction. 
+It computes the gradients of the target class with respect to the final convolutional layer to produce a localization map of the model's "attention.". This ensures that the AI is making decisions based on actual defects rather than background noise or lighting artifacts.
+Benefit:
+ Improves interpretability and helps visualize defect locations clearly.
+Severity Scoring Logic
+Mechanism:
+ Calculates defect intensity based on prediction confidence and heatmap distribution. 
+The logic integrates the peak intensity of the Grad-CAM heatmap with the model’s statistical confidence to determine the "health index" of a specific cell. It accounts for the density of the defect, distinguishing between superficial scratches and deep, structural cracks.
+Rule:
+ Classifies defects into Low, Medium or High severity levels for better decision-making.
+ 
+Categorizing defects helps prioritize maintenance schedules, ensuring that "High" severity panels are replaced immediately to prevent fire hazards.
+Power Loss Estimation
+Mechanism: 
+Uses the defect's area and severity level to calculate a numeric percentage of the panel's total power reduction.
+ The system maps the detected defect's surface area against historical performance data to model the expected drop in electron flow. It uses spatial analysis to determine how a defect's position (e.g., near a busbar) disproportionately affects total output.
+Rule:
+ 
+Links AI output to real-world impact
+. 
+This feature provides a direct financial metric by translating technical AI detections into a tangible percentage of energy reduction.
+Algorithms to be Implemented
+
+--- Slide 22 ---
+
+7
+Hardware & Software Requirements
+ 
+Software Requirements:
+Minimum:
+OS: Ubuntu 20.04 / Windows 10
+Python: 3.10+
+RAM: 8 GB
+Storage: 10 GB free
+Browser: Chrome / Firefox (modern)
+Hardware Requirements:
+ 
+Minimum:
+CPU: Intel Core i5 / AMD Ryzen 5
+RAM: 8 GB
+GPU: Optional (CPU-only mode supported)
+Used in Development:
+CPU: AMD Ryzen + ASUS Vivobook M6500QC
+GPU: NVIDIA GeForce RTX 3050 (4GB)- CUDA 13.0
+RAM: 16 GB
+OS: Ubuntu 24.04 LTS
+Limitations:
+GPU training requires NVIDIA CUDA-compatible hardware
+Minimum 4GB VRAM recommended for batch size 32
+Image format limited to 
+PNG/JPG/JPEG/BM
+P
+
+--- Slide 23 ---
+
+14
+ 
+Result
+Figure 1: EL Defect Detection System Interface
+
+--- Slide 24 ---
+
+ 
+Result
+Figure 2: Structured Pipeline – Cell-Level Defect Detection with Grad-CAM
+
+--- Slide 25 ---
+
+ 
+Result
+Figure 
+3
+: Structured Pipeline – 
+Grid
+-Level Defect Detection with Grad-CAM
+
+--- Slide 26 ---
+
+ 
+Result
+Figure 4: Structured Pipeline – Cell-Level Defect Detection with Crack types and size of the crack- 
+Macro
+ (mm)
+
+--- Slide 27 ---
+
+ 
+Result
+Figure 5: Industrial Pipeline – Defect Detection using Faster R-CNN”
+
+--- Slide 28 ---
+
+ 
+Result
+Figure 
+6
+: Defect Type Classification Ma
+p and 
+ size of the crack
+ —  Micr
+o
+ (
+µ
+m)
+ & Macro
+ (mm)
+
+--- Slide 29 ---
+
+ 
+Result
+Figure 
+7
+: Batch Processing and Automated Analysis
+
+--- Slide 30 ---
+
+ 
+Result
+Figure 8: Model Performance Evaluation Results
+
+--- Slide 31 ---
+
+23
+References
+Deitsch, S., Christlein, V., Berger, S., Buerhop-Lutz, C., Maier, A., Gallwitz, F. and Riess, C., 2019. Automatic classification of defective photovoltaic module cells in electroluminescence images. Solar Energy, 185, pp.455-468.
+Kadampur, M.A. and Al Riyaee, S., 2020. Skin cancer detection: Applying a deep learning based model driven architecture in the cloud for classifying dermal cell images. Informatics in Medicine Unlocked, 18, p.100282.
+He, K., Zhang, X., Ren, S. and Sun, J., 2016. Deep residual learning for image recognition. In Proceedings of the IEEE conference computer vision and pattern recognition (pp. 770-778).
+Selvaraju, R.R., Cogswell, M., Das, A., Vedantam, R., Parikh, D. and Batra, D., 2017. Grad-cam: Visual explanations from deep networks via gradient-based localization. In Proceedings of the IEEE international conference on computer vision (pp. 618-626).
+Song, X., Chen, K. and Cao, Z., 2020, July. ResNet-based image classification of railway shelling defect. In 2020 39th Chinese Control Conference (CCC) (pp. 6589-6593). IEEE.
+Krizhevsky, A., Sutskever, I. and Hinton, G.E., 2012. Imagenet classification with deep convolutional neural networks. Advances in neural information processing systems, 25.
+Karakan, A., 2025. Detection of defective solar panel cells in electroluminescence images with deep learning. Sustainability, 17(3), p.1141.  
+Junior, C.R.D.S., Sousa, C.E.R. and Alves, R.H.F., 2025. Automatic fault classification in photovoltaic modules using denoising diffusion probabilistic model, generative adversarial networks, and convolutional neural networks. Energies, 18(4), p.776.  
+Ahmad, J.P. and Arshad, N., 2025. Reliability and power loss estimation of solar PV modules using electroluminescence imaging and lightweight deep CNNs. IEEE Transactions on Industry Applications, 62, pp.446-455.  
+Li, Y., Wang, X. and Zhang, H., 2025. Advanced deep learning modeling to enhance detection of defective photovoltaic cells in electroluminescence images. Scientific Reports, 15, p.196.
+
+--- Slide 32 ---
+
+THANK YOU

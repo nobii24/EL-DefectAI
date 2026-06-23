@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solar — Register User</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Outfit:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        .register-wrap {
+            max-width: 500px;
+            margin   : 0 auto;
+            padding  : 2rem 0;
+        }
+        .form-group    { margin-bottom: 1rem; }
+        .form-label    {
+            display: block; font-size: 0.62rem; font-family: var(--font-mono);
+            letter-spacing: 0.12em; text-transform: uppercase;
+            color: var(--text-dim); margin-bottom: 0.4rem;
+        }
+        .form-input, .form-select {
+            width: 100%; padding: 0.65rem 0.9rem;
+            background: var(--bg3); border: 1px solid var(--border2);
+            border-radius: 8px; color: var(--text);
+            font-family: var(--font-body); font-size: 0.9rem;
+            outline: none; transition: border-color 0.2s;
+        }
+        .form-input:focus, .form-select:focus {
+            border-color: var(--accent);
+        }
+        .form-select option { background: var(--bg2); }
+        .success-box {
+            background: #0a1a0a; border: 1px solid #1a5a1a;
+            border-left: 3px solid #00cc66; border-radius: 0 8px 8px 0;
+            padding: 0.6rem 0.85rem; font-size: 0.78rem;
+            color: #88cc88; font-family: var(--font-mono); margin-bottom: 1rem;
+        }
+        .error-box {
+            background: #1a0808; border: 1px solid #5a1a1a;
+            border-left: 3px solid #ff4444; border-radius: 0 8px 8px 0;
+            padding: 0.6rem 0.85rem; font-size: 0.78rem;
+            color: #ff8888; font-family: var(--font-mono); margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+        <div class="logo">⚡ SolarAI</div>
+        <div class="tagline">defect detection system v1.0</div>
+    </div>
+    <nav class="sidebar-nav">
+        <a href="/"            class="nav-item">🔍 Analyze</a>
+        <a href="/dashboard"   class="nav-item">📊 Dashboard</a>
+        <a href="/history"     class="nav-item">📁 History</a>
+        <a href="/admin/users" class="nav-item">👥 Users</a>
+        <a href="/register"    class="nav-item active">➕ Add User</a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="sidebar-caption">
+            👤 {{ user.username }} · <span style="color:#aa88ff">{{ user.role }}</span>
+        </div>
+        <a href="/logout" class="sidebar-toggle">Logout</a>
+    </div>
+</aside>
+<button class="sidebar-open-btn" id="sidebarOpenBtn"
+        onclick="toggleSidebar()" style="display:none;">▶</button>
+
+<main class="main-content" id="mainContent">
+
+    <div class="topbar">
+        <div>
+            <div class="topbar-title">➕ <span>Register New User</span></div>
+            <div class="topbar-sub">Admin only — create engineer or admin accounts</div>
+        </div>
+        <a href="/admin/users" class="btn-secondary" style="text-decoration:none;padding:0.4rem 1rem;">
+            👥 Manage Users
+        </a>
+    </div>
+
+    <div class="register-wrap">
+        <div class="panel">
+            <div class="panel-header">
+                <span class="panel-dot"></span>
+                <span class="panel-label">New User Details</span>
+            </div>
+            <div class="panel-body">
+
+                {% if error %}
+                <div class="error-box">⚠ {{ error }}</div>
+                {% endif %}
+                {% if success %}
+                <div class="success-box">✅ {{ success }}</div>
+                {% endif %}
+
+                <form method="POST" action="/register">
+                    <div class="form-group">
+                        <label class="form-label">Username</label>
+                        <input class="form-input" type="text" name="username"
+                               placeholder="e.g. john_engineer" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Email</label>
+                        <input class="form-input" type="email" name="email"
+                               placeholder="e.g. john@company.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Password</label>
+                        <input class="form-input" type="password" name="password"
+                               placeholder="Minimum 6 characters" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Role</label>
+                        <select class="form-select" name="role">
+                            <option value="engineer">🔧 Engineer — analyze + history</option>
+                            <option value="admin">👑 Admin — full access</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        ➕ Create Account
+                    </button>
+                </form>
+
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<script>
+function toggleSidebar() {
+    const s = document.getElementById("sidebar");
+    const m = document.getElementById("mainContent");
+    const b = document.getElementById("sidebarOpenBtn");
+    if (s.classList.contains("hidden")) {
+        s.classList.remove("hidden"); m.classList.remove("full"); b.style.display="none";
+    } else {
+        s.classList.add("hidden"); m.classList.add("full"); b.style.display="block";
+    }
+}
+</script>
+<script src="/static/js/shared.js"></script>
+</body>
+</html>

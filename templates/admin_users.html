@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EL-Defect — Manage Users</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+{% set active_page = 'users' %}
+{% include '_base_sidebar.html' %}
+
+<!-- MAIN -->
+<main class="main-content" id="mainContent">
+
+    <div class="topbar">
+        <div>
+            <div class="topbar-title">👥 <span>User Management</span></div>
+            <div class="topbar-sub">Admin only — view and manage all accounts</div>
+        </div>
+        <a href="/register" class="btn-primary"
+           style="text-decoration:none;width:auto;display:inline-block;padding:0.5rem 1.2rem;">
+            ➕ Add User
+        </a>
+    </div>
+
+    <!-- User count -->
+    <div class="history-count">{{ users|length }} REGISTERED USERS</div>
+
+    <!-- Users table -->
+    <div class="table-wrap">
+        <table class="hist-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Role</th>
+                    <th>Created</th>
+                    <th>Last Login</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for u in users %}
+                <tr>
+                    <td style="color:#33334a">{{ u.id }}</td>
+                    <td style="color:#e8e8ff;font-weight:600;">{{ u.username }}</td>
+                    <td>{{ u.email }}</td>
+                    <td>
+                        {% if u.role == "admin" %}
+                        <span style="color:#aa88ff;font-weight:600;">👑 admin</span>
+                        {% else %}
+                        <span style="color:#88aaff;">🔧 engineer</span>
+                        {% endif %}
+                    </td>
+                    <td>{{ u.created_at }}</td>
+                    <td>{{ u.last_login or "Never" }}</td>
+                    <td>
+                        {% if u.username != user.username %}
+                        <button class="btn-danger"
+                                style="padding:0.2rem 0.6rem;font-size:0.7rem;"
+                                onclick="deleteUser({{ u.id }}, '{{ u.username }}')">
+                            🗑 Delete
+                        </button>
+                        {% else %}
+                        <span style="color:#33334a;font-size:0.7rem;font-family:'IBM Plex Mono',monospace;">
+                            (you)
+                        </span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</main>
+
+<script>
+async function deleteUser(id, username) {
+    if (!confirm(`Delete user "${username}"? This cannot be undone.`)) return;
+    const res  = await fetch(`/api/users/${id}`, { method: "DELETE" });
+    const data = await res.json();
+    if (data.success) {
+        alert(`User "${username}" deleted.`);
+        location.reload();
+    } else {
+        alert("Error: " + data.error);
+    }
+}
+
+</script>
+<script src="/static/js/shared.js"></script>
+</body>
+</html>

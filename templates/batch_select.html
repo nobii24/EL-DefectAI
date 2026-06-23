@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EL-Defect — Select Batch Pipeline</title>
+<link rel="stylesheet" href="/static/css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+.chooser{display:grid;grid-template-columns:repeat(2,minmax(260px,1fr));gap:1rem;margin-top:1.5rem}.pipe-card{background:rgba(12,20,38,.82);border:1px solid rgba(51,65,85,.55);border-radius:8px;padding:1.4rem;text-decoration:none;position:relative;overflow:hidden;transition:all .22s;min-height:220px;display:flex;flex-direction:column;justify-content:space-between}.pipe-card:hover{transform:translateY(-3px);border-color:var(--pc);box-shadow:0 14px 38px rgba(0,0,0,.28)}.pipe-card:before{content:'';position:absolute;inset:0 0 auto;height:3px;background:var(--pc)}.pipe-k{font-family:'JetBrains Mono',monospace;font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--pc);margin-bottom:.7rem}.pipe-title{font-size:1.55rem;font-weight:700;color:#e2e8f0}.pipe-sub{font-size:.84rem;color:#64748b;line-height:1.55;margin-top:.45rem}.pipe-action{margin-top:1.1rem;color:#f8fafc;font-weight:700;font-size:.9rem}@media(max-width:850px){.chooser{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+{% set active_page = 'batch' %}
+{% include '_base_sidebar.html' %}
+<main class="main-content" id="mainContent">
+  <div class="topbar"><div><div class="topbar-title">📸 <span>Choose Batch Pipeline</span></div><div class="topbar-sub">Run many EL images through the correct analysis mode</div></div></div>
+  <div class="chooser">
+    <a class="pipe-card" href="/local-batch" style="--pc:#38bdf8"><div><div class="pipe-k">Residential / Local</div><div class="pipe-title">Structured Batch</div><div class="pipe-sub">Existing batch analysis for binary Defect / Non-Defect classification with Grad-CAM cards.</div></div><div class="pipe-action">Open Local Batch →</div></a>
+    <a class="pipe-card" href="/industrial-batch" style="--pc:#fb7185"><div><div class="pipe-k">Industrial / Raw EL</div><div class="pipe-title">Industrial Batch</div><div class="pipe-sub">Multi-image raw EL analysis with defect type, crack size, power loss, and industrial heatmaps.</div></div><div class="pipe-action">Open Industrial Batch →</div></a>
+  </div>
+</main>
+<script src="/static/js/shared.js"></script>
+<script>initNotifications({{ 'true' if user.role=='admin' else 'false' }});</script>
+</body>
+</html>
