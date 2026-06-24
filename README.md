@@ -225,22 +225,7 @@ flowchart TB
 | Tier 3: Data Layer | SQLite database, inspection history, dashboard data, generated file storage, API communication | Stores system data, prediction logs, generated outputs, and monitoring records |
 | External Services & Data | Trained models, PyTorch/OpenCV/Torchvision/NumPy, API automation | Supplies model execution, image processing, automation, and integration support |
 
-### Compact Flow
 
-```text
-Users / Admin
-    ↓
-Tier 1: Web UI
-Login → Dashboard → Pipeline Selection → EL Image Upload → Monitoring → Results
-    ↓
-Tier 2: Application & AI Services
-Preprocessing → ResNet50 / Faster R-CNN → Grad-CAM → Visualization → PDF/Excel Export
-    ↓
-Tier 3: Data Management & Storage
-SQLite → Inspection History → Dashboard Data → Generated Files → API Exchange
-    ↓
-System Output
-Accurate defect analysis, monitoring, export, and intelligent decision support
 ```
 
 ## Visual Results
