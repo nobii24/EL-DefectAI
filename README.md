@@ -226,7 +226,6 @@ flowchart TB
 | External Services & Data | Trained models, PyTorch/OpenCV/Torchvision/NumPy, API automation | Supplies model execution, image processing, automation, and integration support |
 
 
-```
 
 ## Visual Results
 
