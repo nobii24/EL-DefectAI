@@ -74,10 +74,25 @@ The system is wrapped in a Flask web application with authentication, dashboards
 | Component | Model / Method | Result |
 |---|---|---|
 | Structured crack classification | ResNet50 | 83.28% accuracy across 5 crack types |
-| Industrial defect localization | Faster R-CNN ResNet50-FPN | 93.0% defect detection rate |
+| Industrial defect localization | Faster R-CNN ResNet50-FPN | 93.0% defect detection rate; mAP@0.5 = 0.778; mAP@0.5:0.95 = 0.4063 |
+| GPU memory usage | RTX 3050 Laptop GPU | ResNet50: 195.8 MB peak allocated; Faster R-CNN: 492.4 MB peak allocated |
 | Explainability | Grad-CAM | Heatmap visualization for defect-sensitive regions |
 | Monitoring | Flask dashboard + SQLite storage | Prediction history, monitoring charts, exported files, and inspection logs |
 | Maintenance intelligence | Severity, action, crack-size, and power-loss logic | Decision-ready recommendations for inspection and replacement |
+
+## Comparison With Recent Object Detectors
+
+The industrial detector in this project was evaluated directly on the solar EL defect dataset using the saved Faster R-CNN checkpoint. Newer detectors such as YOLOv8/YOLO11, RT-DETR, EfficientDet, and DETR-style transformer models are included below as state-of-the-art reference families. Their published benchmark numbers are usually reported on COCO or other general object detection datasets, so they are useful for positioning the project but are not a same-dataset replacement for retraining them on the PVEL-AD/solar EL data.
+
+| Detector / Family | Main Strength | Typical Role in Current SOTA | Comparison to This Project |
+|---|---|---|---|
+| Faster R-CNN ResNet50-FPN, proposed industrial pipeline | Strong two-stage localization, stable on small/medium datasets | Reliable classical deep detector baseline | Measured on this project: mAP@0.5 = 0.778, mAP@0.5:0.95 = 0.4063, peak GPU allocation = 492.4 MB |
+| YOLOv8 / YOLO11 | Real-time one-stage detection with strong speed/accuracy tradeoff | Modern deployment-friendly detector family | Likely faster for field deployment, but must be trained on the same solar EL annotations for fair accuracy comparison |
+| RT-DETR / RT-DETRv2 | Real-time transformer detector with end-to-end prediction and no NMS dependency | Strong recent real-time transformer alternative to YOLO-style detectors | Promising for accuracy and speed, but heavier training and benchmarking are needed on the project dataset |
+| EfficientDet | Efficient BiFPN-based scaling across small to large models | Efficient detector family for constrained hardware | Useful comparison for model efficiency, but older than YOLO11/RT-DETR and requires a separate training pipeline |
+| DETR / DINO-style transformer detectors | Global context modeling and end-to-end object detection | High-accuracy transformer-based detection research line | May improve complex multi-defect reasoning, but often needs more data, compute, and tuning than Faster R-CNN |
+
+For a strict experimental comparison, each detector should be trained and evaluated on the same `dataset/Industrial_Detection` split using the same metrics: mAP@0.5, mAP@0.5:0.95, inference time, and GPU memory. On the current RTX 3050 Laptop GPU, YOLO fine-tuning is the most practical next benchmark; RT-DETR and larger transformer detectors are more compute-intensive.
 
 
 ## Project Workflow
@@ -475,5 +490,4 @@ Typical analysis output includes:
 | Crack size | Micro/Macro or local crack scale |
 | Power loss | Estimated percentage loss |
 | History record | Saved analysis entry for dashboard and export |
-
 

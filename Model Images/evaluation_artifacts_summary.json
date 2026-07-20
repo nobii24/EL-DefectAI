@@ -1,0 +1,92 @@
+{
+  "device": "cuda",
+  "resnet50_confusion_matrix": {
+    "model": "model.pth",
+    "backbone": "resnet50",
+    "dataset": "dataset",
+    "samples": 311,
+    "accuracy": 0.8327974276527331,
+    "class_names": [
+      "Defect",
+      "Non-Defect"
+    ],
+    "confusion_matrix": [
+      [
+        99,
+        26
+      ],
+      [
+        26,
+        160
+      ]
+    ],
+    "output": "Model Images/resnet50_confusion_matrix.png"
+  },
+  "faster_rcnn_map": {
+    "model": "industrial_detector.pth",
+    "dataset": "dataset/Industrial_Detection",
+    "images": 60,
+    "min_score": 0.001,
+    "iou_thresholds": [
+      0.5,
+      0.55,
+      0.6,
+      0.65,
+      0.7,
+      0.75,
+      0.8,
+      0.85,
+      0.9,
+      0.95
+    ],
+    "mAP@0.5:0.95": 0.4063071409247653,
+    "mAP_by_iou": {
+      "0.50": 0.7786608154887921,
+      "0.55": 0.747675974170227,
+      "0.60": 0.6194042357743061,
+      "0.65": 0.5895448039007144,
+      "0.70": 0.4355572740014914,
+      "0.75": 0.3790225916921698,
+      "0.80": 0.2181727941936082,
+      "0.85": 0.15205429867825607,
+      "0.90": 0.12500000053218432,
+      "0.95": 0.017978620815902704
+    },
+    "per_class_AP_mean_0.5_0.95": {
+      "crack": 0.14616523148393687,
+      "finger_interruption": 0.4487359319886495,
+      "black_core": 0.6061167952994438,
+      "thick_line": 0.38553533917292954,
+      "corrosion": null,
+      "material_defect": 0.34718001621170635,
+      "broken_cell": null,
+      "short_circuit": 0.75,
+      "star_crack": 0.16041667231669035,
+      "inactive_region": null,
+      "busbar_defect": null,
+      "junction_box_issue": null
+    },
+    "output": "Model Images/faster_rcnn_map_50_95.png"
+  },
+  "gpu_memory_usage": {
+    "measurements": [
+      {
+        "model": "ResNet50",
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "cuda_available": true,
+        "peak_allocated_mb": 195.830078125,
+        "peak_reserved_mb": 216.0,
+        "elapsed_seconds": 0.48797827199999233
+      },
+      {
+        "model": "Faster R-CNN",
+        "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+        "cuda_available": true,
+        "peak_allocated_mb": 492.3642578125,
+        "peak_reserved_mb": 510.0,
+        "elapsed_seconds": 1.1141204329999823
+      }
+    ],
+    "output": "Model Images/gpu_memory_usage_both_models.png"
+  }
+}

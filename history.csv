@@ -310,3 +310,41 @@ timestamp,username,pipeline,image_name,panel_id,string_id,cell_ids,prediction,de
 2026-05-21 02:37:12,user1,Industrial,1064.jpg,,,,Defect,Short Circuit,Macro 1.07mm,33.01%,95.00,High,REPLACE,Short Circuit detected - isolate module and schedule immediate inspection
 2026-05-21 03:08:15,user1,Industrial,1198.jpg,,,,Defect,Inactive Region,Macro 1.19mm,26.88%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
 2026-05-21 03:29:43,user1,Local (Residential),cell2517.png,,,,Defect,cross,Large - Macro 0.7-1.0mm,4.94%,89.84,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-06-25 00:14:20,user1,Local (Residential),cell0673.png,,,,Defect,single,Medium - Micro 60-140um,2.09%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-06-25 00:15:46,user1,Local (Residential) Structured,panel_grid_6x12_20260624184535.png,Panel_059,String_059,"R1C1, R1C2, R1C3, R1C4, R1C5, R1C6, R1C7, R1C8, R1C12, R2C1, R2C2, R2C3, R2C4, R2C5, R2C11, R2C12, R3C3, R3C4, R3C5, R3C6, R3C8, R3C10, R4C1, R4C2, R4C6, R4C7, R4C8, R4C9, R4C12, R5C1, R5C3, R5C4, R5C7, R5C9, R5C10, R6C1, R6C4, R6C6, R6C7, R6C9, R6C10, R6C11",Defect,breakage,Large - Macro 15mm-cm,45.00%,95.00,High,REPLACE,42 defective cell(s) found in grid - inspect marked R/C locations
+2026-06-25 00:16:24,user1,Local (Residential) Structured,panel_grid_6x12_20260624184617.png,Panel_059,String_059,"R1C1, R1C2, R1C3, R1C4, R1C5, R1C6, R1C7, R1C8, R1C9, R1C10, R1C11, R2C3, R2C4, R2C9, R2C10, R3C1, R3C2, R3C3, R3C4, R3C5, R3C6, R3C7, R4C4, R4C5, R4C11, R4C12, R5C5, R5C6, R5C7, R5C9, R5C10, R5C12, R6C1, R6C2, R6C3, R6C4, R6C5, R6C6, R6C7, R6C8, R6C9, R6C10, R6C11, R6C12",Defect,breakage,Large - Macro 0.7-1.0mm,45.00%,95.00,High,REPLACE,44 defective cell(s) found in grid - inspect marked R/C locations
+2026-06-25 00:18:09,user1,Industrial,1198.jpg,,,,Defect,Inactive Region,Macro 1.19mm,26.88%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-06-25 00:18:41,user1,Industrial,1188.jpg,,,,Defect,Inactive Region,Micro 535um,24.42%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-06-25 00:18:57,user1,Industrial,1173.jpg,,,,Defect,Inactive Region,Micro 575um,25.86%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-06-25 00:19:25,user1,Industrial,1095.jpg,,,,Defect,Inactive Region,Micro 95um,28.74%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-06-25 00:19:49,user1,Industrial,1198.jpg,,,,Defect,Inactive Region,Macro 1.19mm,26.88%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-06-25 00:35:13,user1,Local (Residential),cell0660.png,,,,Defect,cross,Large - Macro 0.7-1.0mm,5.22%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-06-25 00:37:17,user1,Local (Residential) Structured,panel_grid_6x12_20260624190708.png,Panel_060,String_060,"R1C1, R1C2, R1C3, R1C4, R1C5, R1C6, R1C7, R1C8, R1C9, R1C10, R1C11, R2C3, R2C4, R2C9, R2C10, R3C1, R3C2, R3C3, R3C4, R3C5, R3C6, R3C7, R4C4, R4C5, R4C11, R4C12, R5C5, R5C6, R5C7, R5C9, R5C10, R5C12, R6C1, R6C2, R6C3, R6C4, R6C5, R6C6, R6C7, R6C8, R6C9, R6C10, R6C11, R6C12",Defect,breakage,Large - Macro 0.7-1.0mm,45.00%,95.00,High,REPLACE,44 defective cell(s) found in grid - inspect marked R/C locations
+2026-06-25 00:39:13,user1,Industrial,1197.jpg,,,,Defect,Inactive Region,Micro 520um,23.59%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-07 11:58:18,user1,Industrial,1176.jpg,,,,Defect,Inactive Region,Large,29.12%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-07 11:58:41,user1,Industrial,1163.jpg,,,,Defect,Inactive Region,Micro 90um,22.66%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-07 11:59:13,user1,Industrial,1199.jpg,,,,Defect,Inactive Region,Large,22.93%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-07 12:00:33,user1,Industrial,1158.jpg,,,,Defect,Inactive Region,Macro 1.01mm,23.20%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-07 12:28:00,user1,Industrial,1190.jpg,,,,Defect,Inactive Region,Macro 1.00mm,23.27%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-07 12:28:57,user1,Industrial,1074.jpg,,,,Defect,Inactive Region,Macro 1.01mm,22.98%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 12:07:08,user1,Local (Residential),cell0660.png,,,,Defect,cross,Large - Macro 0.7-1.0mm,5.22%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 12:19:51,user1,Local (Residential),cell0660.png,,,,Defect,cross,Large - Macro 0.7-1.0mm,5.22%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 12:20:08,user1,Local (Residential),cell0293.png,,,,Defect,cross,Large - Macro 0.7-1.0mm,4.80%,87.38,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 12:20:25,user1,Local (Residential),cell1666.png,,,,Defect,cross,Large - Macro 0.7-1.0mm,5.22%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 12:20:43,user1,Local (Residential),cell0800.png,,,,Defect,cross,Large - Macro 0.7-1.0mm,5.22%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 12:21:39,user1,Industrial,1196.jpg,,,,Defect,Inactive Region,Large,23.61%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 12:21:52,user1,Industrial,1197.jpg,,,,Defect,Inactive Region,Micro 520um,23.59%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 12:22:16,user1,Industrial,1194.jpg,,,,Defect,Inactive Region,Micro 490um,22.89%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 12:22:50,user1,Industrial,1192.jpg,,,,Defect,Short Circuit,Macro 1.73mm,38.00%,95.00,High,REPLACE,Short Circuit detected - isolate module and schedule immediate inspection
+2026-07-09 12:23:11,user1,Industrial,1188.jpg,,,,Defect,Inactive Region,Micro 535um,24.42%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 12:48:41,user1,Local (Residential),cell0293.png,,,,Defect,cross,Large - Macro 0.7-1.0mm,4.80%,87.38,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 12:54:13,user1,Industrial,1164.jpg,,,,Defect,Short Circuit,Macro 4.09mm,38.00%,95.00,High,REPLACE,Short Circuit detected - isolate module and schedule immediate inspection
+2026-07-09 12:57:45,user1,Industrial,1197.jpg,,,,Defect,Inactive Region,Micro 520um,23.59%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 12:58:24,user1,Industrial,1190.jpg,,,,Defect,Inactive Region,Macro 1.00mm,23.27%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 12:59:48,user1,Industrial,1187.jpg,,,,Defect,Inactive Region,Micro 120um,25.43%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-09 13:00:05,user1,Industrial,1163.jpg,,,,Defect,Inactive Region,Micro 90um,22.66%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-12 04:04:51,user1,Industrial,1197.jpg,,,,Defect,Inactive Region,Micro 520um,23.59%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-19 23:55:07,user1,Industrial,1188.jpg,,,,Defect,Inactive Region,Micro 535um,24.42%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
+2026-07-19 23:55:29,user1,Local (Residential),cell0738.png,,,,Non-Defect,,None,0.00%,66.45,Uncertain,RECHECK,Low confidence — re-examine image quality
+2026-07-19 23:55:38,user1,Local (Residential),cell2024.png,,,,Defect,cross,Large - Macro 0.7-1.0mm,4.33%,78.80,Medium,INSPECT,Inspect — schedule maintenance within 7 days
+2026-07-20 00:19:18,user1,Industrial,1197.jpg,,,,Defect,Inactive Region,Micro 520um,23.59%,95.00,High,REPLACE,"Replace — immediate action required, panel compromised"
